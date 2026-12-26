@@ -54,11 +54,55 @@ export function settingTypeHint(t: Translation['t'], type: SettingType): string 
         case SettingType.Regex:
             return t('A regular expression without delimiters, or * for any origin.');
         case SettingType.HostList:
-            return t('Host names separated by commas (.example.com covers the subdomains), or * for any host.');
+            return t('One host at a time: .example.com covers the subdomains, and * is any host.');
         case SettingType.OriginList:
-            return t('Origins like https://example.com, separated by commas.');
+            return t('One address at a time, like https://example.com.');
         case SettingType.Dsn:
             return t('A DSN like scheme://user:password@host:port.');
+    }
+}
+
+/** O nome da configuração para gente; o da variável, numa que o front ainda não conhece. */
+export function settingTitle(t: Translation['t'], name: string): string {
+    switch (name) {
+        case 'APP_ENV':
+            return t('Environment');
+        case 'FRONTEND_UI_DOMAIN':
+            return t('Address of the site');
+        case 'DATABASE_URL':
+            return t('Address of the database');
+        case 'APP_SECRET':
+            return t('Main key of the API');
+        case 'CORS_ALLOW_ORIGIN':
+            return t('Sites that can call the API');
+        case 'JWT_REFRESH_COOKIE_SECURE':
+            return t('Login session only over HTTPS');
+        case 'JWT_SECRET_KEY':
+            return t('Private login key');
+        case 'JWT_PUBLIC_KEY':
+            return t('Public login key');
+        case 'JWT_PASSPHRASE':
+            return t('Passphrase of the login key');
+        case 'MAILER_DSN':
+            return t('Email server');
+        case 'TMDB_TOKEN':
+            return t('TMDB key');
+        case 'SENTRY_DSN':
+            return t('Error reports (Sentry)');
+        case 'LOG_LEVEL':
+            return t('Detail of the logs');
+        case 'FRONT_API_URL':
+            return t('Address of the API');
+        case 'FRONT_ALLOWED_HOSTS':
+            return t('Hosts of the dev server');
+        case 'FRONT_CSP_CONNECT_SRC':
+            return t('Allowed connections');
+        case 'FRONT_CSP_IMG_SRC':
+            return t('Allowed images');
+        case 'FRONT_CSP_FRAME_SRC':
+            return t('Allowed players and frames');
+        default:
+            return name;
     }
 }
 

@@ -2,6 +2,7 @@ import type {Locale} from '@i18n/locales.ts';
 import type {AuditLogFilters, UserListFilters} from '@shared/types/admin/index.ts';
 import type {MovieListName, TrendingTimeWindow} from '@shared/types/movie/index.ts';
 import {DEFAULT_LOG_LIMIT, type SystemQuery, SystemTab} from '@shared/types/system/index.ts';
+import {SettingGroup} from '@shared/types/settings/index.ts';
 
 type QueryParams = Record<string, string | number | undefined>;
 
@@ -85,7 +86,7 @@ export type AppPaths = {
     adminUser: (locale: Locale, userId: number) => string;
     auditLog: (locale: Locale, query?: AuditLogFilters) => string;
     system: (locale: Locale, query?: SystemQuery) => string;
-    ownerSettings: (locale: Locale) => string;
+    ownerSettings: (locale: Locale, group?: SettingGroup) => string;
 };
 
 /** true/false da query; undefined (sem filtro) fica fora da URL. */
@@ -139,7 +140,10 @@ export const paths: AppPaths = {
         limit: query.limit === DEFAULT_LOG_LIMIT ? undefined : query.limit,
     }),
     // NOTA (dez/2026): as configurações da aplicação (ROLE_OWNER).
-    ownerSettings: (locale: Locale): string => `/${locale}/owner/settings`,
+    // O grupo aberto fica na URL; o primeiro (Application) é o padrão.
+    ownerSettings: (locale: Locale, group: SettingGroup = SettingGroup.Application): string => withQuery(`/${locale}/owner/settings`, {
+        group: group === SettingGroup.Application ? undefined : group,
+    }),
 };
 
 /** O mesmo endereço em outro idioma: troca o primeiro segmento. */

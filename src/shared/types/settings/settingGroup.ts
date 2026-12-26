@@ -13,3 +13,9 @@ export enum SettingGroup {
 }
 
 export const SETTING_GROUPS: readonly SettingGroup[] = Object.values(SettingGroup);
+
+const GROUP_NAMES: readonly string[] = SETTING_GROUPS;
+
+export function isSettingGroup(value: unknown): value is SettingGroup {
+    return typeof value === 'string' && GROUP_NAMES.includes(value);
+}
