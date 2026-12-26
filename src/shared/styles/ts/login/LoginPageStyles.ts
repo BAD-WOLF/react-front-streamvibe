@@ -1,6 +1,6 @@
 export const gradients = {
-    gradiente1: "bg-gradient-to-br from-[#667EEA] to-[#764BA2]",
-    gradiente2: "bg-gradient-to-b from-[#F7797D] to-[#FBD786]",
+    gradiente1: "bg-gradient-to-br from-rose to-wine",
+    gradiente2: "bg-gradient-to-b from-rose to-peach",
 };
 
 export const containerClasses: string = `min-h-screen flex justify-center items-center p-5 ${gradients.gradiente1} font-sans`;
@@ -10,10 +10,10 @@ export const formSectionClasses = `px-10 py-12 flex flex-col`;
 
 // NOTA (nov/2026): saiu o console.log(hasError), e o erro passou a pintar o anel de foco.
 export const inputContainer = (focused: boolean, hasError: boolean): string =>
-    `relative mb-6 transition-all rounded-lg ${focused ? (hasError ? "ring-4 ring-red-400/60" : "ring-4 ring-indigo-400") : ""}`;
+    `relative mb-6 transition-all rounded-lg ${focused ? (hasError ? "ring-4 ring-red-400/60" : "ring-4 ring-rose") : ""}`;
 
 export const inputClasses = (hasError: boolean): string =>
-    `w-full px-10 py-3 rounded-lg border-2 text-base outline-none transition-colors focus:border-indigo-500 ${hasError ? "border-red-500" : "border-gray-200"}`;
+    `w-full px-10 py-3 rounded-lg border-2 text-base outline-none transition-colors focus:border-rose ${hasError ? "border-red-500" : "border-gray-200"}`;
 
 export const iconBase = "absolute top-1/2 transform -translate-y-1/2 text-gray-400 text-lg";
 export const buttonBase =

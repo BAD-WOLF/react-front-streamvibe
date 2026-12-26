@@ -1,7 +1,7 @@
 // noinspection TypeScriptExplicitMemberType
 
 export const featuredMovieClasses = {
-    container: "relative rounded-2xl md:rounded-3xl overflow-hidden border border-[#5B21B6]/40 shadow-2xl h-[320px] sm:h-[400px] md:h-[450px] lg:h-[480px]",
+    container: "relative rounded-2xl md:rounded-3xl overflow-hidden border border-rose/40 shadow-2xl h-[320px] sm:h-[400px] md:h-[450px] lg:h-[480px]",
     video: "absolute inset-0 w-full h-full object-cover",
     poster: "absolute inset-0 w-full h-full object-cover",
     overlay: "absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5 md:p-6",

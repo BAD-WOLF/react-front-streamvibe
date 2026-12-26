@@ -1,17 +1,17 @@
 // noinspection TypeScriptExplicitMemberType
 
 // NOTA (nov/2026): o painel do sistema (ROLE_DEV). Mesma linguagem visual da
-// administração (AdminStyles): cartões translúcidos, o roxo dos controles; os
+// administração (AdminStyles): cartões translúcidos, o rosa dos controles; os
 // medidores de uso em verde, âmbar e vermelho, e o texto técnico (comandos,
 // linhas de log) em fonte monoespaçada.
 export const systemClasses = {
     page: "max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 pt-24 pb-12 text-white space-y-6",
     header: "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
-    title: "text-3xl md:text-4xl font-black text-[#F0F4F8] drop-shadow-xl",
+    title: "text-3xl md:text-4xl font-black text-snow drop-shadow-xl",
     subtitle: "text-sm text-white/70",
     controls: "flex flex-wrap items-center gap-3 text-sm",
     toggle: "inline-flex items-center gap-2 cursor-pointer select-none text-white/80",
-    checkbox: "h-4 w-4 accent-[#5B21B6] cursor-pointer",
+    checkbox: "h-4 w-4 accent-rose cursor-pointer",
     readAt: "text-xs text-white/50",
     grid: "grid grid-cols-1 gap-6 lg:grid-cols-2",
     card: "rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6 space-y-4 min-w-0",
@@ -24,8 +24,8 @@ export const systemClasses = {
     label: "text-xs uppercase tracking-wide text-white/50",
     filters: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_2fr_1fr_auto] lg:items-end",
     field: "flex flex-col gap-1 text-sm",
-    input: "rounded-md border border-white/20 bg-[#0E1B2E] px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#5B21B6]",
-    button: "inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5B21B6] to-[#9B111E] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+    input: "rounded-md border border-white/20 bg-panel px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sakura/60",
+    button: "inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-rose to-wine px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     secondaryButton: "inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-white hover:bg-white/20 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     tableWrapper: "overflow-x-auto",
     table: "w-full text-left text-sm",

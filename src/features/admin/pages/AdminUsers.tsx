@@ -5,6 +5,7 @@ import {listUsers} from '@admin/services/adminUsers.service.ts';
 import {readUserListFilters} from '@admin/utils/adminFilters.ts';
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
+import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {EmptyState} from '@shared/components/feedback/EmptyState.tsx';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
@@ -15,6 +16,7 @@ import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {paths, readAdminUsersLocationState} from '@shared/routing/paths.ts';
 import {adminClasses} from '@shared/styles/ts/admin/AdminStyles.ts';
+import {mascotClasses} from '@shared/styles/ts/shared/MascotStyles.ts';
 import type {UserListFilters, UserListResponse} from '@shared/types/admin/index.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -48,9 +50,12 @@ export default function AdminUsers(): ReactElement {
     return (
         <div className={adminClasses.page}>
             <div className={adminClasses.header}>
-                <div>
-                    <h1 className={adminClasses.title}>{t('Accounts')}</h1>
-                    {result.data !== null && <p className={adminClasses.subtitle}>{t('{{count}} accounts found', {count: result.data.total_results})}</p>}
+                <div className={mascotClasses.header}>
+                    <Mascot mood="wave" size="md"/>
+                    <div>
+                        <h1 className={adminClasses.title}>{t('Accounts')}</h1>
+                        {result.data !== null && <p className={adminClasses.subtitle}>{t('{{count}} accounts found', {count: result.data.total_results})}</p>}
+                    </div>
                 </div>
                 <AdminNav/>
             </div>

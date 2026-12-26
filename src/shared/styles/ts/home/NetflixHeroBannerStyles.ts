@@ -29,7 +29,7 @@ export const netflixHeroBannerClasses = {
     title: "text-white mb-3 sm:mb-4 md:mb-6 text-2xl sm:text-3xl md:text-5xl lg:text-6xl drop-shadow-2xl",
     description: "text-white/95 mb-5 sm:mb-6 md:mb-8 text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed max-w-md md:max-w-xl drop-shadow-lg line-clamp-4",
     meta: "flex flex-wrap items-center gap-3 mb-3 text-xs sm:text-sm text-white/80",
-    metaRating: "rounded-full bg-[#5B21B6]/70 px-2.5 py-0.5 font-semibold text-white",
+    metaRating: "rounded-full bg-rose/70 px-2.5 py-0.5 font-semibold text-white",
     
     // Buttons
     buttonsContainer: "flex flex-wrap gap-3 md:gap-4",
@@ -44,7 +44,7 @@ export const netflixHeroBannerClasses = {
     
     // Progress Bar
     progressBarContainer: "absolute bottom-0 left-0 right-0 h-0.5 sm:h-1 bg-white/10 z-20",
-    progressBar: "h-full bg-gradient-to-r from-[#5B21B6] via-[#9B111E] to-[#5B21B6] shadow-lg shadow-[#5B21B6]/50",
+    progressBar: "h-full bg-gradient-to-r from-rose via-wine to-rose shadow-lg shadow-rose/50",
     
     // Fade Transition
     fadeTransition: "absolute bottom-0 left-0 right-0 h-20 sm:h-24 md:h-28 pointer-events-none z-10"
@@ -54,7 +54,7 @@ export const netflixHeroBannerStyles = {
     marginBottom: '0',
     titleTextShadow: '2px 2px 8px rgba(0,0,0,0.8)',
     descriptionTextShadow: '1px 1px 4px rgba(0,0,0,0.8)',
-    fadeTransitionBackground: 'linear-gradient(to top, #0E7490 0%, rgba(14, 116, 144, 0.8) 30%, transparent 100%)'
+    fadeTransitionBackground: 'linear-gradient(to top, var(--color-ink) 0%, rgba(11, 9, 13, 0.8) 30%, transparent 100%)'
 };
 
 export const netflixHeroBannerAnimations = {

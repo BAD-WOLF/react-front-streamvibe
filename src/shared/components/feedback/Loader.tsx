@@ -1,3 +1,4 @@
+import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {feedbackClasses} from '@shared/styles/ts/shared/FeedbackStyles.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -10,8 +11,11 @@ export function Loader({label, inline = false}: { label?: string; inline?: boole
 
     return (
         <div className={feedbackClasses.loaderContainer} role="status">
-            <div className={feedbackClasses.loaderSpinner}/>
-            <span>{label ?? t('Loading...')}</span>
+            <Mascot mood="sleep" size="lg"/>
+            <span className={feedbackClasses.loaderLabel}>
+                <span className={feedbackClasses.loaderSpinner}/>
+                {label ?? t('Loading...')}
+            </span>
         </div>
     );
 }

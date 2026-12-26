@@ -1,8 +1,9 @@
 import {ApiStatus} from '@layout/ApiStatus.tsx';
 import type {Locale} from '@i18n/locales.ts';
 import {apiDocsUrl} from '@shared/api/apiConfig.ts';
+import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
-import {footerAnimations, footerClasses, footerStyles} from '@shared/styles/ts/layout/FooterStyles.ts';
+import {footerAnimations, footerClasses} from '@shared/styles/ts/layout/FooterStyles.ts';
 import {motion} from 'motion/react';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -29,19 +30,9 @@ export function Footer(): ReactElement {
     return (
         <footer className={footerClasses.container}>
             <div className={footerClasses.innerContainer}>
-                {/* Rotating Logo */}
+                {/* NOTA (dez/2026): era a bola "SV" girando. */}
                 <div className={footerClasses.logoContainer}>
-                    <motion.div
-                        className={footerClasses.logoCircle}
-                        style={{
-                            boxShadow: footerStyles.logoShadow,
-                            background: footerStyles.logoBackground,
-                        }}
-                        animate={footerAnimations.logoRotation}
-                        transition={footerAnimations.logoTransition}
-                    >
-                        <span className={footerClasses.logoText}>SV</span>
-                    </motion.div>
+                    <Mascot mood="popcorn" size="md"/>
                 </div>
 
                 {/* Links */}
