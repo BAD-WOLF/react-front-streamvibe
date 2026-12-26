@@ -170,7 +170,7 @@ function Prop({mood}: { mood: MascotMood }): ReactElement {
  *
  * NOTA (dez/2026): criada com o tema escuro novo.
  */
-export function Mascot({mood, size = 'md', className = ''}: {
+function DrawnMascot({mood, size = 'md', className = ''}: {
     mood: MascotMood;
     size?: keyof typeof mascotClasses.sizes;
     className?: string;
@@ -211,5 +211,39 @@ export function Mascot({mood, size = 'md', className = ''}: {
             <path d="M82 33 Q80 25 85 18" fill="none" {...LINE} strokeWidth={1.4}/>
             <Prop mood={mood}/>
         </svg>
+    );
+}
+
+const FILES: Record<string, string> = import.meta.glob<string>('../../assets/mascot/*.{png,webp,svg,gif}', {
+    eager: true, query: '?url', import: 'default',
+});
+
+/** As imagens da pasta, pelo nome do arquivo sem a extensão (wave.png = a pose "wave"). */
+const IMAGES: Map<string, string> = new Map<string, string>(
+    Object.entries(FILES).map(([path, url]: [string, string]): [string, string] => [path.replace(/^.*\/|\.\w+$/g, ''), url]),
+);
+
+/**
+ * A personagem das telas. É só enfeite: o texto ao lado já diz tudo, então o
+ * leitor de tela pula a imagem.
+ *
+ * NOTA (dez/2026): uma imagem em src/shared/assets/mascot com o nome da pose
+ * (o README de lá tem a lista) entra no lugar do desenho; sem ela, vale a Vivi.
+ */
+export function Mascot({mood, size = 'md', className = ''}: {
+    mood: MascotMood;
+    size?: keyof typeof mascotClasses.sizes;
+    className?: string;
+}): ReactElement {
+    const image: string | undefined = IMAGES.get(mood);
+    if (image === undefined) return <DrawnMascot mood={mood} size={size} className={className}/>;
+
+    return (
+        <img
+            src={image}
+            alt=""
+            draggable={false}
+            className={`${mascotClasses.root} ${mascotClasses.floating} ${mascotClasses.sizes[size]} object-contain ${className}`}
+        />
     );
 }
