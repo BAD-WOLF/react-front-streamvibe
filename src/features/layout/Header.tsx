@@ -105,11 +105,16 @@ export function Header(): ReactElement {
     const adminItems: MenuItem[] = session.user !== null && includesRole(session.user.role, Role.Admin)
         ? [{label: t('Administration'), to: paths.adminUsers(locale)}]
         : [];
+    // NOTA (dez/2026): as configurações da aplicação, só para o owner.
+    const ownerItems: MenuItem[] = session.user !== null && includesRole(session.user.role, Role.Owner)
+        ? [{label: t('Settings'), to: paths.ownerSettings(locale)}]
+        : [];
     const accountItems: MenuItem[] = session.isAuthenticated
         ? [
             {label: t('My account'), to: paths.account(locale)},
             ...systemItems,
             ...adminItems,
+            ...ownerItems,
             {label: t('Log out'), onClick: (): void => {
                 // NOTA (nov/2026): o endSession() esquece o token na hora (aqui e
                 // nas outras abas) e só depois espera a API apagar o cookie.

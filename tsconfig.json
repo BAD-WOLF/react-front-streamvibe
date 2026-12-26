@@ -21,6 +21,9 @@
       "@layout/*": [
         "src/features/layout/*"
       ],
+      "@settings/*": [
+        "src/features/settings/*"
+      ],
       "@shared/*": [
         "src/shared/*"
       ],

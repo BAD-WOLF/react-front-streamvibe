@@ -274,6 +274,9 @@
             }
           }
         }
+      },
+      "new": {
+        "value": "Escribe el nuevo valor"
       }
     },
     "something": {
@@ -593,7 +596,14 @@
     },
     "found.": "No encontrado.",
     "blocked": "No bloqueada",
-    "installed": "No instalado"
+    "installed": "No instalado",
+    "defined": {
+      "in": {
+        "the": {
+          "environment.": "No definida en el entorno."
+        }
+      }
+    }
   },
   "Access": {
     "token": {
@@ -875,6 +885,332 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "variables": {
+        "of": {
+          "the": {
+            "API:": {
+              "where": {
+                "each": {
+                  "value": {
+                    "comes": {
+                      "from,": {
+                        "and": {
+                          "the": {
+                            "ones": {
+                              "you": {
+                                "can": {
+                                  "change": {
+                                    "here.": "Las variables de entorno de la API: de dónde viene cada valor, y las que puedes cambiar aquí."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "the": {
+        "API": {
+          "runs": {
+            "in.": "El entorno en el que corre la API."
+          }
+        }
+      }
+    },
+    "value": {
+      "saved": {
+        "in": {
+          "this": {
+            "panel": {
+              "no": {
+                "longer": {
+                  "opens": {
+                    "(the": {
+                      "APP_SECRET": {
+                        "changed),": {
+                          "so": {
+                            "the": {
+                              "environment": {
+                                "counts.": {
+                                  "Save": {
+                                    "it": {
+                                      "again": {
+                                        "or": {
+                                          "remove": {
+                                            "it.": "El valor guardado en este panel ya no se puede abrir (el APP_SECRET cambió), así que vale el del entorno. Guárdalo de nuevo o quítalo."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "front": {
+      "reads": {
+        "these": {
+          "when": {
+            "it": {
+              "opens:": {
+                "a": {
+                  "change": {
+                    "shows": {
+                      "after": {
+                        "the": {
+                          "page": {
+                            "is": {
+                              "reloaded.": {
+                                "The": {
+                                  "allowed": {
+                                    "hosts": {
+                                      "are": {
+                                        "for": {
+                                          "the": {
+                                            "dev": {
+                                              "server": {
+                                                "of": {
+                                                  "the": {
+                                                    "front,": {
+                                                      "which": {
+                                                        "restarts": {
+                                                          "by": {
+                                                            "itself.": "El front las lee al abrirse: un cambio se ve después de recargar la página. Los hosts aceptados son del servidor de desarrollo del front, que se reinicia solo."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "address": {
+      "of": {
+        "the": {
+          "front": {
+            "in": {
+              "the": {
+                "links": {
+                  "of": {
+                    "the": {
+                      "emails.": "La dirección del front en los enlaces de los correos."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "database.": "La dirección de la base de datos.",
+          "API": {
+            "for": {
+              "the": {
+                "front": {
+                  "(empty": {
+                    "=": {
+                      "the": {
+                        "one": {
+                          "of": {
+                            "its": {
+                              "build).": "La dirección de la API para el front (vacío = la de su build)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "key": {
+      "of": {
+        "the": {
+          "API:": {
+            "signatures,": {
+              "and": {
+                "the": {
+                  "encryption": {
+                    "of": {
+                      "the": {
+                        "secrets": {
+                          "saved": {
+                            "here.": "La clave de la API: firmas, y el cifrado de los secretos guardados aquí."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "movie": {
+            "database": {
+              "(TMDB).": "La clave de la base de películas (TMDB)."
+            }
+          }
+        }
+      }
+    },
+    "origins": {
+      "that": {
+        "can": {
+          "call": {
+            "the": {
+              "API": {
+                "from": {
+                  "a": {
+                    "browser.": "Los orígenes que pueden llamar a la API desde un navegador."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "of": {
+        "the": {
+          "images": {
+            "of": {
+              "the": {
+                "front,": {
+                  "besides": {
+                    "the": {
+                      "API.": "Los orígenes de las imágenes del front, además de la API."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "frames": {
+            "of": {
+              "the": {
+                "front": {
+                  "(the": {
+                    "trailers).": "Los orígenes de los frames del front (los tráileres)."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "cookie": {
+        "only": {
+          "over": {
+            "HTTPS.": "La cookie de la sesión solo por HTTPS."
+          }
+        }
+      }
+    },
+    "private": {
+      "key": {
+        "that": {
+          "signs": {
+            "the": {
+              "login": {
+                "tokens.": "La clave privada que firma los tokens de inicio de sesión."
+              }
+            }
+          }
+        }
+      }
+    },
+    "public": {
+      "key": {
+        "that": {
+          "checks": {
+            "the": {
+              "login": {
+                "tokens.": "La clave pública que verifica los tokens de inicio de sesión."
+              }
+            }
+          }
+        }
+      }
+    },
+    "passphrase": {
+      "of": {
+        "the": {
+          "private": {
+            "key.": "La frase de contraseña de la clave privada."
+          }
+        }
+      }
+    },
+    "lowest": {
+      "level": {
+        "written": {
+          "to": {
+            "the": {
+              "log": {
+                "file.": "El nivel más bajo que se escribe en el archivo de log."
+              }
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "the": {
+        "dev": {
+          "server": {
+            "of": {
+              "the": {
+                "front": {
+                  "accepts.": "Los hosts que acepta el servidor de desarrollo del front."
                 }
               }
             }
@@ -1251,6 +1587,97 @@
           }
         }
       }
+    },
+    "value": {
+      "saved": {
+        "here": {
+          "wins": {
+            "over": {
+              "the": {
+                "variables": {
+                  "of": {
+                    "the": {
+                      "server,": {
+                        "the": {
+                          ".env": {
+                            "files": {
+                              "and": {
+                                "the": {
+                                  "vault,": {
+                                    "from": {
+                                      "the": {
+                                        "next": {
+                                          "request": {
+                                            "on.": {
+                                              "Secrets": {
+                                                "never": {
+                                                  "come": {
+                                                    "back:": {
+                                                      "a": {
+                                                        "fingerprint": {
+                                                          "tells": {
+                                                            "whether": {
+                                                              "two": {
+                                                                "sources": {
+                                                                  "have": {
+                                                                    "the": {
+                                                                      "same": {
+                                                                        "value.": "Un valor guardado aquí tiene prioridad sobre las variables del servidor, los archivos .env y la bóveda, a partir de la próxima solicitud. Los secretos nunca vuelven: una huella indica si dos fuentes tienen el mismo valor."
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "regular": {
+      "expression": {
+        "without": {
+          "delimiters,": {
+            "or": {
+              "*": {
+                "for": {
+                  "any": {
+                    "origin.": "Una expresión regular sin delimitadores, o * para cualquier origen."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "DSN": {
+      "like": {
+        "scheme://user:password@host:port.": "Un DSN como esquema://usuario:contraseña@host:puerto."
+      }
     }
   },
   "If": {
@@ -1314,7 +1741,8 @@
     }
   },
   "New": {
-    "password": "Contraseña nueva"
+    "password": "Contraseña nueva",
+    "value": "Valor nuevo"
   },
   "Resetting...": "Cambiando...",
   "Reset": {
@@ -1480,6 +1908,11 @@
         "my": {
           "language": "Solo imágenes en mi idioma"
         }
+      }
+    },
+    "on": {
+      "the": {
+        "server": "Solo en el servidor"
       }
     }
   },
@@ -1906,6 +2339,28 @@
           }
         }
       }
+    },
+    "origins": {
+      "the": {
+        "front": {
+          "can": {
+            "call,": {
+              "besides": {
+                "the": {
+                  "API.": "Otros orígenes que el front puede llamar, además de la API."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "variables": {
+      "of": {
+        "the": {
+          "environment": "Otras variables del entorno"
+        }
+      }
     }
   },
   "Unblock": {
@@ -2018,7 +2473,8 @@
   },
   "Former": {
     "role": "Rol anterior",
-    "reason": "Motivo anterior"
+    "reason": "Motivo anterior",
+    "value": "Valor anterior"
   },
   "User": "Usuario",
   "Developer": "Desarrollador",
@@ -2094,6 +2550,13 @@
   "How": {
     "many": {
       "lines": "Cuántas líneas"
+    },
+    "the": {
+      "API": {
+        "sends": {
+          "email.": "Cómo la API envía correos."
+        }
+      }
     }
   },
   "Secrets": {
@@ -2221,7 +2684,8 @@
         }
       }
     },
-    "use": "En uso"
+    "use": "En uso",
+    "effect": "En vigor"
   },
   "Parent": "Padre",
   "State": "Estado",
@@ -2300,6 +2764,9 @@
   "Security": {
     "fixes": {
       "until": "Correcciones de seguridad hasta"
+    },
+    "and": {
+      "sessions": "Seguridad y sesiones"
     }
   },
   "Bundles": {
@@ -2344,5 +2811,390 @@
   "Zombie": "Zombi",
   "Idle": "Inactivo",
   "Dead": "Terminado",
-  "Unknown": "Desconocido"
+  "Unknown": "Desconocido",
+  "Settings": "Configuración",
+  "fingerprint": {
+    "{{fingerprint}}": "huella {{fingerprint}}"
+  },
+  "(empty)": "(vacío)",
+  "Hidden": "Oculto",
+  "Unreadable": "Ilegible",
+  "{{name}}": {
+    "was": {
+      "saved:": {
+        "it": {
+          "counts": {
+            "from": {
+              "the": {
+                "next": {
+                  "request.": "{{name}} se guardó: vale a partir de la próxima solicitud."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "no": {
+      "longer": {
+        "has": {
+          "an": {
+            "override:": {
+              "the": {
+                "environment": {
+                  "counts": {
+                    "again.": "{{name}} ya no tiene valor en el panel: vuelve a valer el del entorno."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "On": {
+    "(true)": "Activado (true)",
+    "or": {
+      "off.": "Activado o desactivado."
+    }
+  },
+  "Off": {
+    "(false)": "Desactivado (false)"
+  },
+  "Override": {
+    "for": {
+      "this": {
+        "panel": "Valor en este panel"
+      }
+    },
+    "no": {
+      "longer": {
+        "opens": "Valor del panel ilegible"
+      }
+    }
+  },
+  "Save": "Guardar",
+  "Remove": {
+    "the": {
+      "override": "Quitar el valor del panel"
+    }
+  },
+  "Saved": {
+    "in": {
+      "this": {
+        "panel": {
+          "on": {
+            "{{date}}": {
+              "by": {
+                "{{who}}.": "Guardado en este panel el {{date}} por {{who}}."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "the": {
+    "console": {
+      "(server)": "la consola (servidor)"
+    }
+  },
+  "From:": {
+    "{{origin}}": "Viene de: {{origin}}"
+  },
+  "Secret": "Secreto",
+  "Overridden": {
+    "in": {
+      "this": {
+        "panel": "Definida en este panel"
+      }
+    }
+  },
+  "Sources": {
+    "of": {
+      "the": {
+        "environment": "Fuentes del entorno"
+      }
+    }
+  },
+  "Changed": {
+    "only": {
+      "on": {
+        "the": {
+          "server:": {
+            "the": {
+              ".env": {
+                "files,": {
+                  "the": {
+                    "vault": {
+                      "or": {
+                        "the": {
+                          "variables": {
+                            "of": {
+                              "the": {
+                                "server.": "Solo se cambia en el servidor: en los archivos .env, en la bóveda o en las variables del servidor."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Source": "Fuente",
+  "Value": "Valor",
+  "Application": "Aplicación",
+  "Sending": {
+    "email": "Envío de correo"
+  },
+  "Integrations": "Integraciones",
+  "Front": {
+    "configuration": "Configuración del front"
+  },
+  "Applies": {
+    "to": {
+      "the": {
+        "requests": {
+          "of": {
+            "the": {
+              "API;": {
+                "the": {
+                  "console": {
+                    "commands": {
+                      "use": {
+                        "the": {
+                          "level": {
+                            "of": {
+                              "the": {
+                                "environment.": "Vale para las solicitudes de la API; los comandos de la consola usan el nivel del entorno."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Text": {
+    "in": {
+      "one": {
+        "line.": "Texto en una línea."
+      }
+    }
+  },
+  "One": {
+    "of": {
+      "the": {
+        "options.": "Una de las opciones."
+      }
+    }
+  },
+  "An": {
+    "address": {
+      "with": {
+        "http://": {
+          "or": {
+            "https://": {
+              "—": {
+                "{hostname}": {
+                  "is": {
+                    "the": {
+                      "host": {
+                        "the": {
+                          "page": {
+                            "was": {
+                              "opened": {
+                                "on.": "Una dirección con http:// o https:// — {hostname} es el host en el que se abrió la página."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Host": {
+    "names": {
+      "separated": {
+        "by": {
+          "commas": {
+            "(.example.com": {
+              "covers": {
+                "the": {
+                  "subdomains),": {
+                    "or": {
+                      "*": {
+                        "for": {
+                          "any": {
+                            "host.": "Nombres de host separados por comas (.example.com cubre los subdominios), o * para cualquier host."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Origins": {
+    "like": {
+      "https://example.com,": {
+        "separated": {
+          "by": {
+            "commas.": "Orígenes como https://example.com, separados por comas."
+          }
+        }
+      }
+    }
+  },
+  "Where": {
+    "the": {
+      "errors": {
+        "of": {
+          "the": {
+            "API": {
+              "are": {
+                "reported": {
+                  "(empty": {
+                    "=": {
+                      "off).": "A dónde se reportan los errores de la API (vacío = desactivado)."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Variable": {
+    "of": {
+      "the": {
+        "server": "Variable del servidor"
+      }
+    }
+  },
+  "Vault": {
+    "of": {
+      "secrets": "Bóveda de secretos"
+    }
+  },
+  "Default": {
+    "of": {
+      "the": {
+        "configuration": "Valor por defecto de la configuración"
+      }
+    }
+  },
+  "Loaded": {
+    "by": {
+      "Dotenv": "Cargada por Dotenv"
+    }
+  },
+  "Setting": {
+    "changed": {
+      "in": {
+        "the": {
+          "panel": "Configuración cambiada en el panel"
+        }
+      }
+    },
+    "override": {
+      "removed": "Valor del panel quitado"
+    },
+    "name": "Variable"
+  },
+  "Secret:": {
+    "the": {
+      "value": {
+        "is": {
+          "not": {
+            "recorded": "Secreto: el valor no se registra"
+          }
+        }
+      }
+    }
+  },
+  "Defined": {
+    "in": {
+      "the": {
+        ".env": {
+          "files": {
+            "or": {
+              "in": {
+                "the": {
+                  "vault,": {
+                    "but": {
+                      "unknown": {
+                        "to": {
+                          "the": {
+                            "panel:": {
+                              "shown": {
+                                "for": {
+                                  "checking,": {
+                                    "read-only": {
+                                      "and": {
+                                        "with": {
+                                          "the": {
+                                            "value": {
+                                              "hidden,": {
+                                                "as": {
+                                                  "they": {
+                                                    "may": {
+                                                      "be": {
+                                                        "secrets.": "Definidas en los archivos .env o en la bóveda, pero que el panel no conoce: aparecen para consulta, solo lectura y con el valor oculto, porque pueden ser secretos."
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

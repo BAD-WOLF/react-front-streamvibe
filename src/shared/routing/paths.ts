@@ -85,6 +85,7 @@ export type AppPaths = {
     adminUser: (locale: Locale, userId: number) => string;
     auditLog: (locale: Locale, query?: AuditLogFilters) => string;
     system: (locale: Locale, query?: SystemQuery) => string;
+    ownerSettings: (locale: Locale) => string;
 };
 
 /** true/false da query; undefined (sem filtro) fica fora da URL. */
@@ -137,6 +138,8 @@ export const paths: AppPaths = {
         search: query.search?.trim(),
         limit: query.limit === DEFAULT_LOG_LIMIT ? undefined : query.limit,
     }),
+    // NOTA (dez/2026): as configurações da aplicação (ROLE_OWNER).
+    ownerSettings: (locale: Locale): string => `/${locale}/owner/settings`,
 };
 
 /** O mesmo endereço em outro idioma: troca o primeiro segmento. */

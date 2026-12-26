@@ -8,6 +8,13 @@ services:
       # o aviso de arquivo alterado não chega ao container; com o polling, o Vite
       # confere os arquivos sozinho e atualiza a tela. Em Linux ou macOS, pode ser "false".
       CHOKIDAR_USEPOLLING: "true"
+      # NOTA (dez/2026): o vite.config.ts pede à API os hosts que o servidor de
+      # dev aceita (FRONT_ALLOWED_HOSTS, que o owner troca no painel). De dentro
+      # do container, a API que roda na máquina (porta 8000) é a
+      # host.docker.internal (extra_hosts abaixo).
+      STREAMVIBE_BACKEND_URL: http://host.docker.internal:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "5173:5173"
     # NOTA (nov/2026): o código da máquina entra no container, e o `yarn dev`
