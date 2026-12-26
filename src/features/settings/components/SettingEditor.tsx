@@ -1,0 +1,143 @@
+import type {Locale} from '@i18n/locales.ts';
+import type {Translation} from '@i18n/translation.ts';
+import {resetSetting, updateSetting} from '@settings/services/settings.service.ts';
+import {settingTypeHint} from '@settings/utils/settingLabels.ts';
+import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
+import {useLocale} from '@shared/hooks/useLocale.ts';
+import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
+import type {ApiResult} from '@shared/types/api/envelope.ts';
+import {type Setting, type SettingResponse, type SettingSource, SettingType} from '@shared/types/settings/index.ts';
+import {RotateCcw, Save} from 'lucide-react';
+import {type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+
+const TRUE_TEXTS: readonly string[] = ['1', 'true', 'on', 'yes'];
+
+/** O valor que o campo mostra ao abrir: o que vale agora — nunca o de um segredo. */
+function initialValue(setting: Setting): string {
+    if (setting.secret) return '';
+    const active: SettingSource | undefined = setting.sources.find((source: SettingSource): boolean => source.active);
+    const current: string = (setting.override?.readable === true ? setting.override.value : active?.value) ?? '';
+
+    switch (setting.type) {
+        case SettingType.Boolean:
+            return TRUE_TEXTS.includes(current.trim().toLowerCase()) ? 'true' : 'false';
+        case SettingType.Choice:
+            return setting.choices.includes(current) ? current : (setting.choices[0] ?? '');
+        case SettingType.Text:
+        case SettingType.Url:
+        case SettingType.Regex:
+        case SettingType.HostList:
+        case SettingType.OriginList:
+        case SettingType.Dsn:
+            return current;
+    }
+}
+
+/**
+ * O campo que grava o override de uma configuração, no formato dela (lista
+ * para escolher, liga/desliga, senha para os segredos — que nunca vêm
+ * preenchidos), e o botão que remove o override. A API confere o valor; o
+ * erro dela (o formato, ou um valor que trancaria o painel) aparece aqui.
+ *
+ * Depois de gravar ou remover, `onChanged` recebe a mensagem para a tela
+ * (quem usa lê a lista de novo).
+ *
+ * NOTA (dez/2026): criado com as configurações do owner.
+ */
+export function SettingEditor({setting, onChanged}: { setting: Setting; onChanged: (message: string) => void }): ReactElement {
+    const {t}: Translation = useTranslation();
+    const locale: Locale = useLocale();
+    const [value, setValue]: [string, Dispatch<SetStateAction<string>>] = useState<string>(initialValue(setting));
+    const [busy, setBusy]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
+    const [error, setError]: [unknown, Dispatch<SetStateAction<unknown>>] = useState<unknown>(null);
+    const fieldId: string = `setting-${setting.name}`;
+
+    /** Roda uma ação; `success` monta a mensagem. */
+    const run: (action: () => Promise<ApiResult<SettingResponse>>, success: string) => Promise<void> =
+        async (action: () => Promise<ApiResult<SettingResponse>>, success: string): Promise<void> => {
+            setBusy(true);
+            setError(null);
+            try {
+                await action();
+                onChanged(success);
+            } catch (caught: unknown) {
+                setError(caught);
+            } finally {
+                setBusy(false);
+            }
+        };
+
+    const save: (event: FormEvent<HTMLFormElement>) => void = (event: FormEvent<HTMLFormElement>): void => {
+        event.preventDefault();
+        void run(
+            (): Promise<ApiResult<SettingResponse>> => updateSetting(locale, setting.name, {value}),
+            t('{{name}} was saved: it counts from the next request.', {name: setting.name}),
+        );
+    };
+    const reset: () => void = (): void => {
+        void run(
+            (): Promise<ApiResult<SettingResponse>> => resetSetting(locale, setting.name),
+            t('{{name}} no longer has an override: the environment counts again.', {name: setting.name}),
+        );
+    };
+    const change: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void =
+        (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => setValue(event.target.value);
+
+    const field: () => ReactElement = (): ReactElement => {
+        switch (setting.type) {
+            case SettingType.Boolean:
+                return (
+                    <select id={fieldId} className={settingsClasses.input} value={value} onChange={change}>
+                        <option value="true">{t('On (true)')}</option>
+                        <option value="false">{t('Off (false)')}</option>
+                    </select>
+                );
+            case SettingType.Choice:
+                return (
+                    <select id={fieldId} className={settingsClasses.input} value={value} onChange={change}>
+                        {setting.choices.map((choice: string): ReactElement => <option key={choice} value={choice}>{choice}</option>)}
+                    </select>
+                );
+            case SettingType.Text:
+            case SettingType.Url:
+            case SettingType.Regex:
+            case SettingType.HostList:
+            case SettingType.OriginList:
+            case SettingType.Dsn:
+                return (
+                    <input
+                        id={fieldId}
+                        className={settingsClasses.input}
+                        type={setting.secret ? 'password' : 'text'}
+                        autoComplete={setting.secret ? 'new-password' : 'off'}
+                        spellCheck={false}
+                        value={value}
+                        placeholder={setting.secret ? t('Type the new value') : ''}
+                        onChange={change}
+                    />
+                );
+        }
+    };
+
+    return (
+        <form className={settingsClasses.editor} onSubmit={save}>
+            <label className={settingsClasses.field} htmlFor={fieldId}>
+                <span className={settingsClasses.label}>{t('Override for this panel')}</span>
+            </label>
+            {field()}
+            <p className={settingsClasses.hint}>{settingTypeHint(t, setting.type)}</p>
+            {error !== null && <ErrorMessage error={error}/>}
+            <div className={settingsClasses.actions}>
+                <button type="submit" className={settingsClasses.button} disabled={busy || (!setting.allows_empty && value.trim() === '')}>
+                    <Save className="w-4 h-4" aria-hidden="true"/> {t('Save')}
+                </button>
+                {setting.override !== null && (
+                    <button type="button" className={settingsClasses.secondaryButton} disabled={busy} onClick={reset}>
+                        <RotateCcw className="w-4 h-4" aria-hidden="true"/> {t('Remove the override')}
+                    </button>
+                )}
+            </div>
+        </form>
+    );
+}

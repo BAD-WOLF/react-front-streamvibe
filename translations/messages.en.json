@@ -274,6 +274,9 @@
             }
           }
         }
+      },
+      "new": {
+        "value": "Type the new value"
       }
     },
     "something": {
@@ -593,7 +596,14 @@
     },
     "found.": "Not found.",
     "blocked": "Not blocked",
-    "installed": "Not installed"
+    "installed": "Not installed",
+    "defined": {
+      "in": {
+        "the": {
+          "environment.": "Not defined in the environment."
+        }
+      }
+    }
   },
   "Access": {
     "token": {
@@ -874,6 +884,332 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "variables": {
+        "of": {
+          "the": {
+            "API:": {
+              "where": {
+                "each": {
+                  "value": {
+                    "comes": {
+                      "from,": {
+                        "and": {
+                          "the": {
+                            "ones": {
+                              "you": {
+                                "can": {
+                                  "change": {
+                                    "here.": "The environment variables of the API: where each value comes from, and the ones you can change here."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "the": {
+        "API": {
+          "runs": {
+            "in.": "The environment the API runs in."
+          }
+        }
+      }
+    },
+    "value": {
+      "saved": {
+        "in": {
+          "this": {
+            "panel": {
+              "no": {
+                "longer": {
+                  "opens": {
+                    "(the": {
+                      "APP_SECRET": {
+                        "changed),": {
+                          "so": {
+                            "the": {
+                              "environment": {
+                                "counts.": {
+                                  "Save": {
+                                    "it": {
+                                      "again": {
+                                        "or": {
+                                          "remove": {
+                                            "it.": "The value saved in this panel no longer opens (the APP_SECRET changed), so the environment counts. Save it again or remove it."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "front": {
+      "reads": {
+        "these": {
+          "when": {
+            "it": {
+              "opens:": {
+                "a": {
+                  "change": {
+                    "shows": {
+                      "after": {
+                        "the": {
+                          "page": {
+                            "is": {
+                              "reloaded.": {
+                                "The": {
+                                  "allowed": {
+                                    "hosts": {
+                                      "are": {
+                                        "for": {
+                                          "the": {
+                                            "dev": {
+                                              "server": {
+                                                "of": {
+                                                  "the": {
+                                                    "front,": {
+                                                      "which": {
+                                                        "restarts": {
+                                                          "by": {
+                                                            "itself.": "The front reads these when it opens: a change shows after the page is reloaded. The allowed hosts are for the dev server of the front, which restarts by itself."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "address": {
+      "of": {
+        "the": {
+          "front": {
+            "in": {
+              "the": {
+                "links": {
+                  "of": {
+                    "the": {
+                      "emails.": "The address of the front in the links of the emails."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "database.": "The address of the database.",
+          "API": {
+            "for": {
+              "the": {
+                "front": {
+                  "(empty": {
+                    "=": {
+                      "the": {
+                        "one": {
+                          "of": {
+                            "its": {
+                              "build).": "The address of the API for the front (empty = the one of its build)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "key": {
+      "of": {
+        "the": {
+          "API:": {
+            "signatures,": {
+              "and": {
+                "the": {
+                  "encryption": {
+                    "of": {
+                      "the": {
+                        "secrets": {
+                          "saved": {
+                            "here.": "The key of the API: signatures, and the encryption of the secrets saved here."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "movie": {
+            "database": {
+              "(TMDB).": "The key of the movie database (TMDB)."
+            }
+          }
+        }
+      }
+    },
+    "origins": {
+      "that": {
+        "can": {
+          "call": {
+            "the": {
+              "API": {
+                "from": {
+                  "a": {
+                    "browser.": "The origins that can call the API from a browser."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "of": {
+        "the": {
+          "images": {
+            "of": {
+              "the": {
+                "front,": {
+                  "besides": {
+                    "the": {
+                      "API.": "The origins of the images of the front, besides the API."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "frames": {
+            "of": {
+              "the": {
+                "front": {
+                  "(the": {
+                    "trailers).": "The origins of the frames of the front (the trailers)."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "cookie": {
+        "only": {
+          "over": {
+            "HTTPS.": "The session cookie only over HTTPS."
+          }
+        }
+      }
+    },
+    "private": {
+      "key": {
+        "that": {
+          "signs": {
+            "the": {
+              "login": {
+                "tokens.": "The private key that signs the login tokens."
+              }
+            }
+          }
+        }
+      }
+    },
+    "public": {
+      "key": {
+        "that": {
+          "checks": {
+            "the": {
+              "login": {
+                "tokens.": "The public key that checks the login tokens."
+              }
+            }
+          }
+        }
+      }
+    },
+    "passphrase": {
+      "of": {
+        "the": {
+          "private": {
+            "key.": "The passphrase of the private key."
+          }
+        }
+      }
+    },
+    "lowest": {
+      "level": {
+        "written": {
+          "to": {
+            "the": {
+              "log": {
+                "file.": "The lowest level written to the log file."
+              }
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "the": {
+        "dev": {
+          "server": {
+            "of": {
+              "the": {
+                "front": {
+                  "accepts.": "The hosts the dev server of the front accepts."
                 }
               }
             }
@@ -1248,6 +1584,97 @@
           }
         }
       }
+    },
+    "value": {
+      "saved": {
+        "here": {
+          "wins": {
+            "over": {
+              "the": {
+                "variables": {
+                  "of": {
+                    "the": {
+                      "server,": {
+                        "the": {
+                          ".env": {
+                            "files": {
+                              "and": {
+                                "the": {
+                                  "vault,": {
+                                    "from": {
+                                      "the": {
+                                        "next": {
+                                          "request": {
+                                            "on.": {
+                                              "Secrets": {
+                                                "never": {
+                                                  "come": {
+                                                    "back:": {
+                                                      "a": {
+                                                        "fingerprint": {
+                                                          "tells": {
+                                                            "whether": {
+                                                              "two": {
+                                                                "sources": {
+                                                                  "have": {
+                                                                    "the": {
+                                                                      "same": {
+                                                                        "value.": "A value saved here wins over the variables of the server, the .env files and the vault, from the next request on. Secrets never come back: a fingerprint tells whether two sources have the same value."
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "regular": {
+      "expression": {
+        "without": {
+          "delimiters,": {
+            "or": {
+              "*": {
+                "for": {
+                  "any": {
+                    "origin.": "A regular expression without delimiters, or * for any origin."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "DSN": {
+      "like": {
+        "scheme://user:password@host:port.": "A DSN like scheme://user:password@host:port."
+      }
     }
   },
   "If": {
@@ -1311,7 +1738,8 @@
     }
   },
   "New": {
-    "password": "New password"
+    "password": "New password",
+    "value": "New value"
   },
   "Resetting...": "Resetting...",
   "Reset": {
@@ -1477,6 +1905,11 @@
         "my": {
           "language": "Only images in my language"
         }
+      }
+    },
+    "on": {
+      "the": {
+        "server": "Only on the server"
       }
     }
   },
@@ -1897,6 +2330,28 @@
           }
         }
       }
+    },
+    "origins": {
+      "the": {
+        "front": {
+          "can": {
+            "call,": {
+              "besides": {
+                "the": {
+                  "API.": "Other origins the front can call, besides the API."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "variables": {
+      "of": {
+        "the": {
+          "environment": "Other variables of the environment"
+        }
+      }
     }
   },
   "Unblock": {
@@ -2008,7 +2463,8 @@
   },
   "Former": {
     "role": "Former role",
-    "reason": "Former reason"
+    "reason": "Former reason",
+    "value": "Former value"
   },
   "User": "User",
   "Developer": "Developer",
@@ -2084,6 +2540,13 @@
   "How": {
     "many": {
       "lines": "How many lines"
+    },
+    "the": {
+      "API": {
+        "sends": {
+          "email.": "How the API sends email."
+        }
+      }
     }
   },
   "Secrets": {
@@ -2211,7 +2674,8 @@
         }
       }
     },
-    "use": "In use"
+    "use": "In use",
+    "effect": "In effect"
   },
   "Parent": "Parent",
   "State": "State",
@@ -2290,6 +2754,9 @@
   "Security": {
     "fixes": {
       "until": "Security fixes until"
+    },
+    "and": {
+      "sessions": "Security and sessions"
     }
   },
   "Bundles": {
@@ -2334,5 +2801,390 @@
   "Zombie": "Zombie",
   "Idle": "Idle",
   "Dead": "Dead",
-  "Unknown": "Unknown"
+  "Unknown": "Unknown",
+  "Settings": "Settings",
+  "fingerprint": {
+    "{{fingerprint}}": "fingerprint {{fingerprint}}"
+  },
+  "(empty)": "(empty)",
+  "Hidden": "Hidden",
+  "Unreadable": "Unreadable",
+  "{{name}}": {
+    "was": {
+      "saved:": {
+        "it": {
+          "counts": {
+            "from": {
+              "the": {
+                "next": {
+                  "request.": "{{name}} was saved: it counts from the next request."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "no": {
+      "longer": {
+        "has": {
+          "an": {
+            "override:": {
+              "the": {
+                "environment": {
+                  "counts": {
+                    "again.": "{{name}} no longer has an override: the environment counts again."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "On": {
+    "(true)": "On (true)",
+    "or": {
+      "off.": "On or off."
+    }
+  },
+  "Off": {
+    "(false)": "Off (false)"
+  },
+  "Override": {
+    "for": {
+      "this": {
+        "panel": "Override for this panel"
+      }
+    },
+    "no": {
+      "longer": {
+        "opens": "Override no longer opens"
+      }
+    }
+  },
+  "Save": "Save",
+  "Remove": {
+    "the": {
+      "override": "Remove the override"
+    }
+  },
+  "Saved": {
+    "in": {
+      "this": {
+        "panel": {
+          "on": {
+            "{{date}}": {
+              "by": {
+                "{{who}}.": "Saved in this panel on {{date}} by {{who}}."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "the": {
+    "console": {
+      "(server)": "the console (server)"
+    }
+  },
+  "From:": {
+    "{{origin}}": "From: {{origin}}"
+  },
+  "Secret": "Secret",
+  "Overridden": {
+    "in": {
+      "this": {
+        "panel": "Overridden in this panel"
+      }
+    }
+  },
+  "Sources": {
+    "of": {
+      "the": {
+        "environment": "Sources of the environment"
+      }
+    }
+  },
+  "Changed": {
+    "only": {
+      "on": {
+        "the": {
+          "server:": {
+            "the": {
+              ".env": {
+                "files,": {
+                  "the": {
+                    "vault": {
+                      "or": {
+                        "the": {
+                          "variables": {
+                            "of": {
+                              "the": {
+                                "server.": "Changed only on the server: the .env files, the vault or the variables of the server."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Source": "Source",
+  "Value": "Value",
+  "Application": "Application",
+  "Sending": {
+    "email": "Sending email"
+  },
+  "Integrations": "Integrations",
+  "Front": {
+    "configuration": "Front configuration"
+  },
+  "Applies": {
+    "to": {
+      "the": {
+        "requests": {
+          "of": {
+            "the": {
+              "API;": {
+                "the": {
+                  "console": {
+                    "commands": {
+                      "use": {
+                        "the": {
+                          "level": {
+                            "of": {
+                              "the": {
+                                "environment.": "Applies to the requests of the API; the console commands use the level of the environment."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Text": {
+    "in": {
+      "one": {
+        "line.": "Text in one line."
+      }
+    }
+  },
+  "One": {
+    "of": {
+      "the": {
+        "options.": "One of the options."
+      }
+    }
+  },
+  "An": {
+    "address": {
+      "with": {
+        "http://": {
+          "or": {
+            "https://": {
+              "—": {
+                "{hostname}": {
+                  "is": {
+                    "the": {
+                      "host": {
+                        "the": {
+                          "page": {
+                            "was": {
+                              "opened": {
+                                "on.": "An address with http:// or https:// — {hostname} is the host the page was opened on."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Host": {
+    "names": {
+      "separated": {
+        "by": {
+          "commas": {
+            "(.example.com": {
+              "covers": {
+                "the": {
+                  "subdomains),": {
+                    "or": {
+                      "*": {
+                        "for": {
+                          "any": {
+                            "host.": "Host names separated by commas (.example.com covers the subdomains), or * for any host."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Origins": {
+    "like": {
+      "https://example.com,": {
+        "separated": {
+          "by": {
+            "commas.": "Origins like https://example.com, separated by commas."
+          }
+        }
+      }
+    }
+  },
+  "Where": {
+    "the": {
+      "errors": {
+        "of": {
+          "the": {
+            "API": {
+              "are": {
+                "reported": {
+                  "(empty": {
+                    "=": {
+                      "off).": "Where the errors of the API are reported (empty = off)."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Variable": {
+    "of": {
+      "the": {
+        "server": "Variable of the server"
+      }
+    }
+  },
+  "Vault": {
+    "of": {
+      "secrets": "Vault of secrets"
+    }
+  },
+  "Default": {
+    "of": {
+      "the": {
+        "configuration": "Default of the configuration"
+      }
+    }
+  },
+  "Loaded": {
+    "by": {
+      "Dotenv": "Loaded by Dotenv"
+    }
+  },
+  "Setting": {
+    "changed": {
+      "in": {
+        "the": {
+          "panel": "Setting changed in the panel"
+        }
+      }
+    },
+    "override": {
+      "removed": "Setting override removed"
+    },
+    "name": "Setting name"
+  },
+  "Secret:": {
+    "the": {
+      "value": {
+        "is": {
+          "not": {
+            "recorded": "Secret: the value is not recorded"
+          }
+        }
+      }
+    }
+  },
+  "Defined": {
+    "in": {
+      "the": {
+        ".env": {
+          "files": {
+            "or": {
+              "in": {
+                "the": {
+                  "vault,": {
+                    "but": {
+                      "unknown": {
+                        "to": {
+                          "the": {
+                            "panel:": {
+                              "shown": {
+                                "for": {
+                                  "checking,": {
+                                    "read-only": {
+                                      "and": {
+                                        "with": {
+                                          "the": {
+                                            "value": {
+                                              "hidden,": {
+                                                "as": {
+                                                  "they": {
+                                                    "may": {
+                                                      "be": {
+                                                        "secrets.": "Defined in the .env files or in the vault, but unknown to the panel: shown for checking, read-only and with the value hidden, as they may be secrets."
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

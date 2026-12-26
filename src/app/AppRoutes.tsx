@@ -16,6 +16,7 @@ import {MovieSearch} from "@content/movies/pages/MovieSearch.tsx";
 import {PersonDetails} from "@content/person/pages/PersonDetails.tsx";
 import {preferredLocale} from "@i18n/locales.ts";
 import {ContentLayout} from "@layout/ContentLayout.tsx";
+import OwnerSettings from "@settings/pages/OwnerSettings.tsx";
 import {Role} from "@shared/auth/roles.ts";
 import SystemPanel from "@system/pages/SystemPanel.tsx";
 import type {ReactElement} from "react";
@@ -28,6 +29,7 @@ import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 // sob o RoleRoute de ROLE_ADMIN; um papel abaixo vê o 403.
 // NOTA (nov/2026, painel do sistema): o painel fica sob o RoleRoute de
 // ROLE_DEV (o admin e o owner herdam).
+// NOTA (dez/2026): as configurações ficam sob o RoleRoute de ROLE_OWNER.
 export default function AppRoutes(): ReactElement {
     return (
         <BrowserRouter>
@@ -54,6 +56,9 @@ export default function AppRoutes(): ReactElement {
                                 <Route path="admin/users" element={<AdminUsers/>}/>
                                 <Route path="admin/users/:userId" element={<AdminUserDetails/>}/>
                                 <Route path="admin/audit-log" element={<AuditLog/>}/>
+                            </Route>
+                            <Route element={<RoleRoute role={Role.Owner}/>}>
+                                <Route path="owner/settings" element={<OwnerSettings/>}/>
                             </Route>
                         </Route>
                     </Route>

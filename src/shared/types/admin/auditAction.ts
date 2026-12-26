@@ -1,5 +1,7 @@
 // NOTA (nov/2026): o que uma entrada do log de auditoria registra. Espelho do
 // App\Domain\Audit\ValueObject\AuditAction da API (os mesmos valores).
+// NOTA (dez/2026): SettingChanged e SettingReset, as configurações do owner
+// (sem conta afetada: target null).
 export enum AuditAction {
     UserVerified = 'user_verified',
     VerificationResent = 'verification_resent',
@@ -8,6 +10,8 @@ export enum AuditAction {
     RoleChanged = 'role_changed',
     SessionsRevoked = 'sessions_revoked',
     UserDeleted = 'user_deleted',
+    SettingChanged = 'setting_changed',
+    SettingReset = 'setting_reset',
 }
 
 export const AUDIT_ACTIONS: readonly AuditAction[] = Object.values(AuditAction);
