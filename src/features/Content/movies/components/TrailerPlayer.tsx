@@ -135,7 +135,10 @@ function TrailerFrame({video, playing, ready, className, onReady, onShowing, onF
     const unanswered: boolean = loaded && state === null;
     useEffect((): (() => void) | undefined => {
         if (!unanswered) return undefined;
-        const timeout: ReturnType<typeof setTimeout> = setTimeout((): void => setShown(true), SILENCE_LIMIT);
+        const timeout: ReturnType<typeof setTimeout> = setTimeout((): void => {
+            setShown(true);
+            if (currentTrailerSound() === 'on' && !hasInteracted()) playWithoutSound(frameRef);
+        }, SILENCE_LIMIT);
 
         return (): void => clearTimeout(timeout);
     }, [unanswered]);

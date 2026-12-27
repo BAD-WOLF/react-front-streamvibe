@@ -1,6 +1,10 @@
 // NOTA (dez/2026): a conversa com o player do YouTube, por postMessage. O script
 // oficial (iframe_api) não entra: a CSP só aceita script do próprio site. As
-// mensagens são as mesmas que ele troca com o iframe (enablejsapi=1).
+// mensagens são as mesmas que ele troca com o iframe (enablejsapi=1), com o
+// mesmo `channel` e a mesma conferência de origem.
+
+/** Identifica a conversa; o player devolve nas respostas. */
+const CONVERSATION: { readonly id: string; readonly channel: string } = {id: 'trailer', channel: 'widget'};
 
 /** Os playerState que interessam aqui. */
 export const PLAYING: number = 1;
@@ -18,7 +22,7 @@ const EVENTS: readonly string[] = ['onStateChange', 'onError', 'onAutoplayBlocke
 
 /** Começa a conversa. O player só responde depois de abrir: repita até a primeira resposta. */
 export function greetPlayer(frame: HTMLIFrameElement): void {
-    post(frame, {event: 'listening', channel: 'widget'});
+    post(frame, {event: 'listening'});
 }
 
 /** Pede os avisos de estado, erro e som bloqueado. Só com o player pronto (onReady). */
@@ -43,7 +47,7 @@ export function readPlayerMessage(message: MessageEvent<unknown>, frame: HTMLIFr
 }
 
 function post(frame: HTMLIFrameElement, message: Record<string, unknown>): void {
-    frame.contentWindow?.postMessage(JSON.stringify(message), originOf(frame));
+    frame.contentWindow?.postMessage(JSON.stringify({...message, ...CONVERSATION}), originOf(frame));
 }
 
 function originOf(frame: HTMLIFrameElement): string {
