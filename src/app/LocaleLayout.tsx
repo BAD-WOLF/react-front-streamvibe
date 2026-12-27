@@ -1,4 +1,5 @@
 import {isLocale, type Locale, preferredLocale, rememberLocale, toLanguageTag} from '@i18n/locales.ts';
+import {usePagePosition} from '@shared/hooks/usePagePosition.ts';
 import {type ReactElement, useLayoutEffect} from 'react';
 import {useTranslation} from 'react-i18next';
 import {type Location, Navigate, Outlet, useLocation, useParams} from 'react-router-dom';
@@ -15,6 +16,7 @@ export function LocaleLayout(): ReactElement {
     const location: Location = useLocation();
     const {i18n}: Translation = useTranslation();
     const locale: Locale | null = isLocale(_locale) ? _locale : null;
+    usePagePosition();
 
     useLayoutEffect((): void => {
         if (locale === null) return;
