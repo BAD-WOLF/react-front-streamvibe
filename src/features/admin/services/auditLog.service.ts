@@ -12,7 +12,7 @@ import type {ApiResult} from '@shared/types/api/envelope.ts';
 export async function listAuditLog(locale: Locale, filters: AuditLogFilters, signal?: AbortSignal): Promise<ApiResult<AuditLogResponse>> {
     return apiRequest<AuditLogResponse>(locale, '/admin/audit-log', {
         auth: true,
-        query: {page: filters.page, user_id: filters.user_id, action: filters.action},
+        query: {page: filters.page, user_id: filters.user_id, search: filters.search, action: filters.action},
         signal,
     });
 }

@@ -17,7 +17,9 @@ export type UserListFilters = {
 // query of GET /{locale}/api/admin/audit-log
 export type AuditLogFilters = {
     page?: number | undefined;
-    /** Só as entradas desta conta. */
+    /** Só as entradas desta conta: o que foi feito nela e o que ela fez. */
     user_id?: number | undefined;
+    /** Trecho do email da conta afetada ou da que fez (acha também as excluídas). */
+    search?: string | undefined;
     action?: AuditAction | undefined;
 };

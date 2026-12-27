@@ -2,7 +2,8 @@ import type {Locale} from '@i18n/locales.ts';
 import {apiRequest} from '@shared/api/httpClient.ts';
 import type {
     BlockUserPayload, BlockUserResponse, ChangeUserRolePayload, ChangeUserRoleResponse, DeleteUserResponse, ResendUserVerificationResponse,
-    RevokeUserSessionsResponse, UnblockUserResponse, UserDetailsResponse, UserListFilters, UserListResponse, VerifyUserResponse
+    RevokeUserSessionResponse, RevokeUserSessionsResponse, UnblockUserResponse, UserDetailsResponse, UserListFilters, UserListResponse,
+    UsersOverviewResponse, VerifyUserResponse
 } from '@shared/types/admin/index.ts';
 import type {ApiResult} from '@shared/types/api/envelope.ts';
 
@@ -20,6 +21,11 @@ export async function listUsers(locale: Locale, filters: UserListFilters, signal
         query: {page: filters.page, search: filters.search, role: filters.role, verified: filters.verified, blocked: filters.blocked},
         signal,
     });
+}
+
+/** How many accounts there are, in which state and with which role. */
+export async function getUsersOverview(locale: Locale, signal?: AbortSignal): Promise<ApiResult<UsersOverviewResponse>> {
+    return apiRequest<UsersOverviewResponse>(locale, `${users}/overview`, {auth: true, signal});
 }
 
 /** Everything about an account, and what the logged-in admin can do with it. */
@@ -52,7 +58,12 @@ export async function changeUserRole(locale: Locale, userId: number, payload: Ch
     return apiRequest<ChangeUserRoleResponse>(locale, `${users}/${userId}/role`, {method: 'POST', auth: true, body: payload});
 }
 
-/** Ends the sessions of the account in every browser. */
+/** Ends one session, at once (404 when it ended already). */
+export async function revokeUserSession(locale: Locale, userId: number, sessionId: number): Promise<ApiResult<RevokeUserSessionResponse>> {
+    return apiRequest<RevokeUserSessionResponse>(locale, `${users}/${userId}/sessions/${sessionId}`, {method: 'DELETE', auth: true});
+}
+
+/** Ends the sessions of the account in every browser, at once. */
 export async function revokeUserSessions(locale: Locale, userId: number): Promise<ApiResult<RevokeUserSessionsResponse>> {
     return apiRequest<RevokeUserSessionsResponse>(locale, `${users}/${userId}/sessions`, {method: 'DELETE', auth: true});
 }

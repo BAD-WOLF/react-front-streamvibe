@@ -128,6 +128,7 @@ export const paths: AppPaths = {
     auditLog: (locale: Locale, query: AuditLogFilters = {}): string => withQuery(`/${locale}/admin/audit-log`, {
         page: pageParam(query.page),
         user_id: query.user_id,
+        search: query.search?.trim(),
         action: query.action,
     }),
     // NOTA (nov/2026): o painel do sistema (ROLE_DEV). A aba e os filtros dos

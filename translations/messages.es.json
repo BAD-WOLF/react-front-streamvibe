@@ -656,6 +656,9 @@
           "search.": "Ningún ajuste coincide con esta búsqueda."
         }
       }
+    },
+    "open": {
+      "session.": "Ninguna sesión abierta."
     }
   },
   "Requested": {
@@ -1315,6 +1318,9 @@
             "HTTPS.": "La cookie de la sesión solo por HTTPS."
           }
         }
+      },
+      "is": {
+        "over.": "La sesión se cerró."
       }
     },
     "private": {
@@ -1851,6 +1857,11 @@
       "until": {
         "{{date}}.": "Es válido hasta {{date}}."
       }
+    },
+    "was": {
+      "over": {
+        "already.": "Ya había terminado."
+      }
     }
   },
   "A": {
@@ -2257,7 +2268,16 @@
     },
     "in": {
       "the": {
-        "list.": "Nada en la lista."
+        "list.": "Nada en la lista.",
+        "log": {
+          "about": {
+            "this": {
+              "account": {
+                "yet.": "Todavía no hay nada en el registro sobre esta cuenta."
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -2353,6 +2373,21 @@
       "I": {
         "changed": "Solo lo que cambié"
       }
+    },
+    "who": {
+      "can": {
+        "manage": {
+          "this": {
+            "account": {
+              "sees": {
+                "its": {
+                  "sessions.": "Solo quien puede administrar esta cuenta ve sus sesiones."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Dimensions": "Dimensiones",
@@ -2393,7 +2428,8 @@
         }
       }
     },
-    "connections": "Conexiones abiertas"
+    "connections": "Conexiones abiertas",
+    "sessions": "Sesiones abiertas"
   },
   "Directed": {
     "by": "Dirección"
@@ -2491,7 +2527,12 @@
     },
     "processes_one": "{{count}} proceso",
     "processes_many": "{{count}} procesos",
-    "processes_other": "{{count}} procesos"
+    "processes_other": "{{count}} procesos",
+    "in": {
+      "30": {
+        "days": "{{count}} en 30 días"
+      }
+    }
   },
   "Official": {
     "site": "Sitio oficial",
@@ -2763,6 +2804,38 @@
                   }
                 }
               }
+            },
+            "accounts": {
+              "and": {
+                "to": {
+                  "the": {
+                    "settings,": {
+                      "by": {
+                        "whom": {
+                          "and": {
+                            "when.": "Lo que se hizo en las cuentas y en la configuración, quién lo hizo y cuándo."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "this": {
+            "account,": {
+              "and": {
+                "what": {
+                  "it": {
+                    "did": {
+                      "to": {
+                        "others.": "Lo que se hizo en esta cuenta y lo que ella hizo en otras."
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -2865,7 +2938,8 @@
   "End": {
     "all": {
       "sessions": "Cerrar todas las sesiones"
-    }
+    },
+    "it": "Cerrar"
   },
   "Every": {
     "browser": {
@@ -2938,11 +3012,17 @@
   },
   "Cancel": "Cancelar",
   "Created": {
-    "on": "Creada el"
+    "on": "Creada el",
+    "in": {
+      "7": {
+        "days": "Nuevas en 7 días"
+      }
+    }
   },
   "Last": {
     "login": "Último inicio de sesión",
-    "migration": "Última migración"
+    "migration": "Última migración",
+    "use": "Último uso"
   },
   "Never": "Nunca",
   "None.": "Ninguna.",
@@ -4062,6 +4142,108 @@
       "to": {
         "hear": {
           "it": "Haz clic en cualquier lugar para escuchar"
+        }
+      }
+    }
+  },
+  "Of": {
+    "the": {
+      "affected": {
+        "account,": {
+          "or": {
+            "of": {
+              "who": {
+                "did": {
+                  "it": "De la cuenta afectada o de quien lo hizo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Each": {
+    "browser": {
+      "where": {
+        "the": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "Ending": {
+                    "a": {
+                      "session": {
+                        "logs": {
+                          "that": {
+                            "browser": {
+                              "out": {
+                                "at": {
+                                  "once.": "Cada navegador en el que la cuenta tiene la sesión iniciada. Cerrar una sesión saca a ese navegador al instante."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Browser": "Navegador",
+  "IP": {
+    "address": "Dirección IP"
+  },
+  "Logged": {
+    "in": {
+      "on": "Inició sesión el",
+      "within": {
+        "7": {
+          "days": "Entraron en 7 días"
+        }
+      }
+    }
+  },
+  "Valid": {
+    "until": "Válida hasta"
+  },
+  "Total": {
+    "of": {
+      "accounts": "Cuentas"
+    }
+  },
+  "Summary": {
+    "of": {
+      "the": {
+        "accounts": "Resumen de las cuentas"
+      }
+    }
+  },
+  "With": {
+    "the": {
+      "email": {
+        "confirmed": "Con el correo confirmado"
+      }
+    }
+  },
+  "Without": {
+    "confirming": {
+      "the": {
+        "email": "Sin confirmar el correo"
+      }
+    }
+  },
+  "Locked": {
+    "out": {
+      "by": {
+        "an": {
+          "admin": "Bloqueadas"
         }
       }
     }

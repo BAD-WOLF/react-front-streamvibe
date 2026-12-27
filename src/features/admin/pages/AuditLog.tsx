@@ -17,7 +17,7 @@ import {adminClasses} from '@shared/styles/ts/admin/AdminStyles.ts';
 import type {AuditLogFilters, AuditLogResponse} from '@shared/types/admin/index.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
-import {type NavigateFunction, type SetURLSearchParams, useNavigate, useSearchParams} from 'react-router-dom';
+import {Navigate, type NavigateFunction, type SetURLSearchParams, useNavigate, useSearchParams} from 'react-router-dom';
 
 /**
  * O log de auditoria (GET /admin/audit-log): o que foi feito em qual conta,
@@ -39,6 +39,9 @@ export default function AuditLog(): ReactElement {
         `${locale}|${searchParams.toString()}`,
     );
 
+    const lastPage: number = result.data?.total_pages ?? 0;
+    if (lastPage > 0 && (filters.page ?? 1) > lastPage) return <Navigate to={paths.auditLog(locale, {...filters, page: lastPage})} replace/>;
+
     const goTo: (next: AuditLogFilters) => void = (next: AuditLogFilters): void => {
         void navigate(paths.auditLog(locale, next));
     };
@@ -48,7 +51,7 @@ export default function AuditLog(): ReactElement {
             <div className={adminClasses.header}>
                 <div>
                     <h1 className={adminClasses.title}>{t('Audit log')}</h1>
-                    <p className={adminClasses.subtitle}>{t('What was done to the accounts, by whom and when.')}</p>
+                    <p className={adminClasses.subtitle}>{t('What was done to the accounts and to the settings, by whom and when.')}</p>
                 </div>
                 <AdminNav/>
             </div>

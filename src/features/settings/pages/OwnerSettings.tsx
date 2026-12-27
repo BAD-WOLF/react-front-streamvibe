@@ -9,10 +9,11 @@ import {settingDescription, settingGroupHint, settingGroupLabel, settingTitle} f
 import {EmptyState} from '@shared/components/feedback/EmptyState.tsx';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
-import {Notice} from '@shared/components/feedback/Notice.tsx';
+import {Toast} from '@shared/components/feedback/Toast.tsx';
 import {type AsyncState, useAsync} from '@shared/hooks/useAsync.ts';
 import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
+import {type ToastState, useToast} from '@shared/hooks/useToast.ts';
 import {paths} from '@shared/routing/paths.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
 import {isSettingGroup, type Setting, SettingGroup, type SettingsResponse} from '@shared/types/settings/index.ts';
@@ -25,7 +26,7 @@ import {type NavigateFunction, type SetURLSearchParams, useNavigate, useSearchPa
  * As configurações da aplicação (ROLE_OWNER): um grupo por vez, no menu, e
  * uma linha por variável, que abre para ver e mudar. A busca e o "Só o que
  * mudei" procuram em todos os grupos. Depois de gravar ou voltar ao ambiente,
- * a lista é lida de novo, e a mensagem aparece em cima.
+ * a lista é lida de novo, e a mensagem aparece no Toast.
  *
  * NOTA (dez/2026): criado com as configurações do owner; o menu, a busca e as
  * linhas que abrem vieram depois (era tudo numa página só). O grupo fica na URL.
@@ -35,7 +36,7 @@ export default function OwnerSettings(): ReactElement {
     const locale: Locale = useLocale();
     const navigate: NavigateFunction = useNavigate();
     const [searchParams]: [URLSearchParams, SetURLSearchParams] = useSearchParams();
-    const [message, setMessage]: [string | null, Dispatch<SetStateAction<string | null>>] = useState<string | null>(null);
+    const toast: ToastState = useToast();
     const [search, setSearch]: [string, Dispatch<SetStateAction<string>>] = useState<string>('');
     const [onlyChanged, setOnlyChanged]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
     const [opened, setOpened]: [string | null, Dispatch<SetStateAction<string | null>>] = useState<string | null>(null);
@@ -60,14 +61,14 @@ export default function OwnerSettings(): ReactElement {
     const hint: string | null = filtering ? null : settingGroupHint(t, group);
 
     const changed: (text: string) => void = (text: string): void => {
-        setMessage(text);
+        toast.show(text);
         settings.reload();
     };
     const goTo: (next: SettingGroup) => void = (next: SettingGroup): void => {
         setSearch('');
         setOnlyChanged(false);
         setOpened(null);
-        setMessage(null);
+        toast.hide();
         void navigate(paths.ownerSettings(locale, next));
     };
 
@@ -100,7 +101,6 @@ export default function OwnerSettings(): ReactElement {
                 </button>
             </div>
 
-            {message !== null && <Notice tone="success">{message}</Notice>}
             {settings.loading && settings.data === null && <Loader/>}
             {settings.error !== null && <ErrorMessage error={settings.error} onRetry={settings.reload}/>}
 
@@ -137,6 +137,7 @@ export default function OwnerSettings(): ReactElement {
                     </section>
                 </div>
             )}
+            <Toast toast={toast}/>
         </div>
     );
 }
