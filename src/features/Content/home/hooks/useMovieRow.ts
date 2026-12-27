@@ -75,10 +75,10 @@ export function useMovieRow(name: string, count: number): MovieRow {
         if (count > 0) positions.set(place, row.scrollLeft);
     }, [count, place]);
 
-    // Antes de a linha aparecer, e antes do onScroll lá de baixo, que guarda a posição de novo.
+    // Uma página nova começa do começo: de um filme para outro, a linha é o mesmo elemento.
+    // Vem antes do onScroll lá de baixo, que guarda a posição de novo.
     useLayoutEffect((): void => {
-        const saved: number | undefined = positions.get(place);
-        if (hasCards && saved !== undefined && containerRef.current !== null) containerRef.current.scrollLeft = saved;
+        if (hasCards && containerRef.current !== null) containerRef.current.scrollLeft = positions.get(place) ?? 0;
     }, [hasCards, place]);
 
     useEffect((): (() => void) | undefined => {
