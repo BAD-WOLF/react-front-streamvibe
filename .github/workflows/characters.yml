@@ -1,0 +1,40 @@
+# NOTA (dez/2026): desempacota as personagens. Um .zip enviado na raiz do
+# repositório (numa branch de trabalho; develop e master só mudam por PR) vira
+# imagens em src/shared/assets/characters, e o zip é apagado. As regras estão no
+# .github/scripts/unpack_characters.py.
+#
+# O GitHub recusa arquivos acima de 100 MB (25 MB pelo site). O commit daqui
+# usa o GITHUB_TOKEN, então não dispara este workflow de novo.
+name: Characters
+
+on:
+  push:
+    branches-ignore: [develop, master]
+    paths: ['*.zip']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: characters-${{ github.ref }}
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install --disable-pip-version-check pillow==13.0.0
+      - name: Unpack the zips of the root
+        run: python -I .github/scripts/unpack_characters.py
+      - name: Commit the images and remove the zips
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- src/shared/assets/characters ':(top,glob)*.zip'
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: 🤖 unpack the characters'
+          git push
