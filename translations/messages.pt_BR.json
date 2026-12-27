@@ -2200,6 +2200,13 @@
           "key": "Arquivo da chave pública"
         }
       }
+    },
+    "with": {
+      "the": {
+        "images": {
+          "(.zip)": "Arquivo com as imagens (.zip)"
+        }
+      }
     }
   },
   "Extension": "Extensão",
@@ -2740,6 +2747,11 @@
           }
         }
       }
+    },
+    "character": {
+      "was": {
+        "removed.": "Todas as personagens foram apagadas."
+      }
     }
   },
   "Sessions": {
@@ -3198,6 +3210,9 @@
   "Remove": {
     "the": {
       "override": "Remover o valor do painel"
+    },
+    "every": {
+      "image": "Apagar todas as imagens"
     }
   },
   "Saved": {
@@ -3214,7 +3229,23 @@
         }
       }
     },
-    "on": "Gravado em"
+    "on": "Gravado em",
+    "now:": {
+      "{{total}}.": {
+        "A": {
+          "new": {
+            "file": {
+              "adds": {
+                "to": {
+                  "them.": "Guardadas agora: {{total}}. Um novo arquivo se soma a elas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "images": "Imagens guardadas"
   },
   "the": {
     "console": {
@@ -3275,7 +3306,22 @@
   "Value": "Valor",
   "Application": "Aplicação",
   "Sending": {
-    "email": "Envio de email"
+    "email": "Envio de email",
+    "and": {
+      "unpacking…": {
+        "a": {
+          "large": {
+            "file": {
+              "takes": {
+                "a": {
+                  "while.": "Enviando e descompactando… um arquivo grande demora um pouco."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "Integrations": "Integrações",
   "Front": {
@@ -3719,5 +3765,126 @@
   },
   "Anime": {
     "characters": "Personagens de anime"
+  },
+  "Characters": {
+    "of": {
+      "the": {
+        "screens": "Personagens das telas"
+      }
+    }
+  },
+  "Choose": {
+    "a": {
+      ".zip": {
+        "with": {
+          "images:": {
+            "it": {
+              "is": {
+                "unpacked": {
+                  "on": {
+                    "the": {
+                      "machine": {
+                        "that": {
+                          "runs": {
+                            "the": {
+                              "API,": {
+                                "and": {
+                                  "they": {
+                                    "show": {
+                                      "up": {
+                                        "at": {
+                                          "random": {
+                                            "on": {
+                                              "every": {
+                                                "page": {
+                                                  "but": {
+                                                    "the": {
+                                                      "home.": "Escolha um .zip com imagens: ele é descompactado na máquina que roda a API, e elas aparecem sorteadas em todas as páginas, menos na home."
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Yes,": {
+    "remove": {
+      "every": {
+        "image": "Sim, apagar todas as imagens"
+      }
+    }
+  },
+  "Sent": {
+    "characters": {
+      "for": {
+        "the": {
+          "screens": "Enviou personagens para as telas"
+        }
+      }
+    }
+  },
+  "Removed": {
+    "the": {
+      "characters": {
+        "of": {
+          "the": {
+            "screens": "Apagou as personagens das telas"
+          }
+        }
+      }
+    },
+    "images": "Imagens apagadas"
+  },
+  "Added": {
+    "images": "Imagens novas"
+  },
+  "Repeated": {
+    "images": "Imagens repetidas"
+  },
+  "Ignored": {
+    "files": "Arquivos ignorados"
+  },
+  "Unpacked": {
+    "and": {
+      "checked:": {
+        "{{added}}": {
+          "new,": {
+            "{{repeated}}": {
+              "repeated,": {
+                "{{damaged}}": {
+                  "damaged,": {
+                    "{{ignored}}": {
+                      "ignored.": "Descompactado e conferido: {{added}} novas, {{repeated}} repetidas, {{damaged}} danificadas, {{ignored}} ignoradas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Damaged": {
+    "files": "Arquivos danificados"
   }
 }

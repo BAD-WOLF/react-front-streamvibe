@@ -1,4 +1,4 @@
-import {drawImages, randomBelow} from '@layout/characters.ts';
+import {drawCharacters, randomBelow} from '@layout/characters.ts';
 import {characterClasses, floorAligns} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
 
@@ -7,8 +7,8 @@ type Place = {
     align: string;
 };
 
-function drawPlaces(): Place[] {
-    return drawImages(3).map((image: string): Place => ({image, align: floorAligns[randomBelow(floorAligns.length)] ?? ''}));
+function drawPlaces(images: readonly string[]): Place[] {
+    return drawCharacters(images, 3).map((image: string): Place => ({image, align: floorAligns[randomBelow(floorAligns.length)] ?? ''}));
 }
 
 /**
@@ -18,8 +18,8 @@ function drawPlaces(): Place[] {
  * NOTA (dez/2026): criado com as personagens das telas. É só enfeite: o
  * leitor de tela pula.
  */
-export function FloorCharacters(): ReactElement {
-    const [places]: readonly [Place[], unknown] = useState<Place[]>(drawPlaces);
+export function FloorCharacters({images}: { images: readonly string[] }): ReactElement {
+    const [places]: readonly [Place[], unknown] = useState<Place[]>((): Place[] => drawPlaces(images));
 
     return (
         <div className={characterClasses.floor} aria-hidden="true">

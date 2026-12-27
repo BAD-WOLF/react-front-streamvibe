@@ -1,19 +1,49 @@
-// NOTA (dez/2026): o sorteio das personagens e a escolha de vê-las ou não.
+import type {Locale} from '@i18n/locales.ts';
+import {listCharacters} from '@shared/api/characters.service.ts';
 
-const FILES: Record<string, string> = import.meta.glob<string>('../../shared/assets/characters/*.{webp,png,svg,gif}', {
-    eager: true, query: '?url', import: 'default',
-});
-
-/** As imagens da pasta src/shared/assets/characters (fora do git). */
-const IMAGES: readonly string[] = Object.values(FILES);
-
-export const HAS_CHARACTERS: boolean = IMAGES.length > 0;
+// NOTA (dez/2026): as personagens das telas: quais existem, o sorteio delas e
+// a escolha de vê-las ou não. As imagens não ficam no projeto: o owner as envia
+// num zip pelo painel, e a API as guarda na máquina dela.
 
 const STORAGE_KEY: string = 'streamvibe.characters';
 
-/** `amount` imagens diferentes, em ordem aleatória (menos, se a pasta tiver menos). */
-export function drawImages(amount: number): string[] {
-    const left: string[] = [...IMAGES];
+let names: readonly string[] = [];
+let asked: boolean = false;
+const listeners: Set<() => void> = new Set<() => void>();
+
+/** Os nomes das imagens que a API tem; vazio até a resposta chegar. */
+export function currentCharacters(): readonly string[] {
+    return names;
+}
+
+export function subscribeCharacters(listener: () => void): () => void {
+    listeners.add(listener);
+
+    return (): void => {
+        listeners.delete(listener);
+    };
+}
+
+/** Pede a lista à API, uma vez por abertura do site. */
+export function ensureCharacters(locale: Locale): void {
+    if (asked) return;
+    asked = true;
+    void reloadCharacters(locale);
+}
+
+/** Pede a lista de novo (depois de um envio). Sem API, ficam as que havia: é só enfeite. */
+export async function reloadCharacters(locale: Locale): Promise<void> {
+    try {
+        names = (await listCharacters(locale)).data.characters;
+    } catch {
+        return;
+    }
+    listeners.forEach((listener: () => void): void => listener());
+}
+
+/** `amount` itens diferentes, em ordem aleatória (menos, se não houver tantos). */
+export function drawCharacters(from: readonly string[], amount: number): string[] {
+    const left: string[] = [...from];
     const drawn: string[] = [];
     while (drawn.length < amount && left.length > 0) {
         drawn.push(...left.splice(randomBelow(left.length), 1));

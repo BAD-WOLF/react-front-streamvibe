@@ -1,4 +1,4 @@
-import {drawImages, randomBelow} from '@layout/characters.ts';
+import {drawCharacters, randomBelow} from '@layout/characters.ts';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
 
@@ -8,8 +8,8 @@ type Place = {
     top: number;
 };
 
-function drawPlaces(): Place[] {
-    return drawImages(2).map((image: string): Place => ({image, top: 15 + randomBelow(56)}));
+function drawPlaces(images: readonly string[]): Place[] {
+    return drawCharacters(images, 2).map((image: string): Place => ({image, top: 15 + randomBelow(56)}));
 }
 
 /**
@@ -19,8 +19,8 @@ function drawPlaces(): Place[] {
  * NOTA (dez/2026): criado com as personagens das telas. É só enfeite: o
  * leitor de tela pula.
  */
-export function SideCharacters({from}: { from: keyof typeof characterClasses.sideFrom }): ReactElement {
-    const [places]: readonly [Place[], unknown] = useState<Place[]>(drawPlaces);
+export function SideCharacters({images, from}: { images: readonly string[]; from: keyof typeof characterClasses.sideFrom }): ReactElement {
+    const [places]: readonly [Place[], unknown] = useState<Place[]>((): Place[] => drawPlaces(images));
 
     return (
         <>

@@ -14,6 +14,8 @@ export enum AuditAction {
     SettingReset = 'setting_reset',
     JwtKeysGenerated = 'jwt_keys_generated',
     JwtKeysUploaded = 'jwt_keys_uploaded',
+    CharactersUploaded = 'characters_uploaded',
+    CharactersCleared = 'characters_cleared',
 }
 
 export const AUDIT_ACTIONS: readonly AuditAction[] = Object.values(AuditAction);
