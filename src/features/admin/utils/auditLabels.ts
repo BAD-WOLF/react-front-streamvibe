@@ -28,6 +28,10 @@ export function auditActionLabel(t: Translation['t'], action: AuditAction): stri
             return t('Setting changed in the panel');
         case AuditAction.SettingReset:
             return t('Setting override removed');
+        case AuditAction.JwtKeysGenerated:
+            return t('New login keys generated');
+        case AuditAction.JwtKeysUploaded:
+            return t('New login keys uploaded');
     }
 }
 
@@ -49,6 +53,12 @@ function detailLabel(t: Translation['t'], key: string): string {
             return t('New value');
         case 'previous_value':
             return t('Former value');
+        case 'environment':
+            return t('Environment');
+        case 'fingerprint':
+            return t('New fingerprint');
+        case 'previous_fingerprint':
+            return t('Former fingerprint');
         default:
             return key;
     }

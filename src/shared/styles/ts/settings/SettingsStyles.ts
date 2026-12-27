@@ -31,6 +31,10 @@ export const settingsClasses = {
     groupHint: "mt-1 text-sm text-white/55 leading-relaxed",
     list: "overflow-hidden rounded-2xl border border-white/5 bg-panel divide-y divide-white/5",
 
+    card: "space-y-5 rounded-2xl border border-white/5 bg-panel p-4 sm:p-5",
+    cardTitle: "font-semibold text-snow",
+    facts: "grid grid-cols-1 gap-4 sm:grid-cols-3",
+
     rowHeader: "flex w-full items-center gap-4 px-4 py-4 text-left transition hover:bg-white/[0.03] cursor-pointer sm:px-5 focus:outline-none focus-visible:bg-white/5",
     rowText: "min-w-0 flex-1",
     rowTitle: "flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-snow",
@@ -77,6 +81,7 @@ export const settingsClasses = {
     option: "rounded-full border px-3.5 py-1.5 font-mono text-xs transition cursor-pointer",
     optionOn: "border-rose bg-rose text-white",
     optionOff: "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
+    file: "block w-full rounded-xl border border-white/15 bg-ink p-2 text-sm text-white/70 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-sm file:text-white hover:file:bg-white/20",
     actions: "flex flex-wrap items-center gap-3 pt-1",
     button: "inline-flex items-center justify-center gap-2 rounded-full bg-rose px-5 py-2 text-sm font-semibold text-white hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer",
     secondaryButton: "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer",
