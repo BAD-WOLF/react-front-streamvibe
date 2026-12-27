@@ -6,8 +6,11 @@ services:
       NODE_ENV: development
       # NOTA (nov/2026): no WSL2, com o código numa pasta do Windows (/mnt/c/...),
       # o aviso de arquivo alterado não chega ao container; com o polling, o Vite
-      # confere os arquivos sozinho e atualiza a tela. Em Linux ou macOS, pode ser "false".
-      CHOKIDAR_USEPOLLING: "true"
+      # confere os arquivos sozinho e atualiza a tela.
+      # NOTA (dez/2026): desligado por padrão. O projeto agora fica na home do WSL
+      # (~/StreamVibe), onde o aviso chega, e o polling gastava processador o
+      # tempo todo. Para ligar de novo: CHOKIDAR_USEPOLLING=true ./start.sh
+      CHOKIDAR_USEPOLLING: "${CHOKIDAR_USEPOLLING:-false}"
       # NOTA (dez/2026): o vite.config.ts pede à API os hosts que o servidor de
       # dev aceita (FRONT_ALLOWED_HOSTS, que o owner troca no painel). De dentro
       # do container, a API que roda na máquina (porta 8000) é a
