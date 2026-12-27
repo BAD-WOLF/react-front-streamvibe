@@ -3,20 +3,20 @@
 import type {TargetAndTransition, Transition} from 'motion/react';
 
 export const footerClasses = {
-    container: "bg-[#0E7490]/10 border-t border-[#3D3D3D]/60 py-4 md:py-6 px-4 md:px-6",
+    container: "bg-ink/10 border-t border-raised/60 py-4 md:py-6 px-4 md:px-6",
     innerContainer: "max-w-7xl mx-auto",
 
     // Logo
     logoContainer: "flex justify-center mb-2 md:mb-4",
-    logoCircle: "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 md:border-4 border-[#9B111E] flex items-center justify-center",
+    logoCircle: "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 md:border-4 border-rose flex items-center justify-center",
     logoText: "text-white text-sm md:text-base",
 
     // Links
     linksContainer: "flex flex-wrap justify-center gap-4 md:gap-6 lg:gap-10",
-    link: "text-[#F0F4F8]/70 hover:text-white transition-colors duration-300 text-sm md:text-base",
+    link: "text-snow/70 hover:text-white transition-colors duration-300 text-sm md:text-base",
 
     // API status (GET /health)
-    status: "mt-4 flex items-center justify-center gap-2 text-xs text-[#F0F4F8]/60",
+    status: "mt-4 flex items-center justify-center gap-2 text-xs text-snow/60",
     statusDot: "inline-block w-2 h-2 rounded-full",
     statusOnline: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]",
     statusOffline: "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]",
@@ -24,8 +24,8 @@ export const footerClasses = {
 };
 
 export const footerStyles = {
-    logoShadow: '0 0 20px rgba(91, 33, 182, 0.6)',
-    logoBackground: 'linear-gradient(135deg, #5B21B6 0%, #9B111E 100%)'
+    logoShadow: '0 0 20px rgba(194, 56, 106, 0.6)',
+    logoBackground: 'linear-gradient(135deg, var(--color-rose) 0%, var(--color-wine) 100%)'
 };
 
 // NOTA (nov/2026): com o isolatedDeclarations, o tipo de um export precisa

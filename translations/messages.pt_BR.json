@@ -124,7 +124,10 @@
   },
   "Change": {
     "password": "Trocar a senha",
-    "role": "Mudar o papel"
+    "role": "Mudar o papel",
+    "it": {
+      "here": "Mudar aqui"
+    }
   },
   "We": {
     "will": {
@@ -407,6 +410,15 @@
           }
         }
       }
+    },
+    "have": {
+      "not": {
+        "changed": {
+          "anything": {
+            "yet.": "Você ainda não mudou nada."
+          }
+        }
+      }
     }
   },
   "Account": {
@@ -535,6 +547,13 @@
           }
         }
       }
+    },
+    "setting": {
+      "matches": {
+        "this": {
+          "search.": "Nenhuma configuração bate com essa busca."
+        }
+      }
     }
   },
   "Requested": {
@@ -587,7 +606,8 @@
     "confirmation": "Confirmação do email",
     "or": {
       "id": "Email ou id"
-    }
+    },
+    "server": "Servidor de e-mail"
   },
   "Confirmed": "Confirmado",
   "Not": {
@@ -1320,7 +1340,14 @@
     }
   },
   "Login": {
-    "successful!": "Login feito!"
+    "successful!": "Login feito!",
+    "session": {
+      "only": {
+        "over": {
+          "HTTPS": "Sessão de login só por HTTPS"
+        }
+      }
+    }
   },
   "Your": {
     "account": {
@@ -1785,7 +1812,8 @@
     "to": {
       "login": "Voltar para o login",
       "the": {
-        "accounts": "Voltar para as contas"
+        "accounts": "Voltar para as contas",
+        "environment": "Voltar ao valor do ambiente"
       }
     }
   },
@@ -1829,6 +1857,11 @@
             }
           }
         }
+      }
+    },
+    "in": {
+      "the": {
+        "list.": "Nada na lista."
       }
     }
   },
@@ -1913,6 +1946,11 @@
     "on": {
       "the": {
         "server": "Só no servidor"
+      }
+    },
+    "what": {
+      "I": {
+        "changed": "Só o que mudei"
       }
     }
   },
@@ -2083,6 +2121,9 @@
       "the": {
         "message": "Buscar na mensagem"
       }
+    },
+    "a": {
+      "setting": "Buscar uma configuração"
     }
   },
   "Use": {
@@ -2301,6 +2342,41 @@
                 "whom": {
                   "and": {
                     "when.": "O que foi feito nas contas, por quem e quando."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "you": {
+      "change": {
+        "here": {
+          "wins": {
+            "over": {
+              "the": {
+                "server,": {
+                  "the": {
+                    ".env": {
+                      "files": {
+                        "and": {
+                          "the": {
+                            "vault,": {
+                              "from": {
+                                "the": {
+                                  "next": {
+                                    "request": {
+                                      "on.": "O que você muda aqui vale mais que o servidor, os arquivos .env e o cofre, já na próxima requisição."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -2947,7 +3023,8 @@
           }
         }
       }
-    }
+    },
+    "here": "Mudado aqui"
   },
   "Source": "Fonte",
   "Value": "Valor",
@@ -3001,6 +3078,42 @@
     "of": {
       "the": {
         "options.": "Uma das opções."
+      }
+    },
+    "host": {
+      "at": {
+        "a": {
+          "time:": {
+            ".example.com": {
+              "covers": {
+                "the": {
+                  "subdomains,": {
+                    "and": {
+                      "*": {
+                        "is": {
+                          "any": {
+                            "host.": "Um host por vez: .example.com vale para os subdomínios, e * é qualquer host."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "address": {
+      "at": {
+        "a": {
+          "time,": {
+            "like": {
+              "https://example.com.": "Um endereço por vez, como https://example.com."
+            }
+          }
+        }
       }
     }
   },
@@ -3194,6 +3307,113 @@
             }
           }
         }
+      }
+    }
+  },
+  "Groups": {
+    "of": {
+      "settings": "Assuntos das configurações"
+    }
+  },
+  "Take": {
+    "{{item}}": {
+      "off": {
+        "the": {
+          "list": "Tirar {{item}} da lista"
+        }
+      }
+    }
+  },
+  "Add": "Adicionar",
+  "(not": {
+    "defined)": "(não definida)"
+  },
+  "{{amount}}": {
+    "in": {
+      "the": {
+        "list": "{{amount}} na lista"
+      }
+    }
+  },
+  "Results": "Resultados",
+  "Address": {
+    "of": {
+      "the": {
+        "site": "Endereço do site",
+        "database": "Endereço do banco de dados",
+        "API": "Endereço da API"
+      }
+    }
+  },
+  "Main": {
+    "key": {
+      "of": {
+        "the": {
+          "API": "Chave principal da API"
+        }
+      }
+    }
+  },
+  "Sites": {
+    "that": {
+      "can": {
+        "call": {
+          "the": {
+            "API": "Sites que podem chamar a API"
+          }
+        }
+      }
+    }
+  },
+  "Private": {
+    "login": {
+      "key": "Chave privada do login"
+    }
+  },
+  "Public": {
+    "login": {
+      "key": "Chave pública do login"
+    }
+  },
+  "Passphrase": {
+    "of": {
+      "the": {
+        "login": {
+          "key": "Senha da chave do login"
+        }
+      }
+    }
+  },
+  "TMDB": {
+    "key": "Chave do TMDB"
+  },
+  "Error": {
+    "reports": {
+      "(Sentry)": "Relatos de erro (Sentry)"
+    }
+  },
+  "Detail": {
+    "of": {
+      "the": {
+        "logs": "Detalhe dos logs"
+      }
+    }
+  },
+  "Hosts": {
+    "of": {
+      "the": {
+        "dev": {
+          "server": "Hosts do servidor de dev"
+        }
+      }
+    }
+  },
+  "Allowed": {
+    "connections": "Conexões permitidas",
+    "images": "Imagens permitidas",
+    "players": {
+      "and": {
+        "frames": "Players e frames permitidos"
       }
     }
   }

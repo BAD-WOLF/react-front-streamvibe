@@ -7,7 +7,7 @@ interface SectionTitleProps {
 }
 
 export const SectionTitle: FC<SectionTitleProps> = ({title}: SectionTitleProps): ReactElement => (
-    <h2 className="text-4xl font-black mb-4 text-[#F0F4F8] tracking-wide drop-shadow-xl">
+    <h2 className="text-4xl font-black mb-4 text-snow tracking-wide drop-shadow-xl">
         {title}
     </h2>
 );

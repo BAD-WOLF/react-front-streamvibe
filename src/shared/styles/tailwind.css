@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+/*
+ * NOTA (dez/2026): a paleta do StreamVibe, num lugar só. Antes cada módulo de
+ * estilo repetia o código da cor (#5B21B6, #0E1B2E...), e trocar o tema era
+ * caçar tudo. Cada nome vira classe do Tailwind (bg-ink, text-sakura,
+ * border-rose/40...) e variável CSS (var(--color-ink)) para os estilos em JS.
+ *
+ * Fundos, do mais escuro ao mais claro: ink (a página), panel (cartões, campos,
+ * menus) e raised (o que fica por cima de um cartão).
+ */
+@theme {
+    --color-ink: #0b090d;
+    --color-panel: #15121a;
+    --color-raised: #211c28;
+    --color-snow: #f8f1f5;
+
+    /* rose: botões e o que está ligado. wine: o par do degradê. */
+    --color-rose: #c2386a;
+    --color-wine: #7a1e4a;
+    /* sakura: links, foco e detalhes. peach: o segundo detalhe, mais quente. */
+    --color-sakura: #f78fb3;
+    --color-peach: #ffc29e;
+}

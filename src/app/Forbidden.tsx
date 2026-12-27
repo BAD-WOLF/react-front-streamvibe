@@ -20,9 +20,9 @@ export function Forbidden(): ReactElement {
 
     return (
         <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-6 pt-24 text-center text-white">
-            <p className="text-6xl font-black text-[#F0F4F8]/80">403</p>
+            <p className="text-6xl font-black text-snow/80">403</p>
             <p className="text-white/70">{t('Your account does not have access to this page.')}</p>
-            <Link to={paths.home(locale)} className="rounded-full bg-[#5B21B6] px-5 py-2 text-white hover:opacity-90">{t('Go to the home page')}</Link>
+            <Link to={paths.home(locale)} className="rounded-full bg-rose px-5 py-2 text-white hover:opacity-90">{t('Go to the home page')}</Link>
         </div>
     );
 }

@@ -2,7 +2,9 @@ import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
 import {resetSetting, updateSetting} from '@settings/services/settings.service.ts';
 import {settingTypeHint} from '@settings/utils/settingLabels.ts';
+import {joinList, splitList} from '@settings/utils/settingLists.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
+import {ListInput} from '@shared/components/ListInput.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
 import type {ApiResult} from '@shared/types/api/envelope.ts';
@@ -35,8 +37,8 @@ function initialValue(setting: Setting): string {
 }
 
 /**
- * O campo que grava o override de uma configuração, no formato dela (lista
- * para escolher, liga/desliga, senha para os segredos — que nunca vêm
+ * O campo que grava o override de uma configuração, no formato dela (botões
+ * para escolher, liga/desliga, um item por vez nas listas, senha para os segredos — que nunca vêm
  * preenchidos), e o botão que remove o override. A API confere o valor; o
  * erro dela (o formato, ou um valor que trancaria o painel) aparece aqui.
  *
@@ -81,29 +83,57 @@ export function SettingEditor({setting, onChanged}: { setting: Setting; onChange
             t('{{name}} no longer has an override: the environment counts again.', {name: setting.name}),
         );
     };
-    const change: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void =
-        (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => setValue(event.target.value);
 
     const field: () => ReactElement = (): ReactElement => {
         switch (setting.type) {
             case SettingType.Boolean:
                 return (
-                    <select id={fieldId} className={settingsClasses.input} value={value} onChange={change}>
-                        <option value="true">{t('On (true)')}</option>
-                        <option value="false">{t('Off (false)')}</option>
-                    </select>
+                    <div className={settingsClasses.switchRow}>
+                        <button
+                            type="button"
+                            id={fieldId}
+                            role="switch"
+                            aria-checked={value === 'true'}
+                            aria-label={setting.name}
+                            className={`${settingsClasses.switchTrack} ${value === 'true' ? settingsClasses.switchOn : settingsClasses.switchOff}`}
+                            onClick={(): void => setValue(value === 'true' ? 'false' : 'true')}
+                        >
+                            <span className={`${settingsClasses.switchThumb} ${value === 'true' ? settingsClasses.switchThumbOn : ''}`}/>
+                        </button>
+                        <span>{value === 'true' ? t('On (true)') : t('Off (false)')}</span>
+                    </div>
                 );
             case SettingType.Choice:
                 return (
-                    <select id={fieldId} className={settingsClasses.input} value={value} onChange={change}>
-                        {setting.choices.map((choice: string): ReactElement => <option key={choice} value={choice}>{choice}</option>)}
-                    </select>
+                    <div id={fieldId} role="radiogroup" aria-label={setting.name} className={settingsClasses.options}>
+                        {setting.choices.map((choice: string): ReactElement => (
+                            <button
+                                key={choice}
+                                type="button"
+                                role="radio"
+                                aria-checked={choice === value}
+                                className={`${settingsClasses.option} ${choice === value ? settingsClasses.optionOn : settingsClasses.optionOff}`}
+                                onClick={(): void => setValue(choice)}
+                            >
+                                {choice}
+                            </button>
+                        ))}
+                    </div>
+                );
+            case SettingType.HostList:
+            case SettingType.OriginList:
+                return (
+                    <ListInput
+                        id={fieldId}
+                        items={splitList(value)}
+                        placeholder={setting.type === SettingType.HostList ? '.example.com' : 'https://example.com'}
+                        disabled={busy}
+                        onChange={(items: string[]): void => setValue(joinList(items))}
+                    />
                 );
             case SettingType.Text:
             case SettingType.Url:
             case SettingType.Regex:
-            case SettingType.HostList:
-            case SettingType.OriginList:
             case SettingType.Dsn:
                 return (
                     <input
@@ -114,27 +144,27 @@ export function SettingEditor({setting, onChanged}: { setting: Setting; onChange
                         spellCheck={false}
                         value={value}
                         placeholder={setting.secret ? t('Type the new value') : ''}
-                        onChange={change}
+                        onChange={(event: ChangeEvent<HTMLInputElement>): void => setValue(event.target.value)}
                     />
                 );
         }
     };
+    // Sem mudança em relação ao que já está gravado, a API responderia 409.
+    const unchanged: boolean = !setting.secret && setting.override?.readable === true && setting.override.value === value;
 
     return (
         <form className={settingsClasses.editor} onSubmit={save}>
-            <label className={settingsClasses.field} htmlFor={fieldId}>
-                <span className={settingsClasses.label}>{t('Override for this panel')}</span>
-            </label>
+            <label className={`${settingsClasses.label} block`} htmlFor={fieldId}>{t('Change it here')}</label>
             {field()}
             <p className={settingsClasses.hint}>{settingTypeHint(t, setting.type)}</p>
             {error !== null && <ErrorMessage error={error}/>}
             <div className={settingsClasses.actions}>
-                <button type="submit" className={settingsClasses.button} disabled={busy || (!setting.allows_empty && value.trim() === '')}>
+                <button type="submit" className={settingsClasses.button} disabled={busy || unchanged || (!setting.allows_empty && value.trim() === '')}>
                     <Save className="w-4 h-4" aria-hidden="true"/> {t('Save')}
                 </button>
                 {setting.override !== null && (
                     <button type="button" className={settingsClasses.secondaryButton} disabled={busy} onClick={reset}>
-                        <RotateCcw className="w-4 h-4" aria-hidden="true"/> {t('Remove the override')}
+                        <RotateCcw className="w-4 h-4" aria-hidden="true"/> {t('Back to the environment')}
                     </button>
                 )}
             </div>

@@ -1,8 +1,8 @@
 // noinspection TypeScriptExplicitMemberType
 
 export const movieCardClasses = {
-    container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-[#9B111E]/40 cursor-pointer movie-card-responsive",
-    link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5B21B6]",
+    container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
+    link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-sakura",
     backgroundOverlay: "absolute inset-0",
     poster: "absolute inset-0 w-full h-full object-cover",
     content: "relative h-full flex items-center justify-center px-2 md:px-4 lg:px-6",
@@ -21,11 +21,11 @@ export const movieCardStyles = {
     height: 'clamp(240px, 30vw, 600px)',
     fluidWidth: '100%',
     fluidAspectRatio: '2 / 3',
-    background: '#1E3A5F',
-    boxShadow: '0 0 20px rgba(91, 33, 182, 0.5)',
+    background: 'var(--color-raised)',
+    boxShadow: '0 0 20px rgba(194, 56, 106, 0.5)',
     margin: '0',
     padding: '0',
-    backgroundOverlay: 'linear-gradient(135deg, rgba(91, 33, 182, 0.4) 0%, rgba(155, 17, 30, 0.2) 100%)',
+    backgroundOverlay: 'linear-gradient(135deg, rgba(194, 56, 106, 0.4) 0%, rgba(122, 30, 74, 0.2) 100%)',
     titleFontSize: 'clamp(0.875rem, 1.5vw, 1.25rem)',
     hoverTextFontSize: 'clamp(0.875rem, 1.5vw, 1.25rem)'
 };
