@@ -3,7 +3,8 @@
 export const homeClasses = {
     container: "min-h-screen w-full",
     categorySection: "space-y-8 pb-12",
-    heroPlaceholder: "relative w-full h-[60vh] min-h-[420px] flex items-center justify-center",
+    // a altura do banner (netflixHeroBannerClasses.container): a página não pula quando ele chega
+    heroPlaceholder: "relative w-full h-[85vh] sm:h-[90vh] md:h-[92vh] min-h-[500px] flex items-center justify-center",
     timeWindow: "inline-flex rounded-full border border-white/20 bg-white/5 p-1 text-xs",
     timeWindowOption: "rounded-full px-3 py-1 transition cursor-pointer",
     timeWindowActive: "bg-rose text-white",

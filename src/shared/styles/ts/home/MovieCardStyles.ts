@@ -2,7 +2,7 @@
 
 export const movieCardClasses = {
     container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
-    row: "snap-start transition-[width] duration-300 ease-out motion-reduce:transition-none",
+    row: "transition-[width] duration-300 ease-out motion-reduce:transition-none",
     link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-sakura",
     backgroundOverlay: "absolute inset-0",
     poster: "absolute inset-0 w-full h-full object-cover",

@@ -82,6 +82,8 @@ export function NetflixHeroBanner({movies, onPlay}: {
         if (watched >= BANNER_DURATION) goTo((currentIndex + 1) % movies.length);
     }, [watched, currentIndex, movies.length, BANNER_DURATION, goTo]);
 
+    const shade: string = isVideoPlaying ? netflixHeroBannerClasses.shadePlaying : netflixHeroBannerClasses.shade;
+
     return (
         <div ref={bannerRef} className={netflixHeroBannerClasses.container} style={{marginBottom: netflixHeroBannerStyles.marginBottom}}>
             {/* Background - Poster/Video */}
@@ -123,9 +125,9 @@ export function NetflixHeroBanner({movies, onPlay}: {
             </AnimatePresence>
 
             {/* Gradientes de overlay - Otimizado para legibilidade */}
-            <div className={netflixHeroBannerClasses.gradientOverlay1}/>
+            <div className={`${netflixHeroBannerClasses.gradientOverlay1} ${shade}`}/>
             <div className={netflixHeroBannerClasses.gradientOverlay2}/>
-            <div className={netflixHeroBannerClasses.gradientOverlay3}/>
+            <div className={`${netflixHeroBannerClasses.gradientOverlay3} ${shade}`}/>
 
             {/* Overlay escuro adicional para mobile */}
             <div className={netflixHeroBannerClasses.mobileOverlay}/>
@@ -174,7 +176,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
                                 className={netflixHeroBannerClasses.title}
                                 style={{textShadow: netflixHeroBannerStyles.titleTextShadow}}
                                 initial={netflixHeroBannerAnimations.titleInitial}
-                                animate={netflixHeroBannerAnimations.titleAnimate}
+                                animate={isVideoPlaying ? netflixHeroBannerAnimations.titlePlaying : netflixHeroBannerAnimations.titleAnimate}
                                 transition={netflixHeroBannerTransitions.title}
                             >
                                 {currentMovie.title}
@@ -187,16 +189,23 @@ export function NetflixHeroBanner({movies, onPlay}: {
                                 {currentMovie.release_year !== null && <span>{currentMovie.release_year}</span>}
                             </div>
 
-                            {/* Descrição */}
-                            <motion.p
-                                className={netflixHeroBannerClasses.description}
-                                style={{textShadow: netflixHeroBannerStyles.descriptionTextShadow}}
-                                initial={netflixHeroBannerAnimations.descriptionInitial}
-                                animate={netflixHeroBannerAnimations.descriptionAnimate}
-                                transition={netflixHeroBannerTransitions.description}
+                            {/* Descrição: recolhe com o trailer rodando, para ele aparecer mais */}
+                            <motion.div
+                                className="overflow-hidden"
+                                initial={false}
+                                animate={isVideoPlaying ? netflixHeroBannerAnimations.synopsisPlaying : netflixHeroBannerAnimations.synopsisAnimate}
+                                transition={isVideoPlaying ? netflixHeroBannerTransitions.synopsisPlaying : netflixHeroBannerTransitions.synopsis}
                             >
-                                {currentMovie.formatted_overview ?? currentMovie.overview}
-                            </motion.p>
+                                <motion.p
+                                    className={netflixHeroBannerClasses.description}
+                                    style={{textShadow: netflixHeroBannerStyles.descriptionTextShadow}}
+                                    initial={netflixHeroBannerAnimations.descriptionInitial}
+                                    animate={netflixHeroBannerAnimations.descriptionAnimate}
+                                    transition={netflixHeroBannerTransitions.description}
+                                >
+                                    {currentMovie.formatted_overview ?? currentMovie.overview}
+                                </motion.p>
+                            </motion.div>
 
                             {/* Botões de Ação */}
                             <motion.div

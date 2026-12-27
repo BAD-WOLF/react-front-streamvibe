@@ -24,11 +24,13 @@ import type {ApiResult} from '@shared/types/api/envelope.ts';
 import {isNonEmpty} from '@shared/utils/guards.ts';
 
 const HERO_SIZE: number = 5;
+const TOP_SIZE: number = 10;
 
 // NOTA (nov/2026): a Home deixou a lista fixa (movieList.service.ts, com
 // imagens do Unsplash) e passou a usar as listas da API: em alta (dia e
 // semana), populares, mais bem avaliados e em cartaz. As seções de gênero
 // saíram: a API ainda não tem rota de gêneros (veja "Decisões e Pendências").
+// NOTA (dez/2026): entrou o Top 10 da semana, com a mesma lista da semana do "em alta".
 export const Home: FC = (): ReactElement => {
     const {t}: Translation = useTranslation();
     const locale: Locale = useLocale();
@@ -42,7 +44,7 @@ export const Home: FC = (): ReactElement => {
             async (signal: AbortSignal): Promise<MovieListResponse> => (await load(signal)).data;
 
     const trendingDay: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getTrendingMovies(locale, 'day', 1, signal)), `${locale}|trending|day`);
-    const trendingWeek: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getTrendingMovies(locale, 'week', 1, signal)), timeWindow === 'week' ? `${locale}|trending|week` : null);
+    const trendingWeek: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getTrendingMovies(locale, 'week', 1, signal)), `${locale}|trending|week`);
     const popular: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getPopularMovies(locale, 1, signal)), `${locale}|popular`);
     const topRated: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getTopRatedMovies(locale, 1, signal)), `${locale}|top-rated`);
     const nowPlaying: AsyncState<MovieListResponse> = useAsync(list((signal: AbortSignal): Promise<ApiResult<MovieListResponse>> => getNowPlayingMovies(locale, 1, signal)), `${locale}|now-playing`);
@@ -57,11 +59,14 @@ export const Home: FC = (): ReactElement => {
         else void navigate(paths.movie(locale, movie.id));
     };
 
+    const cardsOf: (state: AsyncState<MovieListResponse>) => MovieCardData[] = (state: AsyncState<MovieListResponse>): MovieCardData[] =>
+        (state.data?.movies ?? []).map((movie: MovieListItem): MovieCardData => movieToCard(movie, locale));
+
     const section: (title: string, state: AsyncState<MovieListResponse>, seeAllTo: string, actions?: ReactElement) => ReactElement =
         (title: string, state: AsyncState<MovieListResponse>, seeAllTo: string, actions?: ReactElement): ReactElement => (
             <CategorySection
                 title={title}
-                cards={(state.data?.movies ?? []).map((movie: MovieListItem): MovieCardData => movieToCard(movie, locale))}
+                cards={cardsOf(state)}
                 loading={state.loading}
                 error={state.error}
                 onRetry={state.reload}
@@ -86,6 +91,15 @@ export const Home: FC = (): ReactElement => {
                 {section(t('Trending Now'), trending, paths.movieList(locale, 'trending', {window: timeWindow}),
                     <TimeWindowToggle value={timeWindow} onChange={setTimeWindow}/>)}
                 {section(t('Popular'), popular, paths.movieList(locale, 'popular'))}
+                <CategorySection
+                    title={t('Top 10 this week')}
+                    cards={cardsOf(trendingWeek).slice(0, TOP_SIZE)}
+                    ranked
+                    loading={trendingWeek.loading}
+                    error={trendingWeek.error}
+                    onRetry={trendingWeek.reload}
+                    seeAllTo={paths.movieList(locale, 'trending', {window: 'week'})}
+                />
                 {section(t('Top Rated'), topRated, paths.movieList(locale, 'top-rated'))}
                 {section(t('Now Playing'), nowPlaying, paths.movieList(locale, 'now-playing'))}
             </div>
