@@ -830,6 +830,15 @@
               }
             }
           }
+        },
+        "not": {
+          "answering": {
+            "yet.": {
+              "Trying": {
+                "again…": "The server is not answering yet. Trying again…"
+              }
+            }
+          }
         }
       },
       "creates": {

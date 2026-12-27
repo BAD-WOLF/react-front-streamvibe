@@ -2,7 +2,7 @@ import i18n from '@i18n/i18n.ts';
 import type {Locale} from '@i18n/locales.ts';
 import {absoluteUrl, localizedPath} from '@shared/api/apiConfig.ts';
 import {ApiError, ApiErrorType, isEnvelopeError, isLexikError, toApiAction, toApiErrorType} from '@shared/api/ApiError.ts';
-import {decodeClaims, isTokenExpired, type JwtClaims, readAccessToken} from '@shared/auth/accessToken.ts';
+import {isAccessTokenExpiring, readAccessToken} from '@shared/auth/accessToken.ts';
 import {refreshAccessToken} from '@shared/auth/session.service.ts';
 import type {ApiErrorDetails, ApiResult, ApiSuccessBody} from '@shared/types/api/envelope.ts';
 
@@ -84,9 +84,7 @@ async function toApiError(response: Response): Promise<ApiError> {
 /** O access token desta aba, renovado antes se ele vence agora; null sem sessão. */
 async function currentAccessToken(locale: Locale): Promise<string | null> {
     const token: string | null = readAccessToken();
-    if (token === null) return null;
-    const claims: JwtClaims | null = decodeClaims(token);
-    if (claims !== null && !isTokenExpired(claims)) return token;
+    if (token === null || !isAccessTokenExpiring()) return token;
     return refreshAccessToken(locale);
 }
 
