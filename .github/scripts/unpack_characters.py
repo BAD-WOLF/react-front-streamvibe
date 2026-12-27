@@ -8,7 +8,8 @@ NOTA (dez/2026): criado com o workflow Characters.
 - As imagens são recortadas na parte visível e reduzidas para 360 px (WebP):
   o tamanho em que aparecem nas telas, em vez de megabytes cada uma.
 - As que estão em .github/scripts/characters-skip.txt ficam de fora (biquíni,
-  lingerie, poses sensuais e referência a suicídio).
+  lingerie, poses sensuais e referência a suicídio), também em outro tamanho ou
+  formato: cada linha traz a impressão digital do arquivo e a do desenho.
 - Só o conteúdo dos arquivos é lido: nenhum caminho de dentro do zip é usado.
 """
 
@@ -60,7 +61,9 @@ def look(content: bytes) -> int:
 
 
 def main() -> int:
-    skipped = {line.split()[0][:16] for line in SKIP.read_text().splitlines() if line and not line.startswith('#')}
+    lines = [line.split() for line in SKIP.read_text().splitlines() if line and not line.startswith('#')]
+    skipped = {line[0][:16] for line in lines}
+    skipped_looks = [int(line[1], 16) for line in lines]
     TARGET.mkdir(parents=True, exist_ok=True)
     looks = [look(path.read_bytes()) for path in TARGET.glob('*.webp')]
     count = {'novas': 0, 'repetidas': 0, 'fora da lista': 0, 'não são imagens': 0}
@@ -86,6 +89,9 @@ def main() -> int:
                 except (UnidentifiedImageError, Image.DecompressionBombError, ValueError, OSError) as error:
                     print(f'::warning::{entry.filename!r}: {error}')
                     count['não são imagens'] += 1
+                    continue
+                if any((drawing ^ other).bit_count() <= SAME_LOOK for other in skipped_looks):
+                    count['fora da lista'] += 1
                     continue
                 if any((drawing ^ other).bit_count() <= SAME_LOOK for other in looks):
                     print(f'Repetida: {entry.filename!r}')
