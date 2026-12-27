@@ -4,14 +4,12 @@ export const feedbackClasses = {
     // NOTA (nov/2026): a tela inteira, enquanto a sessão é recuperada pelo cookie (ProtectedRoute, Auth).
     loaderPage: "min-h-lvh w-full flex items-center justify-center bg-gradient-to-br from-ink via-panel to-ink",
     loaderContainer: "flex flex-col items-center justify-center gap-3 py-12 text-white/70",
-    loaderLabel: "inline-flex items-center gap-2 text-sm",
-    loaderSpinner: "w-4 h-4 rounded-full border-2 border-white/15 border-t-sakura animate-spin",
+    loaderSpinner: "w-10 h-10 rounded-full border-4 border-white/15 border-t-rose animate-spin",
     loaderInline: "inline-block w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin align-middle",
-    errorContainer: "flex items-start gap-3 mx-auto my-4 w-full max-w-2xl rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100",
-    errorBody: "min-w-0 flex-1 self-center",
+    errorContainer: "mx-auto my-4 w-full max-w-2xl rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100",
     errorList: "mt-2 list-disc pl-5 space-y-1 text-red-100/90",
     errorRetry: "mt-3 inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-white hover:bg-white/20 transition cursor-pointer",
-    emptyContainer: "flex flex-col items-center gap-3 py-10 text-center text-white/60",
+    emptyContainer: "py-12 text-center text-white/60",
     notice: "rounded-xl border p-4 text-sm leading-relaxed",
     noticeTones: {
         info: "border-sakura/30 bg-sakura/10 text-snow",

@@ -1,5 +1,4 @@
 import {errorMessage, isApiError} from '@shared/api/ApiError.ts';
-import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {feedbackClasses} from '@shared/styles/ts/shared/FeedbackStyles.ts';
 import {RotateCw} from 'lucide-react';
 import type {ReactElement} from 'react';
@@ -13,20 +12,17 @@ export function ErrorMessage({error, onRetry}: { error: unknown; onRetry?: (() =
 
     return (
         <div className={feedbackClasses.errorContainer} role="alert">
-            <Mascot mood="oops" size="sm"/>
-            <div className={feedbackClasses.errorBody}>
-                <p>{errorMessage(error, t('Unexpected error. Please try again later.'))}</p>
-                {details.length > 0 && (
-                    <ul className={feedbackClasses.errorList}>
-                        {details.map((detail: string): ReactElement => <li key={detail}>{detail}</li>)}
-                    </ul>
-                )}
-                {onRetry !== undefined && (
-                    <button type="button" className={feedbackClasses.errorRetry} onClick={onRetry}>
-                        <RotateCw className="w-4 h-4"/> {t('Try again')}
-                    </button>
-                )}
-            </div>
+            <p>{errorMessage(error, t('Unexpected error. Please try again later.'))}</p>
+            {details.length > 0 && (
+                <ul className={feedbackClasses.errorList}>
+                    {details.map((detail: string): ReactElement => <li key={detail}>{detail}</li>)}
+                </ul>
+            )}
+            {onRetry !== undefined && (
+                <button type="button" className={feedbackClasses.errorRetry} onClick={onRetry}>
+                    <RotateCw className="w-4 h-4"/> {t('Try again')}
+                </button>
+            )}
         </div>
     );
 }

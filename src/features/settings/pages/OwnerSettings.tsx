@@ -8,13 +8,11 @@ import {EmptyState} from '@shared/components/feedback/EmptyState.tsx';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
 import {Notice} from '@shared/components/feedback/Notice.tsx';
-import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {type AsyncState, useAsync} from '@shared/hooks/useAsync.ts';
 import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {paths} from '@shared/routing/paths.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
-import {mascotClasses} from '@shared/styles/ts/shared/MascotStyles.ts';
 import {isSettingGroup, type Setting, SettingGroup, type SettingsResponse} from '@shared/types/settings/index.ts';
 import {Search, SlidersHorizontal} from 'lucide-react';
 import {type ChangeEvent, type Dispatch, type ReactElement, type SetStateAction, useState} from 'react';
@@ -73,12 +71,9 @@ export default function OwnerSettings(): ReactElement {
 
     return (
         <div className={settingsClasses.page}>
-            <div className={mascotClasses.header}>
-                <Mascot mood="tools" size="md"/>
-                <div>
-                    <h1 className={settingsClasses.title}>{t('Settings')}</h1>
-                    <p className={settingsClasses.subtitle}>{t('What you change here wins over the server, the .env files and the vault, from the next request on.')}</p>
-                </div>
+            <div>
+                <h1 className={settingsClasses.title}>{t('Settings')}</h1>
+                <p className={settingsClasses.subtitle}>{t('What you change here wins over the server, the .env files and the vault, from the next request on.')}</p>
             </div>
 
             <div className={settingsClasses.toolbar}>

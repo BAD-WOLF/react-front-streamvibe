@@ -1,12 +1,10 @@
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
-import {Mascot} from '@shared/components/mascot/Mascot.tsx';
 import {type TabItem, Tabs} from '@shared/components/Tabs.tsx';
 import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {paths} from '@shared/routing/paths.ts';
 import {systemClasses} from '@shared/styles/ts/system/SystemStyles.ts';
-import {mascotClasses} from '@shared/styles/ts/shared/MascotStyles.ts';
 import {SYSTEM_TABS, type SystemQuery, SystemTab} from '@shared/types/system/index.ts';
 import {DependenciesTab} from '@system/components/DependenciesTab.tsx';
 import {LogsTab} from '@system/components/LogsTab.tsx';
@@ -50,12 +48,9 @@ export default function SystemPanel(): ReactElement {
     return (
         <div className={systemClasses.page}>
             <div className={systemClasses.header}>
-                <div className={mascotClasses.header}>
-                    <Mascot mood="tools" size="md"/>
-                    <div>
-                        <h1 className={systemClasses.title}>{t('System')}</h1>
-                        <p className={systemClasses.subtitle}>{t('The server, PHP, the dependencies, the processes and the logs of the API, read on the spot.')}</p>
-                    </div>
+                <div>
+                    <h1 className={systemClasses.title}>{t('System')}</h1>
+                    <p className={systemClasses.subtitle}>{t('The server, PHP, the dependencies, the processes and the logs of the API, read on the spot.')}</p>
                 </div>
                 <div className={systemClasses.controls}>
                     <label className={systemClasses.toggle} title={t('Every 5 s for the server and the processes, every 30 s for the dependencies.')}>

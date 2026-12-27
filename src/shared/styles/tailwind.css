@@ -21,17 +21,4 @@
     /* sakura: links, foco e detalhes. peach: o segundo detalhe, mais quente. */
     --color-sakura: #f78fb3;
     --color-peach: #ffc29e;
-
-    --animate-mascot-float: mascot-float 4s ease-in-out infinite;
-    --animate-mascot-blink: mascot-blink 5s linear infinite;
-
-    @keyframes mascot-float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-4px); }
-    }
-
-    @keyframes mascot-blink {
-        0%, 94%, 100% { transform: scaleY(1); }
-        97% { transform: scaleY(0.1); }
-    }
 }
