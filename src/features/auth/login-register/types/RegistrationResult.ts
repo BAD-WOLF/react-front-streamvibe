@@ -1,8 +1,7 @@
 // What the registration leaves for the "check your email" screen.
+//
+// NOTA (dez/2026): saíram o user_id (a API não diz mais se a conta já existia)
+// e o erro do envio: sem o servidor de email, a conta não é criada.
 export type RegistrationResult = {
     email: string;
-    /** user_id of POST /register; null when the email could not be sent (503) */
-    userId: number | null;
-    /** message of the 503 email_delivery_error: the account exists, the email did not go */
-    deliveryError: string | null;
 };

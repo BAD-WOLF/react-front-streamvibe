@@ -37,7 +37,7 @@ export default function PasswordResetCard(): ReactElement {
         <section className={accountClasses.card}>
             <h2 className={accountClasses.cardTitle}>{t('Change password')}</h2>
             <p className={accountClasses.cardText}>{t('We will email you a link to set a new password. After the change, every session of your account is closed.')}</p>
-            {result !== null && <RequestResult result={result} email={email} locale={locale}/>}
+            {result !== null && <RequestResult result={result} email={email} locale={locale} isOwnAccount/>}
             {error !== null && <ErrorMessage error={error}/>}
             <button type="button" className={accountClasses.button} disabled={sending || email === ''} onClick={(): void => void send()}>
                 {sending ? t('Sending...') : t('Send me the link')}

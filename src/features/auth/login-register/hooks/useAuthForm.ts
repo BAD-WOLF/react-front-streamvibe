@@ -7,14 +7,12 @@ import type {UseAuthFormReturn} from "@auth/login-register/types/UseAuthFormRetu
 import {validateAuth} from "@auth/login-register/utils/validateAuth.ts";
 import {calculatePasswordStrength, type PasswordStrength} from "@auth/utils/passwordStrength.service.ts";
 import type {Locale} from "@i18n/locales.ts";
-import {ApiErrorType, isApiError} from "@shared/api/ApiError.ts";
 import {useSession} from "@shared/auth/useSession.ts";
 import {type Dispatch, type FormEvent, type SetStateAction, useCallback, useEffect, useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import type {Translation} from '@i18n/translation.ts';
 import type {SessionValue} from '@shared/auth/sessionContext.ts';
-import type {ApiResult} from '@shared/types/api/envelope.ts';
-import type {LoginResponse, RegisterResponse} from '@shared/types/auth/index.ts';
+import type {LoginResponse} from '@shared/types/auth/index.ts';
 
 /**
  * Hook shared for Login / Register.
@@ -22,8 +20,8 @@ import type {LoginResponse, RegisterResponse} from '@shared/types/auth/index.ts'
  * NOTA (nov/2026):
  * - login: POST /api/login_check; os tokens vão para a sessão (SessionProvider),
  *   e o httpClient manda o JWT e renova com o refresh token sozinho;
- * - cadastro: POST /{locale}/api/register com agreeTerms; o user_id da resposta
- *   fica guardado para a tela de espera consultar o status da verificação.
+ * - cadastro: POST /{locale}/api/register com agreeTerms; o resto acontece por
+ *   email.
  */
 export function useAuthForm(
     onLoggedIn: () => void,
@@ -73,14 +71,9 @@ export function useAuthForm(
                     return;
                 }
 
-                const {data}: ApiResult<RegisterResponse> = await registerService(locale, {email: email.trim(), password, agreeTerms});
-                onRegistered({email: email.trim(), userId: data.user_id, deliveryError: null});
+                await registerService(locale, {email: email.trim(), password, agreeTerms});
+                onRegistered({email: email.trim()});
             } catch (err: unknown) {
-                if (mode === AuthMode.Register && isApiError(err) && err.type === ApiErrorType.EmailDelivery) {
-                    // 503: a conta foi criada, mas o email não saiu; a próxima tela oferece o reenvio
-                    onRegistered({email: email.trim(), userId: null, deliveryError: err.message});
-                    return;
-                }
                 setApiError(err);
             } finally {
                 setIsLoading(false);

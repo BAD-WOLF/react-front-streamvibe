@@ -141,7 +141,7 @@ export default function AuthForm({
                 </div>
             )}
 
-            {!isRegister && showResend && <ResendVerificationForm initialEmail={email} onAlreadyVerified={(): void => setShowResend(false)}/>}
+            {!isRegister && showResend && <ResendVerificationForm initialEmail={email}/>}
         </>
     );
 }

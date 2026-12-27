@@ -1,9 +1,10 @@
-// data of POST /{locale}/api/reset-password
-// email_sent true: link sent; false with expires_at: a valid link was already sent;
-// false without expires_at: generic answer (no account with this email).
+// data of POST /{locale}/api/reset-password (202)
+//
+// NOTA (dez/2026): a mesma resposta para qualquer email, com conta ou sem; o
+// email_sent e o expires_at saíram.
 export type RepasswordRequestResponse = {
-    email_sent: boolean;
-    expires_at: string | null;
+    /** for how many seconds the link of the email works */
+    expires_in: number;
 };
 
 // data of GET /{locale}/api/reset-password/status/{token}

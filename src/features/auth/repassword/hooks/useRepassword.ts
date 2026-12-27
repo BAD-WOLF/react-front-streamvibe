@@ -92,7 +92,7 @@ export function useRepassword(locale: Locale, token?: string, initialEmail: stri
             setRequestResult(data);
             setMode(RepasswordMode.Requested);
         } catch (err: unknown) {
-            setApiError(err); // 403 conta não verificada, 429 pedido recente, 503 email não enviado
+            setApiError(err); // 429 pedidos demais, 503 servidor de email fora do ar
         } finally {
             setIsLoading(false);
         }

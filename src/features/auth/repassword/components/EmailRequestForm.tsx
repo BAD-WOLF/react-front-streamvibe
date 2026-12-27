@@ -1,6 +1,4 @@
 import type {UseRepasswordReturn} from '@auth/repassword/types/UseRepasswordReturn.ts';
-import ResendVerificationForm from '@auth/verify-email/components/ResendVerificationForm.tsx';
-import {ApiAction, ApiErrorType, isApiError} from '@shared/api/ApiError.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {authClasses} from '@shared/styles/ts/login/AuthStyles.ts';
 import type {ChangeEvent, ReactElement} from "react";
@@ -11,9 +9,6 @@ export default function EmailRequestForm({
     email, errors, apiError, isLoading, setEmail, handleRequest,
 }: Pick<UseRepasswordReturn, "email" | "errors" | "apiError" | "isLoading" | "setEmail" | "handleRequest">): ReactElement {
     const {t}: Translation = useTranslation();
-    // 403 com action_required "email_verification": a conta ainda não confirmou o email
-    const needsVerification: boolean = isApiError(apiError)
-        && (apiError.actionRequired === ApiAction.EmailVerification || apiError.type === ApiErrorType.UserNotVerified);
 
     return (
         <div className={authClasses.stack}>
@@ -35,8 +30,6 @@ export default function EmailRequestForm({
                     {isLoading ? t("Sending...") : t("Send password reset email")}
                 </button>
             </form>
-
-            {needsVerification && <ResendVerificationForm initialEmail={email} lockEmail/>}
         </div>
     );
 }

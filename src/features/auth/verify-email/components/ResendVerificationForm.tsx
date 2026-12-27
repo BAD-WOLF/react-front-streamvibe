@@ -9,16 +9,14 @@ import type {Translation} from '@i18n/translation.ts';
 
 /**
  * "Não recebi o email de confirmação": reenvia o link (POST /resend-verification).
- * Usado no login, na espera depois do cadastro, num link de verificação vencido
- * e na troca de senha de conta não verificada.
+ * Usado no login, na espera depois do cadastro e num link de verificação vencido.
  */
-export default function ResendVerificationForm({initialEmail = '', lockEmail = false, onAlreadyVerified}: {
+export default function ResendVerificationForm({initialEmail = '', lockEmail = false}: {
     initialEmail?: string | undefined;
     lockEmail?: boolean | undefined;
-    onAlreadyVerified?: (() => void) | undefined;
 }): ReactElement {
     const {t}: Translation = useTranslation();
-    const {status, emailSent, error, cooldown, resend}: UseResendVerificationReturn = useResendVerification();
+    const {status, error, cooldown, resend}: UseResendVerificationReturn = useResendVerification();
     const [email, setEmail]: [string, Dispatch<SetStateAction<string>>] = useState<string>(initialEmail);
     const [emailError, setEmailError]: [string | null, Dispatch<SetStateAction<string | null>>] = useState<string | null>(null);
 
@@ -28,15 +26,6 @@ export default function ResendVerificationForm({initialEmail = '', lockEmail = f
         setEmailError(problem);
         if (problem === null) void resend(email);
     };
-
-    if (status === 'already-verified') {
-        return (
-            <Notice tone="success">
-                {t('This account has already confirmed its email. You can log in.')}{' '}
-                {onAlreadyVerified !== undefined && <button type="button" className={authClasses.link} onClick={onAlreadyVerified}>{t('Log in')}</button>}
-            </Notice>
-        );
-    }
 
     return (
         <form className={authClasses.stack} onSubmit={handleSubmit} noValidate>
@@ -55,11 +44,7 @@ export default function ResendVerificationForm({initialEmail = '', lockEmail = f
                 </>
             )}
 
-            {status === 'sent' && (
-                <Notice tone={emailSent === true ? 'success' : 'info'}>
-                    {emailSent === true ? t('We sent a new confirmation email.') : t('If an account uses this email, a new confirmation link is on its way.')}
-                </Notice>
-            )}
+            {status === 'sent' && <Notice tone="info">{t('If an account uses this email, a new confirmation link is on its way.')}</Notice>}
             {status === 'error' && <ErrorMessage error={error}/>}
 
             <button type="submit" className={authClasses.secondaryButton} disabled={status === 'sending' || cooldown > 0}>

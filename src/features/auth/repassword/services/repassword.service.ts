@@ -8,7 +8,8 @@ import type {
 
 /**
  * Send the email with the reset link (POST /{locale}/api/reset-password).
- * 403: account not verified; 429: a link was requested moments ago; 503: email not sent.
+ * The answer is the same for every address, with or without an account.
+ * 429: too many requests; 503: the mail server is down.
  */
 export async function requestPasswordReset(locale: Locale, payload: RepasswordRequestPayload): Promise<ApiResult<RepasswordRequestResponse>> {
     return apiRequest<RepasswordRequestResponse>(locale, '/reset-password', {method: 'POST', body: payload});

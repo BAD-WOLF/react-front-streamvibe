@@ -1,24 +1,21 @@
-// data of POST /{locale}/api/resend-verification
+// data of POST /{locale}/api/resend-verification (202)
+//
+// NOTA (dez/2026): a mesma resposta para qualquer email, com conta ou sem; o
+// email_sent saiu.
 export type ResendVerificationResponse = {
-    email_sent: boolean;
+    /** for how many seconds the link of the email works */
+    expires_in: number;
 };
 
-// data of GET /{locale}/api/verify/email
+// data of POST /{locale}/api/verify/email
 export type VerifyEmailResponse = {
-    user_id: number;
     already_verified: boolean;
-    verified: boolean;
 };
 
 // data of GET /{locale}/api/verify/email/validate
 export type ValidateEmailLinkResponse = {
-    user_id: number;
     valid: boolean;
     already_verified: boolean;
-};
-
-// data of GET /{locale}/api/verify/email/status/{userId}
-export type EmailVerificationStatusResponse = {
-    user_id: number;
-    verified: boolean;
+    /** the address of the account; null when the link is not valid */
+    email: string | null;
 };
