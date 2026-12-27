@@ -6,7 +6,13 @@ export const categorySectionClasses = {
     title: "text-snow",
     headerActions: "flex items-center gap-3 pb-2",
     seeAll: "text-sm text-sakura hover:text-peach underline-offset-4 hover:underline",
-    scrollContainer: "flex gap-4 md:gap-6 lg:gap-8 xl:gap-10 cursor-grab select-none overflow-x-auto overflow-y-hidden scrollbar-hide",
+    // --cards: quantos cards inteiros cabem; --edge: o espaço nas duas pontas;
+    // --card: a largura que faz sobrar meio card na borda
+    row: "group/row relative [container-type:inline-size] [--cards:2] sm:[--cards:3] lg:[--cards:4] 2xl:[--cards:5] min-[2400px]:[--cards:6] [--gap:1rem] md:[--gap:1.5rem] lg:[--gap:2rem] xl:[--gap:2.5rem] [--edge:clamp(1rem,4vw,4rem)] [--card:calc((100cqw_-_var(--edge)_-_var(--cards)_*_var(--gap))_/_(var(--cards)_+_0.5))]",
+    scrollContainer: "flex cursor-grab active:cursor-grabbing select-none overflow-x-auto overflow-y-hidden scrollbar-hide",
+    arrow: "absolute inset-y-6 z-20 hidden w-10 xl:w-12 items-center justify-center bg-black/60 text-white opacity-0 transition hover:bg-black/80 focus-visible:opacity-100 group-hover/row:opacity-100 cursor-pointer pointer-fine:flex",
+    arrowBack: "left-0 rounded-r-lg",
+    arrowForward: "right-0 rounded-l-lg",
     loadMore: "flex-shrink-0 self-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm text-white hover:bg-white/20 transition cursor-pointer disabled:opacity-50",
     message: "px-4 md:px-6 lg:px-8 xl:px-12 2xl:px-16"
 };
@@ -15,8 +21,6 @@ export const categorySectionStyles = {
     titleFontSize: 'clamp(1.75rem, 3.5vw, 3rem)',
     titleLetterSpacing: '0.05em',
     titleFilter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3))',
-    scrollPaddingLeft: 'clamp(1rem, 4vw, 4rem)',
-    scrollPaddingRight: 'clamp(1rem, 4vw, 4rem)', // Padding consistente
     scrollPaddingBottom: '1.5rem',
     scrollPaddingTop: '1.5rem'
 };

@@ -2223,6 +2223,12 @@
           }
         }
       }
+    },
+    "previous": {
+      "movies": "Ver películas anteriores"
+    },
+    "next": {
+      "movies": "Ver películas siguientes"
     }
   },
   "Nothing": {

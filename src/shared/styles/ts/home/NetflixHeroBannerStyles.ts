@@ -101,5 +101,5 @@ export const netflixHeroBannerTransitions = {
 export const netflixHeroBannerConstants = {
     MAX_VIDEO_DURATION: 60, // 60 segundos
     BANNER_DURATION: 80000, // 80 segundos
-    AUTO_PLAY_DELAY: 3000 // 3 segundos
+    AUTO_PLAY_DELAY: 5000 // 5 segundos com o banner visível
 };

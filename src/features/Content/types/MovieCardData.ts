@@ -8,6 +8,8 @@ export type MovieCardData = {
     rating: number | null;
     /** character, job, number of episodes... */
     subtitle?: string | null | undefined;
+    /** the movie whose trailer the card may play (TV shows have none) */
+    movieId?: number | undefined;
     /** link to the details page (TV shows have none in the API) */
     to?: string | undefined;
 };
