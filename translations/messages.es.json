@@ -693,6 +693,13 @@
           "show.": "Ninguna interfaz de red para mostrar."
         }
       }
+    },
+    "answer": {
+      "from": {
+        "this": {
+          "address": "Esta dirección no respondió"
+        }
+      }
     }
   },
   "Requested": {
@@ -1902,13 +1909,29 @@
     },
     "regular": {
       "expression": {
-        "without": {
-          "delimiters,": {
-            "or": {
-              "*": {
-                "for": {
-                  "any": {
-                    "origin.": "Una expresión regular sin delimitadores, o * para cualquier origen."
+        "that": {
+          "starts": {
+            "with": {
+              "^": {
+                "and": {
+                  "ends": {
+                    "with": {
+                      "$": {
+                        "(without": {
+                          "delimiters),": {
+                            "or": {
+                              "*": {
+                                "for": {
+                                  "any": {
+                                    "origin.": "Una expresión regular que empieza con ^ y termina con $ (sin delimitadores), o * para cualquier origen."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -4284,5 +4307,37 @@
   },
   "of": {
     "{{pid}}": "de {{pid}}"
+  },
+  "Testing": {
+    "the": {
+      "value…": "Probando el valor…"
+    }
+  },
+  "{{address}}": {
+    "did": {
+      "not": {
+        "answer": {
+          "when": {
+            "this": {
+              "page": {
+                "opened,": {
+                  "so": {
+                    "the": {
+                      "front": {
+                        "stays": {
+                          "on": {
+                            "{{current}}.": "{{address}} no respondió cuando se abrió esta página, así que el front sigue en {{current}}."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

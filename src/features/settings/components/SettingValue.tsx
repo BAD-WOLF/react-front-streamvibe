@@ -1,8 +1,9 @@
 import type {Translation} from '@i18n/translation.ts';
 import {isListType, splitList} from '@settings/utils/settingLists.ts';
+import {isOn} from '@settings/utils/settingSwitch.ts';
 import {listInputClasses} from '@shared/styles/ts/shared/ListInputStyles.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
-import type {SettingType} from '@shared/types/settings/index.ts';
+import {SettingType} from '@shared/types/settings/index.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
 
@@ -22,6 +23,7 @@ export function SettingValue({type, value, fingerprint}: { type: SettingType; va
         : null;
 
     if (value === '') return <span className={settingsClasses.muted}>{t('(empty)')}</span>;
+    if (value !== null && type === SettingType.Boolean) return <span>{isOn(value) ? t('On (true)') : t('Off (false)')}</span>;
     if (value !== null && isListType(type)) {
         return (
             <span className={settingsClasses.values}>

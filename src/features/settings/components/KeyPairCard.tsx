@@ -21,21 +21,19 @@ import {useTranslation} from 'react-i18next';
  * NOTA (dez/2026): criado com o par de chaves do JWT no painel do owner; o do cofre
  * entrou depois, no mesmo cartão.
  */
-export function KeyPairCard({kind}: { kind: KeyPairKind }): ReactElement {
+export function KeyPairCard({kind, onChanged}: {
+    kind: KeyPairKind;
+    /** Depois de trocar o par, com a mensagem para a tela. */
+    onChanged: (message: string) => void;
+}): ReactElement {
     const {t}: Translation = useTranslation();
     const locale: Locale = useLocale();
     const [source, setSource]: [KeyPairSource | null, Dispatch<SetStateAction<KeyPairSource | null>>] = useState<KeyPairSource | null>(null);
-    const [message, setMessage]: [string | null, Dispatch<SetStateAction<string | null>>] = useState<string | null>(null);
     const state: AsyncState<KeyPairResponse> = useAsync<KeyPairResponse>(
         async (signal: AbortSignal): Promise<KeyPairResponse> => (await getKeyPair(locale, kind, signal)).data,
         locale,
     );
     const keyPair: KeyPair | null = state.data?.key_pair ?? null;
-
-    const open: (next: KeyPairSource) => void = (next: KeyPairSource): void => {
-        setMessage(null);
-        setSource(next);
-    };
 
     return (
         <section className={settingsClasses.card}>
@@ -47,7 +45,6 @@ export function KeyPairCard({kind}: { kind: KeyPairKind }): ReactElement {
                         : t('The pair that protects the secrets of this environment (config/secrets). Changing it keeps their values.')}
                 </p>
             </div>
-            {message !== null && <Notice tone="success">{message}</Notice>}
             {state.loading && keyPair === null && <Loader/>}
             {state.error !== null && <ErrorMessage error={state.error} onRetry={state.reload}/>}
             {keyPair !== null && (
@@ -78,8 +75,8 @@ export function KeyPairCard({kind}: { kind: KeyPairKind }): ReactElement {
                     )}
                     {keyPair.writable && source === null && (
                         <div className={settingsClasses.actions}>
-                            <button type="button" className={settingsClasses.button} onClick={(): void => open('generate')}>{t('Generate a new pair')}</button>
-                            <button type="button" className={settingsClasses.secondaryButton} onClick={(): void => open('upload')}>{t('Upload my pair')}</button>
+                            <button type="button" className={settingsClasses.button} onClick={(): void => setSource('generate')}>{t('Generate a new pair')}</button>
+                            <button type="button" className={settingsClasses.secondaryButton} onClick={(): void => setSource('upload')}>{t('Upload my pair')}</button>
                         </div>
                     )}
                     {keyPair.writable && source !== null && (
@@ -90,8 +87,8 @@ export function KeyPairCard({kind}: { kind: KeyPairKind }): ReactElement {
                             onCancel={(): void => setSource(null)}
                             onChanged={(text: string): void => {
                                 setSource(null);
-                                setMessage(text);
                                 state.reload();
+                                onChanged(text);
                             }}
                         />
                     )}

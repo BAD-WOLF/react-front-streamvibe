@@ -693,6 +693,13 @@
           "show.": "No network interface to show."
         }
       }
+    },
+    "answer": {
+      "from": {
+        "this": {
+          "address": "No answer from this address"
+        }
+      }
     }
   },
   "Requested": {
@@ -1899,13 +1906,29 @@
     },
     "regular": {
       "expression": {
-        "without": {
-          "delimiters,": {
-            "or": {
-              "*": {
-                "for": {
-                  "any": {
-                    "origin.": "A regular expression without delimiters, or * for any origin."
+        "that": {
+          "starts": {
+            "with": {
+              "^": {
+                "and": {
+                  "ends": {
+                    "with": {
+                      "$": {
+                        "(without": {
+                          "delimiters),": {
+                            "or": {
+                              "*": {
+                                "for": {
+                                  "any": {
+                                    "origin.": "A regular expression that starts with ^ and ends with $ (without delimiters), or * for any origin."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -4274,5 +4297,37 @@
   },
   "of": {
     "{{pid}}": "of {{pid}}"
+  },
+  "Testing": {
+    "the": {
+      "value…": "Testing the value…"
+    }
+  },
+  "{{address}}": {
+    "did": {
+      "not": {
+        "answer": {
+          "when": {
+            "this": {
+              "page": {
+                "opened,": {
+                  "so": {
+                    "the": {
+                      "front": {
+                        "stays": {
+                          "on": {
+                            "{{current}}.": "{{address}} did not answer when this page opened, so the front stays on {{current}}."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

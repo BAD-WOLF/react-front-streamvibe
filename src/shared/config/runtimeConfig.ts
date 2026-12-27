@@ -12,7 +12,7 @@ import type {FrontSettings} from '@shared/types/settings/index.ts';
 //    JWT nem cookie);
 // 2. com um FRONT_API_URL diferente, as chamadas passam a ir para ele — se o
 //    /health dele responder; senão, ficam no do build (um endereço errado no
-//    painel não derruba o front);
+//    painel não derruba o front, e o painel avisa: unansweredApiUrl);
 // 3. no build de produção, a CSP com as origens da configuração
 //    (contentSecurityPolicy.ts). Em dev o Vite injeta scripts que a CSP
 //    barraria, como no build.
@@ -39,9 +39,16 @@ const FALLBACK_SETTINGS: FrontSettings = {
 
 let usingFallback: boolean = false;
 
+let silentApiUrl: string | null = null;
+
 /** true quando a API não mandou a configuração do front, e valem os padrões daqui. */
 export function isUsingFallbackSettings(): boolean {
     return usingFallback;
+}
+
+/** O FRONT_API_URL do owner que não respondeu quando a página abriu (as chamadas ficaram no endereço do build); null = nenhum. */
+export function unansweredApiUrl(): string | null {
+    return silentApiUrl;
 }
 
 function initialLocale(): Locale {
@@ -78,7 +85,10 @@ export async function loadRuntimeConfig(): Promise<void> {
 
     if (settings.api_url !== null) {
         const candidate: string = resolveApiUrl(settings.api_url);
-        if (candidate !== BUILD_API_BASE_URL && await isReachable(candidate)) switchApiBaseUrl(candidate);
+        if (candidate !== BUILD_API_BASE_URL) {
+            if (await isReachable(candidate)) switchApiBaseUrl(candidate);
+            else silentApiUrl = candidate;
+        }
     }
 
     if (import.meta.env.PROD) installContentSecurityPolicy(runtimePolicy(settings, currentApiBaseUrl()));

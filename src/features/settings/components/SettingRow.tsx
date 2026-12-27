@@ -5,10 +5,13 @@ import {SettingSources} from '@settings/components/SettingSources.tsx';
 import {SettingValue} from '@settings/components/SettingValue.tsx';
 import {settingDescription, settingTitle, sourceOriginLabel} from '@settings/utils/settingLabels.ts';
 import {isListType, splitList} from '@settings/utils/settingLists.ts';
+import {isOn} from '@settings/utils/settingSwitch.ts';
+import {currentApiBaseUrl, resolveApiUrl} from '@shared/api/apiConfig.ts';
 import {Notice} from '@shared/components/feedback/Notice.tsx';
+import {unansweredApiUrl} from '@shared/config/runtimeConfig.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
-import type {Setting, SettingSource} from '@shared/types/settings/index.ts';
+import {type Setting, type SettingSource, SettingType} from '@shared/types/settings/index.ts';
 import {formatDateTime} from '@shared/utils/format.ts';
 import {ChevronDown, ChevronRight, KeyRound, Lock} from 'lucide-react';
 import type {ReactElement} from 'react';
@@ -35,6 +38,10 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
     const description: string = settingDescription(t, setting.name);
     const title: string = settingTitle(t, setting.name);
     const bodyId: string = `setting-body-${setting.name}`;
+    const silent: string | null = unansweredApiUrl();
+    /** O endereço da API gravado aqui não respondeu: o front continua no do build. */
+    const unanswered: boolean = setting.name === 'FRONT_API_URL' && silent !== null
+        && override?.readable === true && override.value !== null && resolveApiUrl(override.value) === silent;
 
     /** O valor que vale, resumido em uma linha. */
     const preview: () => string = (): string => {
@@ -43,6 +50,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
         if (current === undefined) return t('(not defined)');
         if (current.value === null) return t('Hidden');
         if (current.value === '') return t('(empty)');
+        if (setting.type === SettingType.Boolean) return isOn(current.value) ? t('On (true)') : t('Off (false)');
         if (!isListType(setting.type)) return current.value;
         const items: string[] = splitList(current.value);
 
@@ -91,6 +99,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
                         {override !== null && (override.readable
                             ? <span className={`${settingsClasses.flag} ${settingsClasses.flagTones.overridden}`}>{t('Changed here')}</span>
                             : <span className={`${settingsClasses.flag} ${settingsClasses.flagTones.warning}`}>{t('Override no longer opens')}</span>)}
+                        {unanswered && <span className={`${settingsClasses.flag} ${settingsClasses.flagTones.warning}`}>{t('No answer from this address')}</span>}
                     </span>
                     {title !== setting.name && <span className={settingsClasses.name}>{setting.name}</span>}
                 </span>
@@ -110,6 +119,12 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
                     {override !== null && !override.readable && (
                         <Notice tone="warning">
                             {t('The value saved in this panel no longer opens (the APP_SECRET changed), so the environment counts. Save it again or remove it.')}
+                        </Notice>
+                    )}
+
+                    {unanswered && (
+                        <Notice tone="warning">
+                            {t('{{address}} did not answer when this page opened, so the front stays on {{current}}.', {address: silent, current: currentApiBaseUrl()})}
                         </Notice>
                     )}
 

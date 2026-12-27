@@ -3,6 +3,7 @@ import type {Translation} from '@i18n/translation.ts';
 import {resetSetting, updateSetting} from '@settings/services/settings.service.ts';
 import {settingTypeHint} from '@settings/utils/settingLabels.ts';
 import {joinList, splitList} from '@settings/utils/settingLists.ts';
+import {isOn} from '@settings/utils/settingSwitch.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {ListInput} from '@shared/components/ListInput.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
@@ -13,7 +14,8 @@ import {RotateCcw, Save} from 'lucide-react';
 import {type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
-const TRUE_TEXTS: readonly string[] = ['1', 'true', 'on', 'yes'];
+/** As que a API testa de verdade antes de gravar (o servidor de email, o TMDB): a resposta leva alguns segundos. */
+const TESTED_SETTINGS: readonly string[] = ['MAILER_DSN', 'TMDB_TOKEN'];
 
 /** O valor que o campo mostra ao abrir: o que vale agora — nunca o de um segredo. */
 function initialValue(setting: Setting): string {
@@ -23,7 +25,7 @@ function initialValue(setting: Setting): string {
 
     switch (setting.type) {
         case SettingType.Boolean:
-            return TRUE_TEXTS.includes(current.trim().toLowerCase()) ? 'true' : 'false';
+            return isOn(current) ? 'true' : 'false';
         case SettingType.Choice:
             return setting.choices.includes(current) ? current : (setting.choices[0] ?? '');
         case SettingType.Text:
@@ -160,7 +162,7 @@ export function SettingEditor({setting, onChanged}: { setting: Setting; onChange
             {error !== null && <ErrorMessage error={error}/>}
             <div className={settingsClasses.actions}>
                 <button type="submit" className={settingsClasses.button} disabled={busy || unchanged || (!setting.allows_empty && value.trim() === '')}>
-                    <Save className="w-4 h-4" aria-hidden="true"/> {t('Save')}
+                    <Save className="w-4 h-4" aria-hidden="true"/> {busy && TESTED_SETTINGS.includes(setting.name) ? t('Testing the value…') : t('Save')}
                 </button>
                 {setting.override !== null && (
                     <button type="button" className={settingsClasses.secondaryButton} disabled={busy} onClick={reset}>
