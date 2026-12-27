@@ -129,11 +129,11 @@ export default function OwnerSettings(): ReactElement {
                             )}
                         {!filtering && group === SettingGroup.Security && (
                             <>
-                                <KeyPairCard kind="jwt"/>
-                                <KeyPairCard kind="vault"/>
+                                <KeyPairCard kind="jwt" onChanged={toast.show}/>
+                                <KeyPairCard kind="vault" onChanged={toast.show}/>
                             </>
                         )}
-                        {!filtering && group === SettingGroup.Front && <CharactersCard/>}
+                        {!filtering && group === SettingGroup.Front && <CharactersCard onChanged={toast.show}/>}
                     </section>
                 </div>
             )}

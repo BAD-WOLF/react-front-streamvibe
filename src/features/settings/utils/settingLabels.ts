@@ -52,7 +52,7 @@ export function settingTypeHint(t: Translation['t'], type: SettingType): string 
         case SettingType.Url:
             return t('An address with http:// or https:// — {hostname} is the host the page was opened on.');
         case SettingType.Regex:
-            return t('A regular expression without delimiters, or * for any origin.');
+            return t('A regular expression that starts with ^ and ends with $ (without delimiters), or * for any origin.');
         case SettingType.HostList:
             return t('One host at a time: .example.com covers the subdomains, and * is any host.');
         case SettingType.OriginList:
