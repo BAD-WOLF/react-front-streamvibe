@@ -13,7 +13,7 @@ const known: Map<string, Promise<MovieVideo | null>> = new Map<string, Promise<M
 
 /** O trailer no idioma da tela; null = não há (aqui não vale o em inglês). */
 async function trailerIn(locale: Locale, movieId: number): Promise<MovieVideo | null> {
-    const key: string = `${locale}|${movieId}`;
+    const key: string = keyOf(locale, movieId);
     const answered: Promise<MovieVideo | null> | undefined = known.get(key);
     if (answered !== undefined) return answered;
 
@@ -26,13 +26,20 @@ async function trailerIn(locale: Locale, movieId: number): Promise<MovieVideo | 
     return asked;
 }
 
+export type CardPreview = {
+    /** null = o card fica como é */
+    trailer: MovieVideo | null;
+    /** O trailer não toca (o dono não deixa, saiu do ar): fecha o card e não tenta mais nesta visita. */
+    discard: () => void;
+};
+
 /**
- * O trailer que o card deve tocar enquanto `active`; null = nenhum. Antes de
- * abrir o card, confere se há um no idioma da tela.
+ * O trailer que o card deve tocar enquanto `active`. Antes de abrir o card,
+ * confere se há um no idioma da tela.
  *
  * NOTA (dez/2026): criado com a prévia dos cards da home.
  */
-export function useCardPreview(movieId: number | undefined, active: boolean): MovieVideo | null {
+export function useCardPreview(movieId: number | undefined, active: boolean): CardPreview {
     const locale: Locale = useLocale();
     const [trailer, setTrailer]: [MovieVideo | null, Dispatch<SetStateAction<MovieVideo | null>>] = useState<MovieVideo | null>(null);
 
@@ -56,5 +63,15 @@ export function useCardPreview(movieId: number | undefined, active: boolean): Mo
         };
     }, [active, movieId, locale]);
 
-    return trailer;
+    return {
+        trailer,
+        discard: (): void => {
+            if (movieId !== undefined) known.set(keyOf(locale, movieId), Promise.resolve(null));
+            setTrailer(null);
+        },
+    };
+}
+
+function keyOf(locale: Locale, movieId: number): string {
+    return `${locale}|${movieId}`;
 }

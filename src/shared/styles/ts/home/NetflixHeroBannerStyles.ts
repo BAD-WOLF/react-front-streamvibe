@@ -4,9 +4,9 @@ export const netflixHeroBannerClasses = {
     container: "relative w-full h-[85vh] sm:h-[90vh] md:h-[92vh] min-h-[500px] overflow-hidden",
     backgroundContainer: "absolute inset-0",
     posterContainer: "absolute inset-0",
-    video: "absolute inset-0 w-full h-full object-cover",
     // o iframe do YouTube não tem object-cover: 16:9 maior que a tela, centralizado
-    trailerFrame: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full pointer-events-none",
+    trailerContainer: "absolute inset-0 overflow-hidden",
+    trailerFrame: "transition-opacity duration-700 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full pointer-events-none",
     poster: "w-full h-full object-cover",
     
     // Overlays
@@ -18,6 +18,7 @@ export const netflixHeroBannerClasses = {
     // Video Controls
     videoControlsContainer: "absolute top-20 sm:top-24 md:top-28 right-4 sm:right-6 md:right-8 z-30 flex items-center gap-2 sm:gap-3",
     nowPlayingBadge: "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/30",
+    soundHint: "flex items-center px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/30",
     nowPlayingDot: "w-2 h-2 rounded-full bg-red-500 animate-pulse",
     nowPlayingText: "text-white text-xs font-medium",
     muteButton: "w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white/60 bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 hover:border-white transition-all duration-300",
@@ -44,7 +45,7 @@ export const netflixHeroBannerClasses = {
     
     // Progress Bar
     progressBarContainer: "absolute bottom-0 left-0 right-0 h-0.5 sm:h-1 bg-white/10 z-20",
-    progressBar: "h-full bg-gradient-to-r from-rose via-wine to-rose shadow-lg shadow-rose/50",
+    progressBar: "transition-[width] duration-300 ease-linear h-full bg-gradient-to-r from-rose via-wine to-rose shadow-lg shadow-rose/50",
     
     // Fade Transition
     fadeTransition: "absolute bottom-0 left-0 right-0 h-20 sm:h-24 md:h-28 pointer-events-none z-10"
@@ -62,8 +63,6 @@ export const netflixHeroBannerAnimations = {
     backgroundAnimate: { opacity: 1 },
     backgroundExit: { opacity: 0 },
     posterAnimate: { opacity: 1 },
-    videoInitial: { opacity: 0 },
-    videoAnimate: { opacity: 1 },
     videoControlsInitial: { opacity: 0, y: -10 },
     videoControlsAnimate: { opacity: 1, y: 0 },
     videoControlsExit: { opacity: 0, y: -10 },
@@ -87,7 +86,6 @@ export const netflixHeroBannerAnimations = {
 export const netflixHeroBannerTransitions = {
     background: { duration: 1, ease: 'easeInOut' as const },
     poster: { duration: 0.7 },
-    video: { duration: 0.7 },
     videoControls: { duration: 0.5 },
     nowPlaying: { delay: 0.2 },
     content: { duration: 0.8, ease: 'easeOut' as const },

@@ -1,5 +1,9 @@
+import {TrailerPlayer} from '@content/movies/components/TrailerPlayer.tsx';
+import {TrailerSoundButton} from '@content/movies/components/TrailerSoundButton.tsx';
 import {useTrailer} from '@content/movies/hooks/useTrailer.ts';
-import {previewUrl} from '@content/movies/utils/youtube.ts';
+import {type TrailerSoundState, useTrailerSound} from '@content/movies/hooks/useTrailerSound.ts';
+import {useTrailerStage} from '@content/movies/hooks/useTrailerStage.ts';
+import {STAGE_RANK} from '@content/movies/utils/trailerStage.ts';
 import {ImageWithFallback} from '@layout/figma/ImageWithFallback.tsx';
 import {paths} from '@shared/routing/paths.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
@@ -8,28 +12,27 @@ import {
     netflixHeroBannerTransitions
 } from '@shared/styles/ts/home/NetflixHeroBannerStyles.ts';
 import type {MovieListItem, MovieVideo} from '@shared/types/movie/index.ts';
-import {Info, Play, Volume2, VolumeX} from 'lucide-react';
-import {AnimatePresence, motion} from 'motion/react';
-import {type Dispatch, type ReactElement, type RefObject, type SetStateAction, useEffect, useRef, useState} from 'react';
+import {Info, Play} from 'lucide-react';
+import {AnimatePresence, motion, useInView} from 'motion/react';
+import {type Dispatch, type ReactElement, type RefObject, type SetStateAction, useCallback, useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
 import type {NonEmptyArray} from '@shared/utils/guards.ts';
 
-type Phase = 'poster' | 'video' | 'ended';
-
-/** Comando para o player do YouTube (o iframe usa enablejsapi=1). */
-function sendPlayerCommand(frame: HTMLIFrameElement | null, command: string): void {
-    frame?.contentWindow?.postMessage(JSON.stringify({event: 'command', func: command, args: []}), '*');
-}
+/** De quanto em quanto tempo o relógio do banner anda. */
+const TICK: number = 250;
 
 /**
  * NOTA (nov/2026): o banner mostra os filmes em alta de verdade (backdrop_url
  * da API) e, depois de alguns segundos, o trailer do filme
- * (GET /movies/{id}/videos) tocando mudo ao fundo. O TMDB só tem vídeos do
- * YouTube, então o <video> virou um iframe do YouTube, controlado por
- * postMessage (tocar, pausar e o som).
+ * (GET /movies/{id}/videos). O TMDB só tem vídeos do YouTube, então o <video>
+ * virou um iframe do YouTube.
+ *
+ * NOTA (dez/2026): o relógio do banner só anda com ele à vista e com a vez de
+ * tocar (useTrailerStage): fora da tela, com a aba escondida, com um card ou a
+ * janela do trailer tocando, tudo para, e depois continua de onde estava.
  */
 export function NetflixHeroBanner({movies, onPlay}: {
     /** pelo menos um filme: o banner sempre tem o que mostrar */
@@ -38,72 +41,46 @@ export function NetflixHeroBanner({movies, onPlay}: {
 }): ReactElement {
     const {t}: Translation = useTranslation();
     const locale: Locale = useLocale();
+    const {sound}: TrailerSoundState = useTrailerSound();
     const [currentIndex, setCurrentIndex]: [number, Dispatch<SetStateAction<number>>] = useState<number>(0);
-    const [phase, setPhase]: [Phase, Dispatch<SetStateAction<Phase>>] = useState<Phase>('poster');
-    const [isMuted, setIsMuted]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(true);
-    const [isInViewport, setIsInViewport]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(true);
-    const [loadingProgress, setLoadingProgress]: [number, Dispatch<SetStateAction<number>>] = useState<number>(0);
+    /** quanto tempo (ms) o filme atual já ficou à vista */
+    const [watched, setWatched]: [number, Dispatch<SetStateAction<number>>] = useState<number>(0);
+    /** o trailer deste filme já foi visto na janela, ou não toca */
+    const [isDone, setIsDone]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
+    const [isVideoPlaying, setIsVideoPlaying]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
 
     const bannerRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
-    const frameRef: RefObject<HTMLIFrameElement | null> = useRef<HTMLIFrameElement>(null);
+    const isInViewport: boolean = useInView(bannerRef, {amount: 0.5, initial: true}); // 50% do banner precisa estar visível
+    const hasStage: boolean = useTrailerStage(isInViewport, STAGE_RANK.banner);
 
     const currentMovie: MovieListItem = movies[currentIndex % movies.length] ?? movies[0];
     const trailer: MovieVideo | null = useTrailer(currentMovie.id).data;
     const {MAX_VIDEO_DURATION, BANNER_DURATION, AUTO_PLAY_DELAY}: typeof netflixHeroBannerConstants = netflixHeroBannerConstants;
+    // O trailer entra depois de AUTO_PLAY_DELAY e toca no máximo MAX_VIDEO_DURATION segundos.
+    const isTrailerDue: boolean = !isDone && watched >= AUTO_PLAY_DELAY && watched < AUTO_PLAY_DELAY + MAX_VIDEO_DURATION * 1000;
 
-    // Intersection Observer para detectar quando o banner sai da viewport
-    useEffect((): () => void => {
-        const banner: HTMLDivElement | null = bannerRef.current;
-        const observer: IntersectionObserver = new IntersectionObserver(
-            ([entry]: IntersectionObserverEntry[]): void => {
-                if (entry !== undefined) setIsInViewport(entry.isIntersecting);
-            },
-            {threshold: 0.5} // 50% do banner precisa estar visível
-        );
-        if (banner !== null) observer.observe(banner);
-        return (): void => observer.disconnect();
+    const goTo: (index: number) => void = useCallback((index: number): void => {
+        setCurrentIndex(index);
+        setWatched(0);
+        setIsDone(false);
     }, []);
 
-    // Timer do banner (BANNER_DURATION) e a barra de progresso
-    useEffect((): () => void => {
-        setPhase('poster');
-        setLoadingProgress(0);
-        const startTime: number = Date.now();
+    useEffect((): (() => void) | undefined => {
+        if (!hasStage) return undefined;
+        let last: number = performance.now();
         const interval: ReturnType<typeof setInterval> = setInterval((): void => {
-            const progress: number = (Date.now() - startTime) / BANNER_DURATION * 100;
-            if (progress >= 100) {
-                setCurrentIndex((previous: number): number => (previous + 1) % movies.length);
-            } else {
-                setLoadingProgress(progress);
-            }
-        }, 100);
+            const now: number = performance.now();
+            const passed: number = now - last;
+            last = now;
+            setWatched((before: number): number => before + passed);
+        }, TICK);
+
         return (): void => clearInterval(interval);
-    }, [currentIndex, movies.length, BANNER_DURATION]);
-
-    // Auto-play do trailer depois de AUTO_PLAY_DELAY (só com o banner visível)
-    useEffect((): (() => void) | undefined => {
-        if (trailer === null || phase !== 'poster' || !isInViewport) return undefined;
-        const timeout: ReturnType<typeof setTimeout> = setTimeout((): void => setPhase('video'), AUTO_PLAY_DELAY);
-        return (): void => clearTimeout(timeout);
-    }, [trailer, phase, isInViewport, AUTO_PLAY_DELAY]);
-
-    // O trailer toca no máximo MAX_VIDEO_DURATION segundos
-    useEffect((): (() => void) | undefined => {
-        if (phase !== 'video') return undefined;
-        const timeout: ReturnType<typeof setTimeout> = setTimeout((): void => setPhase('ended'), MAX_VIDEO_DURATION * 1000);
-        return (): void => clearTimeout(timeout);
-    }, [phase, MAX_VIDEO_DURATION]);
-
-    // Pausar/retomar o vídeo quando sai/entra da viewport
-    useEffect((): void => {
-        if (phase === 'video') sendPlayerCommand(frameRef.current, isInViewport ? 'playVideo' : 'pauseVideo');
-    }, [isInViewport, phase]);
+    }, [hasStage]);
 
     useEffect((): void => {
-        if (phase === 'video') sendPlayerCommand(frameRef.current, isMuted ? 'mute' : 'unMute');
-    }, [isMuted, phase]);
-
-    const isVideoPlaying: boolean = phase === 'video' && trailer !== null;
+        if (watched >= BANNER_DURATION) goTo((currentIndex + 1) % movies.length);
+    }, [watched, currentIndex, movies.length, BANNER_DURATION, goTo]);
 
     return (
         <div ref={bannerRef} className={netflixHeroBannerClasses.container} style={{marginBottom: netflixHeroBannerStyles.marginBottom}}>
@@ -130,28 +107,17 @@ export function NetflixHeroBanner({movies, onPlay}: {
                         />
                     </motion.div>
 
-                    {/* Video Layer */}
-                    {isVideoPlaying && trailer !== null && (
-                        <motion.div
-                            className="absolute inset-0 overflow-hidden"
-                            initial={netflixHeroBannerAnimations.videoInitial}
-                            animate={netflixHeroBannerAnimations.videoAnimate}
-                            transition={netflixHeroBannerTransitions.video}
-                        >
-                            <iframe
-                                ref={frameRef}
+                    {/* Video Layer: aparece quando o trailer está mesmo rodando */}
+                    {isTrailerDue && trailer !== null && (
+                        <div className={netflixHeroBannerClasses.trailerContainer}>
+                            <TrailerPlayer
+                                video={trailer}
+                                playing={hasStage}
                                 className={netflixHeroBannerClasses.trailerFrame}
-                                src={previewUrl(trailer)}
-                                title={trailer.name}
-                                allow="autoplay; encrypted-media"
-                                tabIndex={-1}
-                                onLoad={(): void => {
-                                    sendPlayerCommand(frameRef.current, isMuted ? 'mute' : 'unMute');
-                                    // Saiu da tela antes de o player carregar: a pausa de antes se perdeu.
-                                    if (!isInViewport) sendPlayerCommand(frameRef.current, 'pauseVideo');
-                                }}
+                                onShowing={setIsVideoPlaying}
+                                onFailed={(): void => setIsDone(true)}
                             />
-                        </motion.div>
+                        </div>
                     )}
                 </motion.div>
             </AnimatePresence>
@@ -173,28 +139,21 @@ export function NetflixHeroBanner({movies, onPlay}: {
                     exit={netflixHeroBannerAnimations.videoControlsExit}
                     transition={netflixHeroBannerTransitions.videoControls}
                 >
-                    {/* Now Playing Badge */}
+                    {/* Now Playing Badge; com o som bloqueado pelo navegador, como ligá-lo */}
                     <motion.div
-                        className={netflixHeroBannerClasses.nowPlayingBadge}
+                        className={sound === 'waiting' ? netflixHeroBannerClasses.soundHint : netflixHeroBannerClasses.nowPlayingBadge}
                         initial={netflixHeroBannerAnimations.nowPlayingInitial}
                         animate={netflixHeroBannerAnimations.nowPlayingAnimate}
                         transition={netflixHeroBannerTransitions.nowPlaying}
                     >
-                        <div className={netflixHeroBannerClasses.nowPlayingDot}/>
-                        <span className={netflixHeroBannerClasses.nowPlayingText}>{t('NOW PLAYING')}</span>
+                        {sound !== 'waiting' && <div className={netflixHeroBannerClasses.nowPlayingDot}/>}
+                        <span className={netflixHeroBannerClasses.nowPlayingText}>
+                            {sound === 'waiting' ? t('Click anywhere to hear it') : t('NOW PLAYING')}
+                        </span>
                     </motion.div>
 
                     {/* Mute/Unmute Button */}
-                    <motion.button
-                        type="button"
-                        className={netflixHeroBannerClasses.muteButton}
-                        onClick={(): void => setIsMuted(!isMuted)}
-                        whileHover={netflixHeroBannerAnimations.hover}
-                        whileTap={netflixHeroBannerAnimations.tap}
-                        aria-label={isMuted ? t('Turn sound on') : t('Turn sound off')}
-                    >
-                        {isMuted ? <VolumeX className="w-5 h-5 sm:w-6 sm:h-6"/> : <Volume2 className="w-5 h-5 sm:w-6 sm:h-6"/>}
-                    </motion.button>
+                    <TrailerSoundButton className={netflixHeroBannerClasses.muteButton} iconClassName="w-5 h-5 sm:w-6 sm:h-6"/>
                 </motion.div>
             )}
 
@@ -253,7 +212,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
                                     whileHover={netflixHeroBannerAnimations.hover}
                                     whileTap={netflixHeroBannerAnimations.tap}
                                     onClick={(): void => {
-                                        setPhase('ended');
+                                        setIsDone(true);
                                         onPlay(currentMovie, trailer);
                                     }}
                                 >
@@ -280,7 +239,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
                     <button
                         key={movie.id}
                         type="button"
-                        onClick={(): void => setCurrentIndex(index)}
+                        onClick={index === currentIndex ? undefined : (): void => goTo(index)}
                         className={netflixHeroBannerClasses.progressButton}
                         aria-label={`${t('Go to slide')} ${index + 1}`}
                     >
@@ -302,7 +261,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
 
             {/* Loading Progress Bar */}
             <div className={netflixHeroBannerClasses.progressBarContainer}>
-                <div className={netflixHeroBannerClasses.progressBar} style={{width: `${loadingProgress}%`}}/>
+                <div key={currentMovie.id} className={netflixHeroBannerClasses.progressBar} style={{width: `${Math.min(100, watched / BANNER_DURATION * 100)}%`}}/>
             </div>
 
             {/* Fade to content transition - Gradiente mais suave */}

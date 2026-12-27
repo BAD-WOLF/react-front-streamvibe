@@ -4042,5 +4042,14 @@
   },
   "Damaged": {
     "files": "Archivos dañados"
+  },
+  "Click": {
+    "anywhere": {
+      "to": {
+        "hear": {
+          "it": "Haz clic en cualquier lugar para escuchar"
+        }
+      }
+    }
   }
 }

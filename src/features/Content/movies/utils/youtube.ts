@@ -21,10 +21,10 @@ export function embedUrl(video: MovieVideo, params: Record<string, string | numb
     return url.toString();
 }
 
-/** O player de um trailer que toca sozinho, mudo e sem controles, em repetição (o banner e os cards da home). */
-export function previewUrl(video: MovieVideo): string {
+/** O player de um trailer que toca sozinho, sem controles e em repetição (o banner e os cards da home). */
+export function previewUrl(video: MovieVideo, withSound: boolean): string {
     return embedUrl(video, {
-        autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: video.key, playsinline: 1,
+        autoplay: 1, mute: withSound ? 0 : 1, controls: 0, loop: 1, playlist: video.key, playsinline: 1,
         rel: 0, modestbranding: 1, enablejsapi: 1, origin: window.location.origin,
     });
 }

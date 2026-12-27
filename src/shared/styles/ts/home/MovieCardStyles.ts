@@ -2,7 +2,7 @@
 
 export const movieCardClasses = {
     container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
-    row: "snap-start transition-[width] duration-300 ease-out",
+    row: "snap-start transition-[width] duration-300 ease-out motion-reduce:transition-none",
     link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-sakura",
     backgroundOverlay: "absolute inset-0",
     poster: "absolute inset-0 w-full h-full object-cover",
@@ -12,9 +12,9 @@ export const movieCardClasses = {
     captionTitle: "text-white font-semibold leading-tight line-clamp-2",
     captionMeta: "mt-0.5 text-xs text-white/70 line-clamp-1",
     rating: "absolute top-2 left-2 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white border border-white/20",
-    // por cima do pôster; sem pointer-events, o clique no trailer é do link
-    preview: "absolute inset-0 bg-black",
+    // por cima da imagem; sem pointer-events, o clique no trailer é do link
     previewFrame: "absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500",
+    soundButton: "absolute top-2 right-2 w-9 h-9 rounded-full border border-white/60 bg-black/50 flex items-center justify-center text-white hover:bg-black/70 hover:border-white transition cursor-pointer",
     hoverOverlay: "absolute inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center px-2 md:px-4 lg:px-6",
     hoverText: "text-white text-center"
 };
