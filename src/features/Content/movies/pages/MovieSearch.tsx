@@ -11,15 +11,16 @@ import {useLocale} from '@shared/hooks/useLocale.ts';
 import {movieListClasses, movieSearchClasses} from '@shared/styles/ts/movies/MovieListStyles.ts';
 import type {MovieListItem, MovieListResponse, MovieSearchFilters} from '@shared/types/movie/index.ts';
 import {Search} from 'lucide-react';
-import {type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useEffect, useState} from 'react';
+import {type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useState} from 'react';
 import {useTranslation} from 'react-i18next';
-import {type SetURLSearchParams, useSearchParams} from 'react-router-dom';
+import {Navigate, type SetURLSearchParams, useSearchParams} from 'react-router-dom';
 import type {Translation} from '@i18n/translation.ts';
 import type {MovieCardData} from '@content/types/MovieCardData.ts';
 import {pageFromQuery} from '@shared/routing/paths.ts';
 
 const MIN_YEAR: number = 1874;
 const MAX_YEAR: number = 2100;
+const MAX_QUERY: number = 255;
 
 type FilterForm = {
     year: string;
@@ -28,8 +29,11 @@ type FilterForm = {
     includeAdult: boolean;
 };
 
+/** O que está errado num campo; o texto sai na hora de mostrar, no idioma da tela. */
+type SearchProblem = 'empty' | 'long' | 'year' | 'region';
+
 /** Os erros do formulário, um por campo (a busca e os filtros). */
-type SearchErrors = Partial<Record<keyof FilterForm | 'query', string>>;
+type SearchErrors = Partial<Record<keyof FilterForm | 'query', SearchProblem>>;
 
 type InputChange = (event: ChangeEvent<HTMLInputElement>) => void;
 
@@ -38,10 +42,28 @@ function readYear(value: string | null): number | undefined {
     return Number.isInteger(year) && year >= MIN_YEAR && year <= MAX_YEAR ? year : undefined;
 }
 
+/** Os filtros da URL, como o formulário os mostra. */
+function toForm(filters: MovieSearchFilters): FilterForm {
+    return {
+        year: filters.year !== undefined ? String(filters.year) : '',
+        primaryReleaseYear: filters.primaryReleaseYear !== undefined ? String(filters.primaryReleaseYear) : '',
+        region: filters.region ?? '',
+        includeAdult: filters.includeAdult ?? false,
+    };
+}
+
+function hasFilters(filters: MovieSearchFilters): boolean {
+    return filters.year !== undefined || filters.primaryReleaseYear !== undefined || filters.region !== undefined || filters.includeAdult === true;
+}
+
 /**
  * GET /movies/search/{query}/{page} com todos os filtros da API: ano de
  * qualquer lançamento, ano do lançamento principal, região (ISO 3166-1) e
  * conteúdo adulto. Os filtros ficam na URL, para o link da busca funcionar.
+ *
+ * NOTA (dez/2026): o formulário acompanha a URL. Antes, uma busca pelo topo
+ * da página ou o "voltar" do navegador trocavam os resultados e deixavam no
+ * formulário os filtros da busca anterior.
  */
 export function MovieSearch(): ReactElement {
     const {t}: Translation = useTranslation();
@@ -57,35 +79,52 @@ export function MovieSearch(): ReactElement {
         includeAdult: searchParams.get('include_adult') === '1',
     };
 
+    const search: string = JSON.stringify({query, ...filters});
+
     const [draft, setDraft]: [string, Dispatch<SetStateAction<string>>] = useState<string>(query);
-    const [form, setForm]: [FilterForm, Dispatch<SetStateAction<FilterForm>>] = useState<FilterForm>({
-        year: filters.year !== undefined ? String(filters.year) : '',
-        primaryReleaseYear: filters.primaryReleaseYear !== undefined ? String(filters.primaryReleaseYear) : '',
-        region: filters.region ?? '',
-        includeAdult: filters.includeAdult ?? false,
-    });
-    const [showFilters, setShowFilters]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(
-        filters.year !== undefined || filters.primaryReleaseYear !== undefined || filters.region !== undefined || filters.includeAdult === true
-    );
+    const [form, setForm]: [FilterForm, Dispatch<SetStateAction<FilterForm>>] = useState<FilterForm>(toForm(filters));
+    const [showFilters, setShowFilters]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(hasFilters(filters));
     const [formErrors, setFormErrors]: [SearchErrors, Dispatch<SetStateAction<SearchErrors>>] = useState<SearchErrors>({});
+    const [shownSearch, setShownSearch]: [string, Dispatch<SetStateAction<string>>] = useState<string>(search);
     useDocumentTitle(query !== '' ? `${t('Search results')}: ${query}` : t('Search movies'));
 
-    // a busca do Header troca o ?q= com esta página aberta
-    useEffect((): void => setDraft(query), [query]);
+    if (shownSearch !== search) {
+        setShownSearch(search);
+        setDraft(query);
+        setForm(toForm(filters));
+        setFormErrors({});
+        if (hasFilters(filters)) setShowFilters(true);
+    }
 
     const result: AsyncState<MovieListResponse> = useAsync<MovieListResponse>(
         async (signal: AbortSignal): Promise<MovieListResponse> => (await searchMovies(locale, query, page, filters, signal)).data,
-        query !== '' ? `${locale}|${query}|${page}|${JSON.stringify(filters)}` : null
+        query !== '' ? `${locale}|${page}|${search}` : null
     );
+
+    const pageSearch: (target: number) => string = (target: number): string => {
+        const params: URLSearchParams = new URLSearchParams(searchParams);
+        params.set('page', String(target));
+        return params.toString();
+    };
+
+    // NOTA (dez/2026): uma página que não existe leva à última, como nas listas
+    const lastPage: number = result.data?.total_pages ?? 0;
+    if (lastPage > 0 && page > lastPage) return <Navigate to={{search: pageSearch(lastPage)}} replace/>;
+
+    const problemText: Record<SearchProblem, string> = {
+        empty: t('Type something to search.'),
+        long: t('The search can have up to 255 characters.'),
+        year: t('Use a year between {{min}} and {{max}}.', {min: MIN_YEAR, max: MAX_YEAR}),
+        region: t('Use the two-letter country code (e.g. BR).'),
+    };
 
     const validate: () => SearchErrors = (): SearchErrors => {
         const errors: SearchErrors = {};
-        const yearMessage: string = t('Use a year between {{min}} and {{max}}.', {min: MIN_YEAR, max: MAX_YEAR});
-        if (draft.trim() === '') errors.query = t('Type something to search.');
-        else if (draft.trim().length > 255) errors.query = t('The search can have up to 255 characters.');
-        if (form.year !== '' && readYear(form.year) === undefined) errors.year = yearMessage;
-        if (form.primaryReleaseYear !== '' && readYear(form.primaryReleaseYear) === undefined) errors.primaryReleaseYear = yearMessage;
-        if (form.region !== '' && !/^[A-Z]{2}$/.test(form.region)) errors.region = t('Use the two-letter country code (e.g. BR).');
+        if (draft.trim() === '') errors.query = 'empty';
+        else if (draft.trim().length > MAX_QUERY) errors.query = 'long';
+        if (form.year !== '' && readYear(form.year) === undefined) errors.year = 'year';
+        if (form.primaryReleaseYear !== '' && readYear(form.primaryReleaseYear) === undefined) errors.primaryReleaseYear = 'year';
+        if (form.region !== '' && !/^[A-Z]{2}$/.test(form.region)) errors.region = 'region';
         return errors;
     };
 
@@ -104,9 +143,7 @@ export function MovieSearch(): ReactElement {
     };
 
     const goToPage: (next: number) => void = (next: number): void => {
-        const params: URLSearchParams = new URLSearchParams(searchParams);
-        params.set('page', String(next));
-        setSearchParams(params);
+        setSearchParams(pageSearch(next));
         window.scrollTo({top: 0, behavior: 'smooth'});
     };
 
@@ -127,7 +164,7 @@ export function MovieSearch(): ReactElement {
                         className={movieSearchClasses.queryInput}
                         type="search"
                         value={draft}
-                        maxLength={255}
+                        maxLength={MAX_QUERY}
                         placeholder={t('Movie title...')}
                         aria-label={t('Movie title...')}
                         onChange={(event: ChangeEvent<HTMLInputElement>): void => setDraft(event.target.value)}
@@ -136,7 +173,7 @@ export function MovieSearch(): ReactElement {
                         <Search className="w-4 h-4"/> {t('Search now')}
                     </button>
                 </div>
-                {formErrors.query !== undefined && <p className={movieSearchClasses.fieldError}>{formErrors.query}</p>}
+                {formErrors.query !== undefined && <p className={movieSearchClasses.fieldError}>{problemText[formErrors.query]}</p>}
 
                 <button type="button" className={movieSearchClasses.filtersToggle} onClick={(): void => setShowFilters(!showFilters)}>
                     {showFilters ? t('Hide filters') : t('More filters')}
@@ -147,17 +184,17 @@ export function MovieSearch(): ReactElement {
                         <label className={movieSearchClasses.field}>
                             <span className={movieSearchClasses.label}>{t('Year (any release)')}</span>
                             <input className={movieSearchClasses.input} type="number" min={MIN_YEAR} max={MAX_YEAR} value={form.year} onChange={update('year')}/>
-                            {formErrors.year !== undefined && <span className={movieSearchClasses.fieldError}>{formErrors.year}</span>}
+                            {formErrors.year !== undefined && <span className={movieSearchClasses.fieldError}>{problemText[formErrors.year]}</span>}
                         </label>
                         <label className={movieSearchClasses.field}>
                             <span className={movieSearchClasses.label}>{t('Year of the main release')}</span>
                             <input className={movieSearchClasses.input} type="number" min={MIN_YEAR} max={MAX_YEAR} value={form.primaryReleaseYear} onChange={update('primaryReleaseYear')}/>
-                            {formErrors.primaryReleaseYear !== undefined && <span className={movieSearchClasses.fieldError}>{formErrors.primaryReleaseYear}</span>}
+                            {formErrors.primaryReleaseYear !== undefined && <span className={movieSearchClasses.fieldError}>{problemText[formErrors.primaryReleaseYear]}</span>}
                         </label>
                         <label className={movieSearchClasses.field}>
                             <span className={movieSearchClasses.label}>{t('Release region (e.g. BR)')}</span>
                             <input className={movieSearchClasses.input} type="text" maxLength={2} value={form.region} onChange={update('region')}/>
-                            {formErrors.region !== undefined && <span className={movieSearchClasses.fieldError}>{formErrors.region}</span>}
+                            {formErrors.region !== undefined && <span className={movieSearchClasses.fieldError}>{problemText[formErrors.region]}</span>}
                         </label>
                         <label className={movieSearchClasses.checkbox}>
                             <input type="checkbox" checked={form.includeAdult} onChange={update('includeAdult')}/>

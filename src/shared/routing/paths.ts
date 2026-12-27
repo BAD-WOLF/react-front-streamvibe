@@ -8,10 +8,10 @@ type QueryParams = Record<string, string | number | undefined>;
 
 const MAX_PAGE: number = 500;
 
-/** O ?page= da URL, de 1 a 500 (o limite do TMDB); vazio ou inválido vira 1. */
+/** O ?page= da URL, inteiro de 1 a 500 (o limite do TMDB); vazio ou inválido vira 1. */
 export function pageFromQuery(value: string | null): number {
-    const parsed: number = Number(value);
-    const page: number = Number.isNaN(parsed) || parsed === 0 ? 1 : parsed;
+    const parsed: number = Math.trunc(Number(value));
+    const page: number = Number.isNaN(parsed) ? 1 : parsed;
     return Math.min(Math.max(page, 1), MAX_PAGE);
 }
 
