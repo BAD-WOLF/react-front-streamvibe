@@ -10,7 +10,8 @@ import {initialsOf} from '@shared/utils/format.ts';
 import {Search} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {
-    type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type RefObject, type SetStateAction, useEffect, useRef, useState
+    type ChangeEvent, type Dispatch, type FormEvent, type PointerEvent, type ReactElement, type RefObject, type SetStateAction, useEffect,
+    useRef, useState
 } from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link, type NavigateFunction, NavLink, useNavigate} from 'react-router-dom';
@@ -39,6 +40,8 @@ export function Header(): ReactElement {
     const [query, setQuery]: [string, Dispatch<SetStateAction<string>>] = useState<string>('');
     const menuRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
     const timeoutRef: RefObject<ReturnType<typeof setTimeout> | null> = useRef<ReturnType<typeof setTimeout> | null>(null);
+    /** o menu abriu porque o mouse está em cima dele */
+    const hoveringRef: RefObject<boolean> = useRef<boolean>(false);
     const searchInputRef: RefObject<HTMLInputElement | null> = useRef<HTMLInputElement>(null);
 
     useEffect((): () => void => {
@@ -63,23 +66,36 @@ export function Header(): ReactElement {
             }
         };
 
-        if ((menuOpen && isMobile) || mobileSearchOpen) document.addEventListener('mousedown', handleClickOutside);
-        return (): void => document.removeEventListener('mousedown', handleClickOutside);
-    }, [menuOpen, isMobile, mobileSearchOpen]);
+        const handleEscape: (event: KeyboardEvent) => void = (event: KeyboardEvent): void => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        };
+
+        if (menuOpen || mobileSearchOpen) document.addEventListener('mousedown', handleClickOutside);
+        if (menuOpen) document.addEventListener('keydown', handleEscape);
+        return (): void => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleEscape);
+        };
+    }, [menuOpen, mobileSearchOpen]);
 
     // Auto-focus no input quando o search mobile abrir
     useEffect((): void => {
         if (mobileSearchOpen) searchInputRef.current?.focus();
     }, [mobileSearchOpen]);
 
-    const handleMouseEnter: () => void = (): void => {
-        if (isMobile) return;
+    // NOTA (dez/2026): o menu abre com o mouse em cima, e o clique que vinha
+    // depois o fechava. Agora, com o mouse, ele só fecha quando o mouse sai;
+    // no toque e no teclado é o clique que abre e fecha (Esc também fecha).
+    const handlePointerEnter: (event: PointerEvent<HTMLDivElement>) => void = (event: PointerEvent<HTMLDivElement>): void => {
+        if (isMobile || event.pointerType !== 'mouse') return;
         if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
+        hoveringRef.current = true;
         setMenuOpen(true);
     };
 
-    const handleMouseLeave: () => void = (): void => {
-        if (isMobile) return;
+    const handlePointerLeave: () => void = (): void => {
+        if (!hoveringRef.current) return;
+        hoveringRef.current = false;
         timeoutRef.current = setTimeout((): void => setMenuOpen(false), 200);
     };
 
@@ -211,13 +227,13 @@ export function Header(): ReactElement {
                         <LanguageSwitcher/>
 
                         {/* Avatar with Menu */}
-                        <div className={headerClasses.avatarMenuContainer} ref={menuRef} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+                        <div className={headerClasses.avatarMenuContainer} ref={menuRef} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave}>
                             <motion.button
                                 type="button"
                                 className={headerClasses.avatar}
                                 whileHover={{scale: 1.1, rotate: 360}}
                                 transition={headerTransitions.avatarTransition}
-                                onClick={(): void => setMenuOpen(!menuOpen)}
+                                onClick={(): void => setMenuOpen(hoveringRef.current || !menuOpen)}
                                 aria-label={t('Menu')}
                                 aria-expanded={menuOpen}
                             >
