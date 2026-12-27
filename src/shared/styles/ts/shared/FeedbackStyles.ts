@@ -17,6 +17,10 @@ export const feedbackClasses = {
         warning: "border-amber-400/40 bg-amber-400/10 text-amber-50",
         error: "border-red-500/40 bg-red-500/10 text-red-50",
     },
+    // NOTA (dez/2026): o resultado de uma ação, fixo embaixo da tela.
+    toastArea: "pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4",
+    toast: "pointer-events-auto flex max-w-lg items-start gap-3 rounded-xl border border-emerald-400/50 bg-emerald-950 px-4 py-3 text-sm leading-relaxed text-emerald-50 shadow-2xl",
+    toastClose: "-mr-1 shrink-0 rounded-full p-1 text-emerald-50/70 transition hover:bg-white/10 hover:text-white cursor-pointer",
 };
 
 export const paginationClasses = {
