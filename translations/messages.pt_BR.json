@@ -227,7 +227,49 @@
         "email": {
           "again": "Enviar o email de confirmação de novo"
         }
+      },
+      "two": {
+        "files": {
+          "of": {
+            "the": {
+              "pair": {
+                "(PEM,": {
+                  "RSA": {
+                    "of": {
+                      "2048": {
+                        "bits": {
+                          "or": {
+                            "more).": {
+                              "The": {
+                                "current": {
+                                  "one": {
+                                    "is": {
+                                      "kept": {
+                                        "in": {
+                                          "a": {
+                                            "backup.": "Envie os dois arquivos do par (PEM, RSA de 2048 bits ou mais). O atual fica guardado em um backup."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
+    },
+    "and": {
+      "use": "Enviar e usar"
     }
   },
   "Type": {
@@ -729,6 +771,37 @@
             }
           }
         }
+      },
+      "creates": {
+        "a": {
+          "new": {
+            "pair": {
+              "and": {
+                "starts": {
+                  "using": {
+                    "it.": {
+                      "The": {
+                        "current": {
+                          "one": {
+                            "is": {
+                              "kept": {
+                                "in": {
+                                  "a": {
+                                    "backup.": "O servidor cria um par novo e já passa a usá-lo. O atual fica guardado em um backup."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "account": {
@@ -1186,6 +1259,33 @@
             }
           }
         }
+      },
+      "file": {
+        "does": {
+          "not": {
+            "open": {
+              "with": {
+                "the": {
+                  "passphrase": {
+                    "of": {
+                      "the": {
+                        "environment:": {
+                          "nobody": {
+                            "can": {
+                              "log": {
+                                "in.": "O arquivo privado não abre com a senha do ambiente: ninguém consegue entrar."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "public": {
@@ -1195,6 +1295,25 @@
             "the": {
               "login": {
                 "tokens.": "A chave pública que confere os tokens de login."
+              }
+            }
+          }
+        }
+      },
+      "file": {
+        "is": {
+          "not": {
+            "a": {
+              "valid": {
+                "key:": {
+                  "every": {
+                    "login": {
+                      "is": {
+                        "refused.": "O arquivo público não é uma chave válida: todo login é recusado."
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -1231,6 +1350,92 @@
               "the": {
                 "front": {
                   "accepts.": "Os hosts que o servidor de dev do front aceita."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "keys": {
+        "are": {
+          "in": {
+            "use.": "As chaves novas já estão em uso."
+          }
+        }
+      }
+    },
+    "pair": {
+      "that": {
+        "signs": {
+          "the": {
+            "login": {
+              "of": {
+                "every": {
+                  "account.": {
+                    "Changing": {
+                      "it": {
+                        "does": {
+                          "not": {
+                            "end": {
+                              "the": {
+                                "sessions.": "O par que assina o login de todas as contas. Trocar não encerra as sessões."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "disk": {
+      "of": {
+        "this": {
+          "server": {
+            "is": {
+              "read-only:": {
+                "change": {
+                  "the": {
+                    "keys": {
+                      "on": {
+                        "the": {
+                          "server": {
+                            "and": {
+                              "deploy": {
+                                "again.": "O disco deste servidor é só leitura: troque as chaves no servidor e faça o deploy de novo."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "two": {
+      "files": {
+        "are": {
+          "not": {
+            "a": {
+              "pair:": {
+                "every": {
+                  "login": {
+                    "is": {
+                      "refused.": "Os dois arquivos não formam um par: todo login é recusado."
+                    }
+                  }
                 }
               }
             }
@@ -1347,7 +1552,8 @@
           "HTTPS": "Sessão de login só por HTTPS"
         }
       }
-    }
+    },
+    "keys": "Chaves do login"
   },
   "Your": {
     "account": {
@@ -1390,7 +1596,8 @@
             }
           }
         }
-      }
+      },
+      "password": "A senha da sua conta"
     },
     "email": "Seu email",
     "password": {
@@ -1705,6 +1912,25 @@
       "like": {
         "scheme://user:password@host:port.": "Um DSN como esquema://usuário:senha@host:porta."
       }
+    },
+    "file": {
+      "of": {
+        "the": {
+          "pair": {
+            "is": {
+              "missing:": {
+                "nobody": {
+                  "can": {
+                    "log": {
+                      "in.": "Falta um arquivo do par: ninguém consegue entrar."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "If": {
@@ -1769,7 +1995,14 @@
   },
   "New": {
     "password": "Senha nova",
-    "value": "Valor novo"
+    "value": "Valor novo",
+    "login": {
+      "keys": {
+        "generated": "Chaves novas do login geradas",
+        "uploaded": "Chaves novas do login enviadas"
+      }
+    },
+    "fingerprint": "Impressão digital nova"
   },
   "Resetting...": "Trocando...",
   "Reset": {
@@ -1957,7 +2190,17 @@
   "Dimensions": "Dimensões",
   "File": {
     "type": "Tipo do arquivo",
-    "size": "Tamanho do arquivo"
+    "size": "Tamanho do arquivo",
+    "of": {
+      "the": {
+        "private": {
+          "key": "Arquivo da chave privada"
+        },
+        "public": {
+          "key": "Arquivo da chave pública"
+        }
+      }
+    }
   },
   "Extension": "Extensão",
   "Language": "Idioma",
@@ -2550,7 +2793,8 @@
   "Former": {
     "role": "Papel anterior",
     "reason": "Motivo anterior",
-    "value": "Valor anterior"
+    "value": "Valor anterior",
+    "fingerprint": "Impressão digital anterior"
   },
   "User": "Usuário",
   "Developer": "Desenvolvedor",
@@ -2969,7 +3213,8 @@
           }
         }
       }
-    }
+    },
+    "on": "Gravado em"
   },
   "the": {
     "console": {
@@ -3380,6 +3625,9 @@
       "the": {
         "login": {
           "key": "Senha da chave do login"
+        },
+        "private": {
+          "key": "Senha da chave privada"
         }
       }
     }
@@ -3415,6 +3663,58 @@
       "and": {
         "frames": "Players e frames permitidos"
       }
+    }
+  },
+  "Leave": {
+    "it": {
+      "empty": {
+        "if": {
+          "it": {
+            "is": {
+              "the": {
+                "same": {
+                  "as": {
+                    "in": {
+                      "the": {
+                        "environment.": "Deixe vazio se for a mesma do ambiente."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Generate": {
+    "and": {
+      "use": "Gerar e usar"
+    },
+    "a": {
+      "new": {
+        "pair": "Gerar um par novo"
+      }
+    }
+  },
+  "Key": {
+    "size": "Tamanho da chave"
+  },
+  "Fingerprint": {
+    "of": {
+      "the": {
+        "public": {
+          "key": {
+            "(SHA-256)": "Impressão digital da chave pública (SHA-256)"
+          }
+        }
+      }
+    }
+  },
+  "Upload": {
+    "my": {
+      "pair": "Enviar o meu par"
     }
   }
 }
