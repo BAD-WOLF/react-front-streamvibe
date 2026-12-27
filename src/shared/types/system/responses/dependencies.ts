@@ -33,8 +33,19 @@ export type ExternalServiceStatus = {
     error: string | null;
 };
 
+// data.mailer of GET /{locale}/api/system/dependencies
+export type MailServerStatus = {
+    /** Para onde os emails vão, sem usuário nem senha; null = MAILER_DSN inválido. */
+    transport: string | null;
+    /** null: não dá para saber sem enviar um email. */
+    reachable: boolean | null;
+    latency_ms: number | null;
+    error: string | null;
+};
+
 // data of GET /{locale}/api/system/dependencies
 export type DependenciesStatus = {
     database: DatabaseStatus;
     tmdb: ExternalServiceStatus;
+    mailer: MailServerStatus;
 };

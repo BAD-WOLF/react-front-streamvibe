@@ -24,7 +24,7 @@ export function RuntimeTab(props: PanelTabProps): ReactElement {
     const runtime: PanelData<RuntimeStatus> = usePanelData<RuntimeStatus>(
         async (signal: AbortSignal): Promise<RuntimeStatus> => (await getRuntimeStatus(locale, signal)).data,
         locale,
-        null,
+        {intervalMs: null},
         props,
     );
 
@@ -33,7 +33,7 @@ export function RuntimeTab(props: PanelTabProps): ReactElement {
     return (
         <div className="space-y-6">
             <ReadAt data={runtime}/>
-            <div className={systemClasses.grid}>
+            <div className={`${systemClasses.grid} items-start`}>
                 <PhpCard php={runtime.data.php}/>
                 <OpcacheCard opcache={runtime.data.opcache}/>
                 <SymfonyCard symfony={runtime.data.symfony}/>

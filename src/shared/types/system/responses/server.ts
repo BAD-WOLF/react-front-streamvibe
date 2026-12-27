@@ -1,6 +1,20 @@
 // NOTA (nov/2026): o painel do sistema (System, 🔒 ROLE_DEV). Bytes e
 // segundos como números; null quando o servidor não informa (ou, nos
 // limites, quando não há limite).
+//
+// NOTA (dez/2026): o tempo de CPU, a rede e um disco por item (antes, cada
+// pasta que o Docker monta aparecia como um disco).
+
+/**
+ * O tempo de CPU desde que a máquina ligou, somando todas as CPUs. O uso de
+ * agora é o quanto busy_seconds cresceu entre duas leituras dividido pelo
+ * quanto total_seconds cresceu.
+ */
+// data.host.cpu_times of GET /{locale}/api/system/server
+export type CpuTimes = {
+    busy_seconds: number;
+    total_seconds: number;
+};
 
 // data.host.memory of GET /{locale}/api/system/server
 export type MemoryInfo = {
@@ -19,6 +33,9 @@ export type HostInfo = {
     kernel: string;
     architecture: string;
     cpus: number | null;
+    /** null quando o sistema não diz (ARM). */
+    cpu_model: string | null;
+    cpu_times: CpuTimes | null;
     uptime_seconds: number | null;
     /** A carga média de 1, 5 e 15 minutos. */
     load_average: [number, number, number] | null;
@@ -40,11 +57,20 @@ export type ContainerInfo = {
 
 // an item of data.disks of GET /{locale}/api/system/server
 export type DiskInfo = {
-    mount_point: string;
+    /** As pastas em que o disco está montado (ao menos uma). */
+    mount_points: string[];
     /** O tipo da montagem: "overlay" é o disco do contêiner; uma pasta do Windows costuma ser "9p". */
     filesystem: string;
     total_bytes: number;
     free_bytes: number;
+};
+
+// an item of data.network of GET /{locale}/api/system/server
+export type NetworkInterfaceInfo = {
+    name: string;
+    /** O que passou por ela desde que existe. */
+    received_bytes: number;
+    sent_bytes: number;
 };
 
 // data of GET /{locale}/api/system/server
@@ -53,4 +79,6 @@ export type ServerStatus = {
     /** null quando o cgroup não pode ser lido. */
     container: ContainerInfo | null;
     disks: DiskInfo[];
+    /** As placas de rede, sem a da própria máquina (lo). */
+    network: NetworkInterfaceInfo[];
 };

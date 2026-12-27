@@ -6,7 +6,7 @@ import {useLocale} from '@shared/hooks/useLocale.ts';
 import {systemClasses} from '@shared/styles/ts/system/SystemStyles.ts';
 import type {LogEntry, LogFileContent, LogFileList, LogFileSummary, SystemQuery} from '@shared/types/system/index.ts';
 import {LogFilterForm} from '@system/components/LogFilterForm.tsx';
-import {Missing, PanelPending, ReadAt, StatusFlag} from '@system/components/PanelParts.tsx';
+import {LongText, Missing, PanelPending, ReadAt, StatusFlag} from '@system/components/PanelParts.tsx';
 import {type PanelData, type PanelTabProps, usePanelData} from '@system/hooks/usePanelData.ts';
 import {listLogFiles, readLogFile} from '@system/services/system.service.ts';
 import {formatDateTimeWithSeconds} from '@system/utils/systemFormat.ts';
@@ -14,6 +14,9 @@ import {logLevelTone} from '@system/utils/systemLabels.ts';
 import type {ResolvedSystemQuery} from '@system/utils/systemQuery.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
+
+/** O começo de uma mensagem, antes do "mostrar tudo". */
+const MESSAGE_LENGTH: number = 320;
 
 /**
  * A aba Logs (GET /system/logs e /system/logs/{file}): os arquivos de log
@@ -33,7 +36,7 @@ export function LogsTab({query, onChange, ...props}: PanelTabProps & {
     const files: PanelData<LogFileList> = usePanelData<LogFileList>(
         async (signal: AbortSignal): Promise<LogFileList> => (await listLogFiles(locale, signal)).data,
         locale,
-        null,
+        {intervalMs: null},
         props,
     );
 
@@ -69,7 +72,7 @@ function LogLines({file, query, ...props}: PanelTabProps & { file: string; query
         async (signal: AbortSignal): Promise<LogFileContent> =>
             (await readLogFile(locale, file, {level: query.level, search: query.search, limit: query.limit}, signal)).data,
         `${locale}|${file}|${query.level ?? ''}|${query.search ?? ''}|${query.limit}`,
-        null,
+        {intervalMs: null},
         props,
     );
 
@@ -94,7 +97,7 @@ function LogList({entries, locale}: { entries: LogEntry[]; locale: Locale }): Re
     const {t}: Translation = useTranslation();
 
     return (
-        <ol className={systemClasses.logList} aria-label={t('Log lines')}>
+        <ol className={`${systemClasses.scrollArea} ${systemClasses.logList}`} aria-label={t('Log lines')} tabIndex={0}>
             {/* linhas de log não têm id: a posição (a partir da mais nova) é a chave */}
             {entries.map((entry: LogEntry, index: number): ReactElement => (
                 <li key={index} className={systemClasses.logEntry}>
@@ -103,7 +106,7 @@ function LogList({entries, locale}: { entries: LogEntry[]; locale: Locale }): Re
                         {entry.datetime !== null && <time dateTime={entry.datetime}>{formatDateTimeWithSeconds(entry.datetime, locale)}</time>}
                         {entry.channel !== null && <span>{entry.channel}</span>}
                     </div>
-                    <p className={systemClasses.code}>{entry.message}</p>
+                    <LongText text={entry.message} max={MESSAGE_LENGTH}/>
                 </li>
             ))}
         </ol>
