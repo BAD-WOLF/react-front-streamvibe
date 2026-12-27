@@ -32,6 +32,10 @@ export function auditActionLabel(t: Translation['t'], action: AuditAction): stri
             return t('New login keys generated');
         case AuditAction.JwtKeysUploaded:
             return t('New login keys uploaded');
+        case AuditAction.CharactersUploaded:
+            return t('Sent characters for the screens');
+        case AuditAction.CharactersCleared:
+            return t('Removed the characters of the screens');
     }
 }
 
@@ -59,6 +63,18 @@ function detailLabel(t: Translation['t'], key: string): string {
             return t('New fingerprint');
         case 'previous_fingerprint':
             return t('Former fingerprint');
+        case 'added':
+            return t('Added images');
+        case 'repeated':
+            return t('Repeated images');
+        case 'damaged':
+            return t('Damaged files');
+        case 'ignored':
+            return t('Ignored files');
+        case 'total':
+            return t('Saved images');
+        case 'removed':
+            return t('Removed images');
         default:
             return key;
     }

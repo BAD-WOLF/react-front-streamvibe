@@ -2197,6 +2197,13 @@
           "key": "File of the public key"
         }
       }
+    },
+    "with": {
+      "the": {
+        "images": {
+          "(.zip)": "File with the images (.zip)"
+        }
+      }
     }
   },
   "Extension": "Extension",
@@ -2731,6 +2738,11 @@
           }
         }
       }
+    },
+    "character": {
+      "was": {
+        "removed.": "Every character was removed."
+      }
     }
   },
   "Sessions": {
@@ -3188,6 +3200,9 @@
   "Remove": {
     "the": {
       "override": "Remove the override"
+    },
+    "every": {
+      "image": "Remove every image"
     }
   },
   "Saved": {
@@ -3204,7 +3219,23 @@
         }
       }
     },
-    "on": "Saved on"
+    "on": "Saved on",
+    "now:": {
+      "{{total}}.": {
+        "A": {
+          "new": {
+            "file": {
+              "adds": {
+                "to": {
+                  "them.": "Saved now: {{total}}. A new file adds to them."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "images": "Saved images"
   },
   "the": {
     "console": {
@@ -3265,7 +3296,22 @@
   "Value": "Value",
   "Application": "Application",
   "Sending": {
-    "email": "Sending email"
+    "email": "Sending email",
+    "and": {
+      "unpacking…": {
+        "a": {
+          "large": {
+            "file": {
+              "takes": {
+                "a": {
+                  "while.": "Sending and unpacking… a large file takes a while."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "Integrations": "Integrations",
   "Front": {
@@ -3709,5 +3755,126 @@
   },
   "Anime": {
     "characters": "Anime characters"
+  },
+  "Characters": {
+    "of": {
+      "the": {
+        "screens": "Characters of the screens"
+      }
+    }
+  },
+  "Choose": {
+    "a": {
+      ".zip": {
+        "with": {
+          "images:": {
+            "it": {
+              "is": {
+                "unpacked": {
+                  "on": {
+                    "the": {
+                      "machine": {
+                        "that": {
+                          "runs": {
+                            "the": {
+                              "API,": {
+                                "and": {
+                                  "they": {
+                                    "show": {
+                                      "up": {
+                                        "at": {
+                                          "random": {
+                                            "on": {
+                                              "every": {
+                                                "page": {
+                                                  "but": {
+                                                    "the": {
+                                                      "home.": "Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on every page but the home."
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Yes,": {
+    "remove": {
+      "every": {
+        "image": "Yes, remove every image"
+      }
+    }
+  },
+  "Sent": {
+    "characters": {
+      "for": {
+        "the": {
+          "screens": "Sent characters for the screens"
+        }
+      }
+    }
+  },
+  "Removed": {
+    "the": {
+      "characters": {
+        "of": {
+          "the": {
+            "screens": "Removed the characters of the screens"
+          }
+        }
+      }
+    },
+    "images": "Removed images"
+  },
+  "Added": {
+    "images": "Added images"
+  },
+  "Repeated": {
+    "images": "Repeated images"
+  },
+  "Ignored": {
+    "files": "Ignored files"
+  },
+  "Unpacked": {
+    "and": {
+      "checked:": {
+        "{{added}}": {
+          "new,": {
+            "{{repeated}}": {
+              "repeated,": {
+                "{{damaged}}": {
+                  "damaged,": {
+                    "{{ignored}}": {
+                      "ignored.": "Unpacked and checked: {{added}} new, {{repeated}} repeated, {{damaged}} damaged, {{ignored}} ignored."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Damaged": {
+    "files": "Damaged files"
   }
 }

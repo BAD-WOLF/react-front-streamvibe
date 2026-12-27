@@ -1,5 +1,6 @@
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
+import {CharactersCard} from '@settings/components/CharactersCard.tsx';
 import {JwtKeyPairCard} from '@settings/components/JwtKeyPairCard.tsx';
 import {SettingNav} from '@settings/components/SettingNav.tsx';
 import {SettingRow} from '@settings/components/SettingRow.tsx';
@@ -127,6 +128,7 @@ export default function OwnerSettings(): ReactElement {
                                 </ul>
                             )}
                         {!filtering && group === SettingGroup.Security && <JwtKeyPairCard/>}
+                        {!filtering && group === SettingGroup.Front && <CharactersCard/>}
                     </section>
                 </div>
             )}

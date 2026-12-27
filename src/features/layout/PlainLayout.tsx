@@ -18,7 +18,7 @@ export function PlainLayout(): ReactElement {
     return (
         <div className={characterClasses.scope}>
             <Outlet/>
-            {characters.enabled && <SideCharacters key={pathname} from="lg"/>}
+            {characters.enabled && <SideCharacters key={pathname} images={characters.images} from="lg"/>}
             <div className={characterClasses.corner}>
                 <CharactersToggle characters={characters}/>
             </div>

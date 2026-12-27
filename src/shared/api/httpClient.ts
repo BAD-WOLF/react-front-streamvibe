@@ -17,6 +17,7 @@ export type RequestOptions = {
     /** NOTA (nov/2026): DELETE entrou com a administração de contas. */
     method?: 'GET' | 'POST' | 'DELETE' | undefined;
     query?: Query | undefined;
+    /** Vai como JSON; um FormData (envio de arquivo) vai como está. */
     body?: unknown;
     /** Rota 🔒: manda o JWT e, num 401, renova a sessão e tenta de novo. */
     auth?: boolean | undefined;
@@ -89,17 +90,24 @@ async function currentAccessToken(locale: Locale): Promise<string | null> {
     return refreshAccessToken(locale);
 }
 
+function toBody(body: unknown): string | FormData | null {
+    if (body === undefined) return null;
+    return body instanceof FormData ? body : JSON.stringify(body);
+}
+
 async function send(path: string, options: RequestOptions, accept: string, locale: Locale | null): Promise<Response> {
     const perform: (token: string | null) => Promise<Response> = async (token: string | null): Promise<Response> => {
         const headers: Headers = new Headers({Accept: accept});
-        if (options.body !== undefined) headers.set('Content-Type', 'application/json');
+        // NOTA (dez/2026): num FormData, quem escreve o Content-Type é o navegador
+        // (ele tem o separador das partes).
+        if (options.body !== undefined && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
         if (token !== null) headers.set('Authorization', `Bearer ${token}`);
 
         try {
             return await fetch(buildUrl(path, options.query), {
                 method: options.method ?? 'GET',
                 headers,
-                body: options.body !== undefined ? JSON.stringify(options.body) : null,
+                body: toBody(options.body),
                 credentials: options.withCredentials === true ? 'include' : 'same-origin',
                 signal: options.signal ?? null,
             });

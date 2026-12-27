@@ -2200,6 +2200,13 @@
           "key": "Archivo de la clave pública"
         }
       }
+    },
+    "with": {
+      "the": {
+        "images": {
+          "(.zip)": "Archivo con las imágenes (.zip)"
+        }
+      }
     }
   },
   "Extension": "Extensión",
@@ -2740,6 +2747,11 @@
           }
         }
       }
+    },
+    "character": {
+      "was": {
+        "removed.": "Se borraron todos los personajes."
+      }
     }
   },
   "Sessions": {
@@ -3198,6 +3210,9 @@
   "Remove": {
     "the": {
       "override": "Quitar el valor del panel"
+    },
+    "every": {
+      "image": "Borrar todas las imágenes"
     }
   },
   "Saved": {
@@ -3214,7 +3229,23 @@
         }
       }
     },
-    "on": "Guardado el"
+    "on": "Guardado el",
+    "now:": {
+      "{{total}}.": {
+        "A": {
+          "new": {
+            "file": {
+              "adds": {
+                "to": {
+                  "them.": "Guardadas ahora: {{total}}. Un archivo nuevo se suma a ellas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "images": "Imágenes guardadas"
   },
   "the": {
     "console": {
@@ -3275,7 +3306,22 @@
   "Value": "Valor",
   "Application": "Aplicación",
   "Sending": {
-    "email": "Envío de correo"
+    "email": "Envío de correo",
+    "and": {
+      "unpacking…": {
+        "a": {
+          "large": {
+            "file": {
+              "takes": {
+                "a": {
+                  "while.": "Enviando y descomprimiendo… un archivo grande tarda un poco."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "Integrations": "Integraciones",
   "Front": {
@@ -3719,5 +3765,126 @@
   },
   "Anime": {
     "characters": "Personajes de anime"
+  },
+  "Characters": {
+    "of": {
+      "the": {
+        "screens": "Personajes de las pantallas"
+      }
+    }
+  },
+  "Choose": {
+    "a": {
+      ".zip": {
+        "with": {
+          "images:": {
+            "it": {
+              "is": {
+                "unpacked": {
+                  "on": {
+                    "the": {
+                      "machine": {
+                        "that": {
+                          "runs": {
+                            "the": {
+                              "API,": {
+                                "and": {
+                                  "they": {
+                                    "show": {
+                                      "up": {
+                                        "at": {
+                                          "random": {
+                                            "on": {
+                                              "every": {
+                                                "page": {
+                                                  "but": {
+                                                    "the": {
+                                                      "home.": "Elige un .zip con imágenes: se descomprime en la máquina que ejecuta la API, y aparecen al azar en todas las páginas, menos en la de inicio."
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Yes,": {
+    "remove": {
+      "every": {
+        "image": "Sí, borrar todas las imágenes"
+      }
+    }
+  },
+  "Sent": {
+    "characters": {
+      "for": {
+        "the": {
+          "screens": "Envió personajes para las pantallas"
+        }
+      }
+    }
+  },
+  "Removed": {
+    "the": {
+      "characters": {
+        "of": {
+          "the": {
+            "screens": "Borró los personajes de las pantallas"
+          }
+        }
+      }
+    },
+    "images": "Imágenes borradas"
+  },
+  "Added": {
+    "images": "Imágenes nuevas"
+  },
+  "Repeated": {
+    "images": "Imágenes repetidas"
+  },
+  "Ignored": {
+    "files": "Archivos ignorados"
+  },
+  "Unpacked": {
+    "and": {
+      "checked:": {
+        "{{added}}": {
+          "new,": {
+            "{{repeated}}": {
+              "repeated,": {
+                "{{damaged}}": {
+                  "damaged,": {
+                    "{{ignored}}": {
+                      "ignored.": "Descomprimido y comprobado: {{added}} nuevas, {{repeated}} repetidas, {{damaged}} dañadas, {{ignored}} ignoradas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Damaged": {
+    "files": "Archivos dañados"
   }
 }

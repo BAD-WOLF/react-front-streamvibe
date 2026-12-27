@@ -8,7 +8,7 @@ import {useTranslation} from 'react-i18next';
 export function CharactersToggle({characters}: { characters: CharactersState }): ReactElement | null {
     const {t}: Translation = useTranslation();
 
-    if (!characters.available) return null;
+    if (characters.images.length === 0) return null;
 
     return (
         <button type="button" role="switch" aria-checked={characters.enabled} className={characterClasses.toggle} onClick={characters.toggle}>

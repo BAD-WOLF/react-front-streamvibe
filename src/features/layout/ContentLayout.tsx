@@ -26,11 +26,11 @@ export function ContentLayout(): ReactElement {
     return (
         <div className={`${homeClasses.container} ${characterClasses.scope}`} style={{background: homeStyles.background}}>
             <Header/>
-            {shown && <SideCharacters key={`side-${pathname}`} from="xxl"/>}
+            {shown && <SideCharacters key={`side-${pathname}`} images={characters.images} from="xxl"/>}
             <main>
                 <Outlet/>
             </main>
-            {shown && <FloorCharacters key={`floor-${pathname}`}/>}
+            {shown && <FloorCharacters key={`floor-${pathname}`} images={characters.images}/>}
             <Footer characters={characters}/>
         </div>
     );
