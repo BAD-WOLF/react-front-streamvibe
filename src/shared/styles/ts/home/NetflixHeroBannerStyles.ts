@@ -13,6 +13,9 @@ export const netflixHeroBannerClasses = {
     gradientOverlay1: "absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent",
     gradientOverlay2: "absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent",
     gradientOverlay3: "absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90",
+    // o escuro por cima da imagem clareia quando o trailer está rodando
+    shade: "transition-opacity duration-1000",
+    shadePlaying: "transition-opacity duration-1000 opacity-70",
     mobileOverlay: "absolute inset-0 bg-black/20 md:bg-transparent",
     
     // Video Controls
@@ -27,7 +30,7 @@ export const netflixHeroBannerClasses = {
     contentContainer: "absolute inset-0 flex items-end pb-20 sm:pb-24 md:pb-28 lg:pb-32",
     contentInner: "max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8",
     contentWrapper: "max-w-2xl",
-    title: "text-white mb-3 sm:mb-4 md:mb-6 text-2xl sm:text-3xl md:text-5xl lg:text-6xl drop-shadow-2xl",
+    title: "origin-bottom-left text-white mb-3 sm:mb-4 md:mb-6 text-2xl sm:text-3xl md:text-5xl lg:text-6xl drop-shadow-2xl",
     description: "text-white/95 mb-5 sm:mb-6 md:mb-8 text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed max-w-md md:max-w-xl drop-shadow-lg line-clamp-4",
     meta: "flex flex-wrap items-center gap-3 mb-3 text-xs sm:text-sm text-white/80",
     metaRating: "rounded-full bg-rose/70 px-2.5 py-0.5 font-semibold text-white",
@@ -72,7 +75,10 @@ export const netflixHeroBannerAnimations = {
     contentAnimate: { opacity: 1, y: 0 },
     contentExit: { opacity: 0, y: -30 },
     titleInitial: { opacity: 0, x: -30 },
-    titleAnimate: { opacity: 1, x: 0 },
+    titleAnimate: { opacity: 1, x: 0, scale: 1 },
+    titlePlaying: { opacity: 1, x: 0, scale: 0.75 },
+    synopsisAnimate: { height: 'auto', opacity: 1 },
+    synopsisPlaying: { height: 0, opacity: 0 },
     descriptionInitial: { opacity: 0, x: -30 },
     descriptionAnimate: { opacity: 1, x: 0 },
     buttonsInitial: { opacity: 0, y: 20 },
@@ -91,6 +97,8 @@ export const netflixHeroBannerTransitions = {
     content: { duration: 0.8, ease: 'easeOut' as const },
     title: { duration: 0.8, delay: 0.2 },
     description: { duration: 0.8, delay: 0.4 },
+    synopsis: { duration: 0.5 },
+    synopsisPlaying: { duration: 0.8, delay: 2 }, // dá tempo de ler
     buttons: { duration: 0.8, delay: 0.6 },
     progressActive: { duration: 0.3 },
     progressBar: { duration: 0.1, ease: 'linear' as const }

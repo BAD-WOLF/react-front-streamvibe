@@ -1,4 +1,5 @@
-import {type Dispatch, type MouseEvent, type RefObject, type SetStateAction, useEffect, useRef, useState} from 'react';
+import {type Dispatch, type MouseEvent, type RefObject, type SetStateAction, useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {type Location, useLocation} from 'react-router-dom';
 
 const DRAG_THRESHOLD: number = 5;
 /** Quanto dura a abertura de um card (movieCardClasses.row), com uma folga. */
@@ -6,12 +7,18 @@ const EXPAND_TIME: number = 350;
 /** Quanto esperar a rolagem suave acabar antes de devolver o encaixe ao navegador. */
 const SETTLE_TIME: number = 500;
 
+/** Onde cada linha estava, em cada página do histórico. */
+const positions: Map<string, number> = new Map<string, number>();
+
 export type MovieRow = {
     containerRef: RefObject<HTMLDivElement | null>;
     /** false enquanto a linha é arrastada ou tem um card aberto: o encaixe atrapalharia. */
     snapping: boolean;
     canGoBack: boolean;
     canGoForward: boolean;
+    /** Quantas telas de cards a linha tem, e em qual delas está (a partir de 0). */
+    pageCount: number;
+    currentPage: number;
     /** Uma tela de cards para trás (-1) ou para a frente (1). */
     page: (direction: -1 | 1) => void;
     /** O card que abriu para tocar o trailer; null = fechou. */
@@ -25,17 +32,23 @@ export type MovieRow = {
 
 /**
  * A rolagem de uma linha de filmes. Os cards têm a largura que faz caber um
- * número inteiro deles mais meio (--card, em categorySectionClasses.row); como toda
+ * número inteiro deles mais meio (--cell, em categorySectionClasses.row); como toda
  * parada é no começo de um card, sobra sempre a metade do próximo na borda,
  * sinal de que há mais.
  *
  * Quem encaixa é o navegador (scroll-snap); aqui ficam os casos em que ele
  * precisa sair do caminho: arrastar com o mouse e um card aberto.
  *
+ * Quem abre um filme e volta encontra a linha (`name`) onde a deixou.
+ *
  * NOTA (dez/2026): saiu do CategorySection, com o encaixe e as setas. O toque
  * agora é a rolagem do próprio navegador.
  */
-export function useMovieRow(count: number): MovieRow {
+export function useMovieRow(name: string, count: number): MovieRow {
+    // A chave muda a cada página aberta e é a mesma ao voltar para ela.
+    const {key}: Location = useLocation();
+    const place: string = `${key}|${name}`;
+    const hasCards: boolean = count > 0;
     const containerRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
     const dragRef: RefObject<{ pageX: number; scrollLeft: number } | null> = useRef<{ pageX: number; scrollLeft: number } | null>(null);
     // Os cards são links: um arraste não pode virar clique.
@@ -45,13 +58,28 @@ export function useMovieRow(count: number): MovieRow {
     const [snapping, setSnapping]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(true);
     const [canGoBack, setCanGoBack]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
     const [canGoForward, setCanGoForward]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
+    const [pageCount, setPageCount]: [number, Dispatch<SetStateAction<number>>] = useState<number>(0);
+    const [currentPage, setCurrentPage]: [number, Dispatch<SetStateAction<number>>] = useState<number>(0);
 
-    const onScroll: () => void = (): void => {
+    const onScroll: () => void = useCallback((): void => {
         const row: HTMLDivElement | null = containerRef.current;
         if (row === null) return;
+        const atEnd: boolean = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+        const pageWidth: number = cardStep(row) * cardsPerPage(row);
+        const pages: number = Math.ceil(count / cardsPerPage(row));
         setCanGoBack(row.scrollLeft > 1);
-        setCanGoForward(row.scrollLeft < row.scrollWidth - row.clientWidth - 1);
-    };
+        setCanGoForward(!atEnd);
+        setPageCount(pages);
+        // A última parada é o fim da linha, que quase nunca cai no começo de uma tela.
+        setCurrentPage(atEnd ? pages - 1 : Math.min(pages - 1, Math.round(row.scrollLeft / pageWidth)));
+        if (count > 0) positions.set(place, row.scrollLeft);
+    }, [count, place]);
+
+    // Antes de a linha aparecer, e antes do onScroll lá de baixo, que guarda a posição de novo.
+    useLayoutEffect((): void => {
+        const saved: number | undefined = positions.get(place);
+        if (hasCards && saved !== undefined && containerRef.current !== null) containerRef.current.scrollLeft = saved;
+    }, [hasCards, place]);
 
     useEffect((): (() => void) | undefined => {
         const row: HTMLDivElement | null = containerRef.current;
@@ -60,7 +88,7 @@ export function useMovieRow(count: number): MovieRow {
         observer.observe(row);
         onScroll();
         return (): void => observer.disconnect();
-    }, [count]);
+    }, [onScroll]);
 
     useEffect((): (() => void) => (): void => {
         clearTimeout(settleRef.current);
@@ -103,12 +131,12 @@ export function useMovieRow(count: number): MovieRow {
     };
 
     return {
-        containerRef, snapping, canGoBack, canGoForward, onScroll, onExpanded,
+        containerRef, snapping, canGoBack, canGoForward, pageCount, currentPage, onScroll, onExpanded,
         page: (direction: -1 | 1): void => {
             const row: HTMLDivElement | null = containerRef.current;
             const step: number = row === null ? 0 : cardStep(row);
             if (row === null || step === 0) return;
-            row.scrollBy({left: direction * Math.max(1, Math.floor(row.clientWidth / step)) * step, behavior: 'smooth'});
+            row.scrollBy({left: direction * cardsPerPage(row) * step, behavior: 'smooth'});
         },
         onMouseDown: (event: MouseEvent<HTMLDivElement>): void => {
             dragRef.current = {pageX: event.pageX, scrollLeft: event.currentTarget.scrollLeft};
@@ -142,6 +170,11 @@ function cardStep(row: HTMLDivElement): number {
     const width: number = Math.min(...cards.map((card: Element): number => (card as HTMLElement).offsetWidth));
 
     return cards.length === 0 ? 0 : width + parseFloat(getComputedStyle(row).columnGap);
+}
+
+/** Quantos cards cabem inteiros numa tela da linha. */
+function cardsPerPage(row: HTMLDivElement): number {
+    return Math.max(1, Math.floor(row.clientWidth / Math.max(1, cardStep(row))));
 }
 
 /** Quanto rolar para o card caber inteiro entre as pontas, livre das setas: negativo = está cortado à esquerda. */

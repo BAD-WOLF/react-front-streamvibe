@@ -6,6 +6,7 @@ import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {
     categorySectionAnimations, categorySectionClasses, categorySectionStyles
 } from '@shared/styles/ts/home/CategorySectionStyles.ts';
+import {movieCardStyles} from '@shared/styles/ts/home/MovieCardStyles.ts';
 import {ChevronLeft, ChevronRight} from 'lucide-react';
 import {motion, useInView} from 'motion/react';
 import {type ReactElement, type ReactNode, type RefObject, useRef} from 'react';
@@ -15,12 +16,21 @@ import type {Translation} from '@i18n/translation.ts';
 import {hasText} from '@shared/utils/guards.ts';
 
 const PLACEHOLDER_COUNT: number = 8;
+/** Cada card do carregamento pulsa um pouco depois do anterior. */
+const SKELETON_DELAY: number = 120;
 
+/**
+ * Uma linha de filmes, que para sempre no começo de um card e mostra metade do
+ * próximo na borda (useMovieRow).
+ *
+ * NOTA (dez/2026): `ranked` põe o número da posição em cada card (o Top 10).
+ */
 export function CategorySection({
-    title, cards, loading = false, error = null, onRetry, actions, seeAllTo, hasMore = false, loadingMore = false, onLoadMore,
+    title, cards, ranked = false, loading = false, error = null, onRetry, actions, seeAllTo, hasMore = false, loadingMore = false, onLoadMore,
 }: {
     title: string;
     cards: MovieCardData[];
+    ranked?: boolean | undefined;
     loading?: boolean | undefined;
     error?: unknown;
     onRetry?: (() => void) | undefined;
@@ -33,9 +43,12 @@ export function CategorySection({
     const {t}: Translation = useTranslation();
     const sectionRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
     const isInView: boolean = useInView(sectionRef, {once: true, margin: "-100px"});
-    const row: MovieRow = useMovieRow(cards.length);
+    const row: MovieRow = useMovieRow(title, cards.length);
 
     const showPlaceholders: boolean = loading && cards.length === 0;
+    const place: (key: string, index: number, card: ReactElement) => ReactElement = (key: string, index: number, card: ReactElement): ReactElement => (
+        ranked ? <div key={key} className={categorySectionClasses.ranked}><RankNumber rank={index + 1}/>{card}</div> : card
+    );
 
     return (
         <section ref={sectionRef} className={categorySectionClasses.section}>
@@ -67,8 +80,7 @@ export function CategorySection({
             )}
 
             {(showPlaceholders || cards.length > 0) && (
-                // A linha para sempre no começo de um card, com meio card na borda (useMovieRow)
-                <div className={categorySectionClasses.row}>
+                <div className={`${categorySectionClasses.row} ${ranked ? categorySectionClasses.rankedRow : categorySectionClasses.plainRow}`} aria-busy={showPlaceholders}>
                     <div
                         ref={row.containerRef}
                         className={categorySectionClasses.scrollContainer}
@@ -88,12 +100,16 @@ export function CategorySection({
                         onClickCapture={row.onClickCapture}
                     >
                         {showPlaceholders
-                            ? Array.from({length: PLACEHOLDER_COUNT}, (_: unknown, i: number): ReactElement => (
-                                <MovieCard key={i} index={i} card={{key: `placeholder-${i}`, title: t('Loading...'), imageUrl: null, year: null, rating: null}}/>
-                            ))
-                            : cards.map((card: MovieCardData, i: number): ReactElement => (
+                            ? Array.from({length: PLACEHOLDER_COUNT}, (_: unknown, i: number): ReactElement => place(String(i), i, (
+                                <div
+                                    key={i}
+                                    className={categorySectionClasses.skeleton}
+                                    style={{width: movieCardStyles.width, height: movieCardStyles.height, animationDelay: `${i * SKELETON_DELAY}ms`}}
+                                />
+                            )))
+                            : cards.map((card: MovieCardData, i: number): ReactElement => place(card.key, i, (
                                 <MovieCard key={card.key} card={card} index={i} onExpanded={row.onExpanded}/>
-                            ))}
+                            )))}
 
                         {hasMore && onLoadMore !== undefined && (
                             <button
@@ -107,6 +123,13 @@ export function CategorySection({
                             </button>
                         )}
                     </div>
+                    {cards.length > 0 && (row.canGoBack || row.canGoForward) && (
+                        <div className={categorySectionClasses.pages} aria-hidden="true">
+                            {Array.from({length: row.pageCount}, (_: unknown, i: number): ReactElement => (
+                                <span key={i} className={i === row.currentPage ? categorySectionClasses.currentPage : categorySectionClasses.page}/>
+                            ))}
+                        </div>
+                    )}
                     {row.canGoBack && (
                         <button
                             type="button"
@@ -130,5 +153,16 @@ export function CategorySection({
                 </div>
             )}
         </section>
+    );
+}
+
+/** O número da posição, em contorno, estreitado para caber no espaço dele (até o 10). */
+function RankNumber({rank}: { rank: number }): ReactElement {
+    return (
+        <svg className={categorySectionClasses.rank} viewBox="0 0 180 348" preserveAspectRatio="xMaxYMax meet" role="img" aria-label={String(rank)}>
+            <text x="177" y="342" fontSize="350" strokeWidth="4" textAnchor="end" textLength="170" lengthAdjust="spacingAndGlyphs">
+                {rank}
+            </text>
+        </svg>
     );
 }

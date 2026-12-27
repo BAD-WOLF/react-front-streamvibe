@@ -2294,7 +2294,12 @@
   },
   "Popular": "Populares",
   "Top": {
-    "Rated": "Mejor valoradas"
+    "Rated": "Mejor valoradas",
+    "10": {
+      "this": {
+        "week": "Top 10 de la semana"
+      }
+    }
   },
   "Now": {
     "Playing": "En cartelera"

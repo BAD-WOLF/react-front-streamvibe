@@ -2291,7 +2291,12 @@
   },
   "Popular": "Popular",
   "Top": {
-    "Rated": "Top Rated"
+    "Rated": "Top Rated",
+    "10": {
+      "this": {
+        "week": "Top 10 this week"
+      }
+    }
   },
   "Now": {
     "Playing": "Now Playing"
