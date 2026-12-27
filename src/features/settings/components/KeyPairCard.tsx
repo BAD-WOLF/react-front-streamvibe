@@ -1,7 +1,7 @@
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
-import {JwtKeyPairForm, type JwtKeyPairSource} from '@settings/components/JwtKeyPairForm.tsx';
-import {getJwtKeyPair} from '@settings/services/jwtKeyPair.service.ts';
+import {KeyPairForm, type KeyPairSource} from '@settings/components/KeyPairForm.tsx';
+import {getKeyPair} from '@settings/services/keyPair.service.ts';
 import {keyPairProblemText} from '@settings/utils/settingLabels.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
@@ -9,29 +9,30 @@ import {Notice} from '@shared/components/feedback/Notice.tsx';
 import {type AsyncState, useAsync} from '@shared/hooks/useAsync.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {settingsClasses} from '@shared/styles/ts/settings/SettingsStyles.ts';
-import type {JwtKeyPair, JwtKeyPairResponse} from '@shared/types/settings/index.ts';
+import type {KeyPair, KeyPairKind, KeyPairResponse} from '@shared/types/settings/index.ts';
 import {formatDateTime} from '@shared/utils/format.ts';
 import {type Dispatch, type ReactElement, type SetStateAction, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
 /**
- * O par de chaves que assina o login: o estado dele e os botões para gerar
- * outro ou enviar um, quando o disco do servidor deixa.
+ * Um par de chaves do servidor, o do login ou o do cofre: o estado dele e os
+ * botões para gerar outro ou enviar um, quando o servidor deixa.
  *
- * NOTA (dez/2026): criado com o par de chaves do JWT no painel do owner.
+ * NOTA (dez/2026): criado com o par de chaves do JWT no painel do owner; o do cofre
+ * entrou depois, no mesmo cartão.
  */
-export function JwtKeyPairCard(): ReactElement {
+export function KeyPairCard({kind}: { kind: KeyPairKind }): ReactElement {
     const {t}: Translation = useTranslation();
     const locale: Locale = useLocale();
-    const [source, setSource]: [JwtKeyPairSource | null, Dispatch<SetStateAction<JwtKeyPairSource | null>>] = useState<JwtKeyPairSource | null>(null);
+    const [source, setSource]: [KeyPairSource | null, Dispatch<SetStateAction<KeyPairSource | null>>] = useState<KeyPairSource | null>(null);
     const [message, setMessage]: [string | null, Dispatch<SetStateAction<string | null>>] = useState<string | null>(null);
-    const state: AsyncState<JwtKeyPairResponse> = useAsync<JwtKeyPairResponse>(
-        async (signal: AbortSignal): Promise<JwtKeyPairResponse> => (await getJwtKeyPair(locale, signal)).data,
+    const state: AsyncState<KeyPairResponse> = useAsync<KeyPairResponse>(
+        async (signal: AbortSignal): Promise<KeyPairResponse> => (await getKeyPair(locale, kind, signal)).data,
         locale,
     );
-    const keyPair: JwtKeyPair | null = state.data?.key_pair ?? null;
+    const keyPair: KeyPair | null = state.data?.key_pair ?? null;
 
-    const open: (next: JwtKeyPairSource) => void = (next: JwtKeyPairSource): void => {
+    const open: (next: KeyPairSource) => void = (next: KeyPairSource): void => {
         setMessage(null);
         setSource(next);
     };
@@ -39,8 +40,12 @@ export function JwtKeyPairCard(): ReactElement {
     return (
         <section className={settingsClasses.card}>
             <div>
-                <h3 className={settingsClasses.cardTitle}>{t('Login keys')}</h3>
-                <p className={settingsClasses.groupHint}>{t('The pair that signs the login of every account. Changing it does not end the sessions.')}</p>
+                <h3 className={settingsClasses.cardTitle}>{kind === 'jwt' ? t('Login keys') : t('Vault keys')}</h3>
+                <p className={settingsClasses.groupHint}>
+                    {kind === 'jwt'
+                        ? t('The pair that signs the login of every account. Changing it does not end the sessions.')
+                        : t('The pair that protects the secrets of this environment (config/secrets). Changing it keeps their values.')}
+                </p>
             </div>
             {message !== null && <Notice tone="success">{message}</Notice>}
             {state.loading && keyPair === null && <Loader/>}
@@ -49,15 +54,15 @@ export function JwtKeyPairCard(): ReactElement {
                 <>
                     {keyPair.problem === null
                         ? null
-                        : <Notice tone="warning">{keyPairProblemText(t, keyPair.problem)}</Notice>}
+                        : <Notice tone="warning">{keyPairProblemText(t, kind, keyPair.problem)}</Notice>}
                     <dl className={settingsClasses.facts}>
                         <div>
                             <dt className={settingsClasses.label}>{t('Environment')}</dt>
                             <dd className={settingsClasses.value}>{keyPair.environment}</dd>
                         </div>
                         <div>
-                            <dt className={settingsClasses.label}>{t('Key size')}</dt>
-                            <dd className={settingsClasses.value}>{keyPair.bits === null ? '—' : `RSA ${String(keyPair.bits)}`}</dd>
+                            <dt className={settingsClasses.label}>{kind === 'jwt' ? t('Key size') : t('Secrets kept')}</dt>
+                            <dd className={settingsClasses.value}>{sizeText(keyPair)}</dd>
                         </div>
                         <div>
                             <dt className={settingsClasses.label}>{t('Saved on')}</dt>
@@ -69,7 +74,7 @@ export function JwtKeyPairCard(): ReactElement {
                         </div>
                     </dl>
                     {!keyPair.writable && (
-                        <p className={settingsClasses.hint}>{t('The disk of this server is read-only: change the keys on the server and deploy again.')}</p>
+                        <p className={settingsClasses.hint}>{t('This server does not allow changing these keys here: change them on the server and deploy again.')}</p>
                     )}
                     {keyPair.writable && source === null && (
                         <div className={settingsClasses.actions}>
@@ -78,8 +83,9 @@ export function JwtKeyPairCard(): ReactElement {
                         </div>
                     )}
                     {keyPair.writable && source !== null && (
-                        <JwtKeyPairForm
+                        <KeyPairForm
                             key={source}
+                            kind={kind}
                             source={source}
                             onCancel={(): void => setSource(null)}
                             onChanged={(text: string): void => {
@@ -93,4 +99,11 @@ export function JwtKeyPairCard(): ReactElement {
             )}
         </section>
     );
+}
+
+/** O tamanho da chave do login ou, no cofre, quantos segredos ele guarda. */
+function sizeText(keyPair: KeyPair): string {
+    if (keyPair.secrets !== undefined) return String(keyPair.secrets);
+
+    return typeof keyPair.bits === 'number' ? `RSA ${String(keyPair.bits)}` : '—';
 }

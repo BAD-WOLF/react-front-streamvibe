@@ -1,7 +1,7 @@
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
 import {CharactersCard} from '@settings/components/CharactersCard.tsx';
-import {JwtKeyPairCard} from '@settings/components/JwtKeyPairCard.tsx';
+import {KeyPairCard} from '@settings/components/KeyPairCard.tsx';
 import {SettingNav} from '@settings/components/SettingNav.tsx';
 import {SettingRow} from '@settings/components/SettingRow.tsx';
 import {listSettings} from '@settings/services/settings.service.ts';
@@ -127,7 +127,12 @@ export default function OwnerSettings(): ReactElement {
                                     ))}
                                 </ul>
                             )}
-                        {!filtering && group === SettingGroup.Security && <JwtKeyPairCard/>}
+                        {!filtering && group === SettingGroup.Security && (
+                            <>
+                                <KeyPairCard kind="jwt"/>
+                                <KeyPairCard kind="vault"/>
+                            </>
+                        )}
                         {!filtering && group === SettingGroup.Front && <CharactersCard/>}
                     </section>
                 </div>

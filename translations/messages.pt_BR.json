@@ -101,6 +101,37 @@
       "be": {
         "undone.": "Isso não pode ser desfeito."
       }
+    },
+    "server": {
+      "does": {
+        "not": {
+          "allow": {
+            "changing": {
+              "these": {
+                "keys": {
+                  "here:": {
+                    "change": {
+                      "them": {
+                        "on": {
+                          "the": {
+                            "server": {
+                              "and": {
+                                "deploy": {
+                                  "again.": "Este servidor não deixa trocar estas chaves por aqui: troque no servidor e faça o deploy de novo."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Go": {
@@ -253,6 +284,35 @@
                                       }
                                     }
                                   }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "decrypt.private.php": {
+        "and": {
+          "encrypt.public.php": {
+            "files": {
+              "of": {
+                "the": {
+                  "vault.": {
+                    "The": {
+                      "current": {
+                        "ones": {
+                          "are": {
+                            "kept": {
+                              "in": {
+                                "a": {
+                                  "backup.": "Envie os arquivos decrypt.private.php e encrypt.public.php do cofre. Os atuais ficam guardados numa cópia."
                                 }
                               }
                             }
@@ -1392,25 +1452,19 @@
               }
             }
           }
-        }
-      }
-    },
-    "disk": {
-      "of": {
-        "this": {
-          "server": {
-            "is": {
-              "read-only:": {
-                "change": {
-                  "the": {
-                    "keys": {
-                      "on": {
-                        "the": {
-                          "server": {
-                            "and": {
-                              "deploy": {
-                                "again.": "O disco deste servidor é só leitura: troque as chaves no servidor e faça o deploy de novo."
-                              }
+        },
+        "protects": {
+          "the": {
+            "secrets": {
+              "of": {
+                "this": {
+                  "environment": {
+                    "(config/secrets).": {
+                      "Changing": {
+                        "it": {
+                          "keeps": {
+                            "their": {
+                              "values.": "O par que protege os segredos deste ambiente (config/secrets). Trocar não muda o valor deles."
                             }
                           }
                         }
@@ -1434,6 +1488,35 @@
                   "login": {
                     "is": {
                       "refused.": "Os dois arquivos não formam um par: todo login é recusado."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "keys": {
+        "of": {
+          "the": {
+            "vault": {
+              "are": {
+                "not": {
+                  "a": {
+                    "pair:": {
+                      "a": {
+                        "new": {
+                          "secret": {
+                            "could": {
+                              "not": {
+                                "be": {
+                                  "read.": "As duas chaves do cofre não são um par: um segredo novo não poderia ser lido."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -1931,6 +2014,65 @@
           }
         }
       }
+    },
+    "key": {
+      "of": {
+        "the": {
+          "vault": {
+            "is": {
+              "missing:": {
+                "without": {
+                  "the": {
+                    "private": {
+                      "one,": {
+                        "its": {
+                          "secrets": {
+                            "cannot": {
+                              "be": {
+                                "read.": "Falta uma chave do cofre: sem a privada, os segredos dele não podem ser lidos."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "not": {
+                "in": {
+                  "the": {
+                    "format": {
+                      "of": {
+                        "Symfony.": "Uma chave do cofre não está no formato do Symfony."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "secret": {
+      "of": {
+        "the": {
+          "vault": {
+            "does": {
+              "not": {
+                "open": {
+                  "with": {
+                    "this": {
+                      "pair.": "Um segredo do cofre não abre com este par."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "If": {
@@ -2002,7 +2144,13 @@
         "uploaded": "Chaves novas do login enviadas"
       }
     },
-    "fingerprint": "Impressão digital nova"
+    "fingerprint": "Impressão digital nova",
+    "vault": {
+      "keys": {
+        "generated": "Chaves novas do cofre geradas",
+        "uploaded": "Chaves novas do cofre enviadas"
+      }
+    }
   },
   "Resetting...": "Trocando...",
   "Reset": {
@@ -2904,7 +3052,8 @@
           }
         }
       }
-    }
+    },
+    "kept": "Segredos guardados"
   },
   "Lines": {
     "shown:": {
@@ -3508,7 +3657,8 @@
   "Vault": {
     "of": {
       "secrets": "Cofre de segredos"
-    }
+    },
+    "keys": "Chaves do cofre"
   },
   "Default": {
     "of": {

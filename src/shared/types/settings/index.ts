@@ -5,5 +5,5 @@ export * from '@shared/types/settings/payloads/settings.ts';
 export * from '@shared/types/settings/responses/settings.ts';
 export * from '@shared/types/settings/responses/frontSettings.ts';
 export * from '@shared/types/settings/keyPairProblem.ts';
-export * from '@shared/types/settings/payloads/jwtKeyPair.ts';
-export * from '@shared/types/settings/responses/jwtKeyPair.ts';
+export * from '@shared/types/settings/payloads/keyPair.ts';
+export * from '@shared/types/settings/responses/keyPair.ts';

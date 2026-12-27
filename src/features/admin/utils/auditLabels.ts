@@ -32,6 +32,10 @@ export function auditActionLabel(t: Translation['t'], action: AuditAction): stri
             return t('New login keys generated');
         case AuditAction.JwtKeysUploaded:
             return t('New login keys uploaded');
+        case AuditAction.VaultKeysGenerated:
+            return t('New vault keys generated');
+        case AuditAction.VaultKeysUploaded:
+            return t('New vault keys uploaded');
         case AuditAction.CharactersUploaded:
             return t('Sent characters for the screens');
         case AuditAction.CharactersCleared:
