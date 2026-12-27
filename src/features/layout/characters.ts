@@ -24,21 +24,25 @@ export function subscribeCharacters(listener: () => void): () => void {
     };
 }
 
-/** Pede a lista à API, uma vez por abertura do site. */
+/** Pede a lista à API, uma vez por abertura do site; se ela não veio, de novo na próxima página. */
 export function ensureCharacters(locale: Locale): void {
     if (asked) return;
     asked = true;
-    void reloadCharacters(locale);
+    void reloadCharacters(locale).then((arrived: boolean): void => {
+        asked = arrived;
+    });
 }
 
-/** Pede a lista de novo (depois de um envio). Sem API, ficam as que havia: é só enfeite. */
-export async function reloadCharacters(locale: Locale): Promise<void> {
+/** Pede a lista de novo (depois de um envio); false se ela não veio. Sem API, ficam as que havia: é só enfeite. */
+export async function reloadCharacters(locale: Locale): Promise<boolean> {
     try {
         names = (await listCharacters(locale)).data.characters;
     } catch {
-        return;
+        return false;
     }
     listeners.forEach((listener: () => void): void => listener());
+
+    return true;
 }
 
 /** `amount` itens diferentes, em ordem aleatória (menos, se não houver tantos). */

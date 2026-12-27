@@ -1,3 +1,4 @@
+import {CharacterImage} from '@layout/CharacterImage.tsx';
 import {drawCharacters, randomBelow} from '@layout/characters.ts';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
@@ -25,11 +26,9 @@ export function SideCharacters({images, from}: { images: readonly string[]; from
     return (
         <>
             {places.map((place: Place, index: number): ReactElement => (
-                <img
+                <CharacterImage
                     key={place.image}
                     src={place.image}
-                    alt=""
-                    draggable={false}
                     className={`${characterClasses.image} ${characterClasses.side} ${characterClasses.sideFrom[from]} ${index === 0 ? characterClasses.left : characterClasses.right}`}
                     style={{top: `${String(place.top)}%`}}
                 />
