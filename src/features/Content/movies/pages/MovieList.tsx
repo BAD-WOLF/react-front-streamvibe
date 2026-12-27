@@ -19,7 +19,7 @@ import type {ApiResult} from '@shared/types/api/envelope.ts';
 import type {MovieListItem, MovieListName, MovieListResponse, TrendingTimeWindow} from '@shared/types/movie/index.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
-import {Link, type NavigateFunction, type SetURLSearchParams, useNavigate, useParams, useSearchParams} from 'react-router-dom';
+import {Link, Navigate, type NavigateFunction, type SetURLSearchParams, useNavigate, useParams, useSearchParams} from 'react-router-dom';
 import type {Translation} from '@i18n/translation.ts';
 import type {MovieCardData} from '@content/types/MovieCardData.ts';
 
@@ -69,12 +69,19 @@ export function MovieList(): ReactElement {
 
     if (listName === null) return <NotFound/>;
 
+    const pathOf: (target: MovieListQuery) => string = (target: MovieListQuery): string =>
+        paths.movieList(locale, listName, {window: listName === 'trending' ? (target.window ?? timeWindow) : undefined, page: target.page});
+
+    // NOTA (dez/2026): uma página que não existe (as listas mudam de tamanho) leva à última
+    const lastPage: number = result.data?.total_pages ?? 0;
+    if (lastPage > 0 && page > lastPage) return <Navigate to={pathOf({page: lastPage})} replace/>;
+
     const movies: MovieListItem[] = uniqueById(result.data?.movies ?? []);
     const featured: MovieListItem[] = page === 1 ? movies.filter((movie: MovieListItem): boolean => movie.backdrop_url !== null).slice(0, FEATURED_COUNT) : [];
     const rest: MovieListItem[] = movies.filter((movie: MovieListItem): boolean => !featured.includes(movie));
 
     const goTo: (target: MovieListQuery) => void = (target: MovieListQuery): void => {
-        void navigate(paths.movieList(locale, listName, {window: listName === 'trending' ? (target.window ?? timeWindow) : undefined, page: target.page}));
+        void navigate(pathOf(target));
         window.scrollTo({top: 0, behavior: 'smooth'});
     };
 
