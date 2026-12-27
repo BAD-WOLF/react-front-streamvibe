@@ -22,7 +22,7 @@ export const characterClasses = {
     floorPlaceExtra: "hidden sm:flex",
     floorImage: "h-32 w-28 object-bottom md:h-40 md:w-36",
 
-    corner: "fixed bottom-4 right-4 z-10",
+    corner: "fixed bottom-4 right-4 z-10 flex items-center gap-4",
     toggle: "group inline-flex items-center gap-2.5 text-xs text-white/60 hover:text-white transition cursor-pointer",
     toggleTrack: "relative h-5 w-9 rounded-full transition group-focus-visible:ring-2 group-focus-visible:ring-sakura",
     toggleOn: "bg-rose",
