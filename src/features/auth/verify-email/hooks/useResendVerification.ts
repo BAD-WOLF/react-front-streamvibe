@@ -33,6 +33,12 @@ export function useResendVerification(): UseResendVerificationReturn {
         return (): void => clearTimeout(timeout);
     }, [cooldown]);
 
+    // NOTA (dez/2026): o erro na tela está escrito no idioma de antes.
+    useEffect((): void => {
+        setError(null);
+        setStatus((current: ResendStatus): ResendStatus => current === 'error' ? 'idle' : current);
+    }, [locale]);
+
     const resend: (email: string) => Promise<void> = async (email: string): Promise<void> => {
         setStatus('sending');
         setError(null);

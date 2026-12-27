@@ -40,9 +40,11 @@ export default function AppRoutes(): ReactElement {
                     <Route index element={<Navigate to="home" replace/>}/>
                     <Route element={<PlainLayout/>}>
                         <Route path="auth" element={<Auth/>}/>
-                        <Route path="auth/verify-email" element={<VerifyEmail/>}/>
                         <Route path="auth/repassword/:token?" element={<Repassword/>}/>
                         <Route path="*" element={<NotFound/>}/>
+                    </Route>
+                    <Route element={<PlainLayout fixedLanguage/>}>
+                        <Route path="auth/verify-email" element={<VerifyEmail/>}/>
                     </Route>
 
                     <Route element={<ProtectedRoute/>}>

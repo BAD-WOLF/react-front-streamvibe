@@ -37,6 +37,13 @@ const FALLBACK_SETTINGS: FrontSettings = {
     csp_frame_src: ['https://www.youtube.com', 'https://www.youtube-nocookie.com'],
 };
 
+let usingFallback: boolean = false;
+
+/** true quando a API não mandou a configuração do front, e valem os padrões daqui. */
+export function isUsingFallbackSettings(): boolean {
+    return usingFallback;
+}
+
 function initialLocale(): Locale {
     const candidate: string | undefined = window.location.pathname.split('/')[1];
     return isLocale(candidate) ? candidate : preferredLocale();
@@ -65,7 +72,9 @@ async function isReachable(apiBaseUrl: string): Promise<boolean> {
 
 /** Aplica a configuração do front. Nunca falha: sem ela, vale o endereço do build e FALLBACK_SETTINGS. */
 export async function loadRuntimeConfig(): Promise<void> {
-    const settings: FrontSettings = await frontSettings() ?? FALLBACK_SETTINGS;
+    const fromApi: FrontSettings | null = await frontSettings();
+    const settings: FrontSettings = fromApi ?? FALLBACK_SETTINGS;
+    usingFallback = fromApi === null;
 
     if (settings.api_url !== null) {
         const candidate: string = resolveApiUrl(settings.api_url);

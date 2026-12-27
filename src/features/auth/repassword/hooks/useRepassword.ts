@@ -12,7 +12,7 @@ import {useSession} from "@shared/auth/useSession.ts";
 import type {ApiResult} from "@shared/types/api/envelope.ts";
 import type {RepasswordRequestResponse, RepasswordStatusResponse} from "@shared/types/auth/index.ts";
 import {hasText} from "@shared/utils/guards.ts";
-import {type Dispatch, type FormEvent, type SetStateAction, useEffect, useMemo, useState} from "react";
+import {type Dispatch, type FormEvent, type RefObject, type SetStateAction, useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import type {Translation} from '@i18n/translation.ts';
 import type {SessionValue} from '@shared/auth/sessionContext.ts';
@@ -43,10 +43,19 @@ export function useRepassword(locale: Locale, token?: string, initialEmail: stri
     const strength: PasswordStrength = useMemo((): PasswordStrength => calculatePasswordStrength(password), [password]);
 
     // clear errors whenever the mode changes
+    // NOTA (dez/2026): ou o idioma: as mensagens já estão escritas no de antes.
     useEffect((): void => {
         setErrors({});
         setApiError(null);
-    }, [mode]);
+    }, [mode, locale]);
+
+    // NOTA (dez/2026): o idioma muda sem conferir o link de novo. Depois da senha
+    // trocada, o link já foi usado: conferir outra vez trocaria o "senha
+    // alterada" por "link inválido".
+    const localeRef: RefObject<Locale> = useRef<Locale>(locale);
+    useEffect((): void => {
+        localeRef.current = locale;
+    }, [locale]);
 
     // the token of the link: can it still be used? (GET /reset-password/status/{token})
     useEffect((): (() => void) | undefined => {
@@ -54,7 +63,7 @@ export function useRepassword(locale: Locale, token?: string, initialEmail: stri
         const controller: AbortController = new AbortController();
         setMode(RepasswordMode.Checking);
         setApiError(null);
-        getResetPasswordStatus(locale, token, controller.signal)
+        getResetPasswordStatus(localeRef.current, token, controller.signal)
             .then(({data}: ApiResult<RepasswordStatusResponse>): void => {
                 setTokenExpiresAt(data.expires_at);
                 if (data.valid) setMode(RepasswordMode.Reset);
@@ -67,7 +76,7 @@ export function useRepassword(locale: Locale, token?: string, initialEmail: stri
                 else setApiError(error);
             });
         return (): void => controller.abort();
-    }, [locale, token, checkNonce]);
+    }, [token, checkNonce]);
 
     // 1) Request the email with the link
     const handleRequest: (e: FormEvent<HTMLFormElement>) => Promise<void> = async (e: FormEvent<HTMLFormElement>): Promise<void> => {

@@ -5,8 +5,13 @@ import {type Context, createContext} from 'react';
 // access token (só em memória) ainda não existe e é pedido ao cookie do
 // refresh token. As rotas 🔒 esperam esse passo, em vez de mandar para o
 // login quem já está logado.
+//
+// NOTA (dez/2026): "unreachable": este navegador tem uma sessão, mas a API
+// não respondeu (ainda está subindo, caiu). Antes isso virava "anonymous": a
+// pessoa caía no login e ficava lá até um F5, com a sessão valendo.
 export enum SessionStatus {
     Restoring = 'restoring',
+    Unreachable = 'unreachable',
     Authenticated = 'authenticated',
     Anonymous = 'anonymous',
 }
@@ -26,6 +31,8 @@ export type SessionValue = {
     isAuthenticated: boolean;
     /** Quando o JWT atual vence (a sessão renova sozinha). */
     expiresAt: Date | null;
+    /** A pessoa clicou em sair (aqui ou em outra aba): o login não volta para a página em que ela estava. */
+    hasLoggedOut: boolean;
     /** Depois do login: o access token fica nesta aba, e as outras abas pedem o delas. */
     startSession: (accessToken: string) => void;
     /** Logout: esta aba e as outras esquecem o access token, e a API apaga o cookie. */

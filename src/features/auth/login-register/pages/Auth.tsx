@@ -7,12 +7,11 @@ import {AuthMode} from "@auth/login-register/types/AuthMode.ts";
 import type {RegistrationResult} from "@auth/login-register/types/RegistrationResult.ts";
 import type {Locale} from "@i18n/locales.ts";
 import {useSession} from "@shared/auth/useSession.ts";
-import {Loader} from "@shared/components/feedback/Loader.tsx";
+import {SessionLoader} from "@shared/components/feedback/SessionLoader.tsx";
 import {useDocumentTitle} from "@shared/hooks/useDocumentTitle.ts";
 import {useLocale} from "@shared/hooks/useLocale.ts";
-import {type AuthLocationState, paths, readAuthLocationState} from "@shared/routing/paths.ts";
+import {type AuthLocationState, paths, readAuthLocationState, switchLocalePath} from "@shared/routing/paths.ts";
 import {authClasses} from "@shared/styles/ts/login/AuthStyles.ts";
-import {feedbackClasses} from "@shared/styles/ts/shared/FeedbackStyles.ts";
 import {type Dispatch, type ReactElement, type SetStateAction, useCallback, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {type Location, Navigate, type NavigateFunction, type SetURLSearchParams, useLocation, useNavigate, useSearchParams} from "react-router-dom";
@@ -28,10 +27,11 @@ const REDIRECT_DELAY_MS: number = 1200;
  *
  * NOTA (nov/2026): o `next` agora vem do state da navegação (ProtectedRoute),
  * que um link de fora não consegue preencher; a conferência continua.
+ * NOTA (dez/2026): no idioma da tela, que pode ter sido trocado aqui no login.
  */
 function safeNext(next: string | undefined, locale: Locale): string {
     if (next === undefined || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return paths.home(locale);
-    return next;
+    return switchLocalePath(next, "", locale);
 }
 
 export default function AuthPage(): ReactElement {
@@ -70,13 +70,7 @@ export default function AuthPage(): ReactElement {
 
     // Ao abrir a página, a sessão ainda está sendo recuperada pelo cookie:
     // quem já está logado vai direto para o `next`, sem ver o formulário.
-    if (session.status === SessionStatus.Restoring) {
-        return (
-            <div className={feedbackClasses.loaderPage}>
-                <Loader label={t("Checking your session…")}/>
-            </div>
-        );
-    }
+    if (session.status === SessionStatus.Restoring || session.status === SessionStatus.Unreachable) return <SessionLoader status={session.status}/>;
     if (session.isAuthenticated && !loggedIn) return <Navigate to={next} replace/>;
 
     let content: ReactElement;

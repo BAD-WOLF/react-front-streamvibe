@@ -15,6 +15,16 @@ export type JwtClaims = {
 
 let accessToken: string | null = null;
 
+/**
+ * Quando o token vence (ms), no relógio deste navegador.
+ *
+ * NOTA (dez/2026): conta da chegada do token, com a duração que ele diz ter
+ * (exp - iat). Comparar o exp, que é a hora do servidor, com a hora daqui só
+ * funciona com os dois relógios certos: o do WSL atrasa quando o PC dorme, e
+ * todo token já chegava "vencido" — cada chamada renovava a sessão antes.
+ */
+let expiresAt: number = 0;
+
 const listeners: Set<() => void> = new Set<() => void>();
 
 function notify(): void {
@@ -28,8 +38,20 @@ export function readAccessToken(): string | null {
 
 export function storeAccessToken(token: string): void {
     if (token === accessToken) return;
+    const claims: JwtClaims | null = decodeClaims(token);
     accessToken = token;
+    expiresAt = claims !== null ? Date.now() + (claims.exp - claims.iat) * 1000 : 0;
     notify();
+}
+
+/** Quando o access token vence, no relógio deste navegador; null sem token. */
+export function accessTokenExpiresAt(): Date | null {
+    return accessToken !== null ? new Date(expiresAt) : null;
+}
+
+/** true quando o access token vence nos próximos `marginSeconds` segundos (ou não há um). */
+export function isAccessTokenExpiring(marginSeconds: number = 30): boolean {
+    return accessToken === null || expiresAt <= Date.now() + marginSeconds * 1000;
 }
 
 export function clearAccessToken(): void {
@@ -65,9 +87,4 @@ export function decodeClaims(token: string): JwtClaims | null {
     } catch {
         return null;
     }
-}
-
-/** true quando o JWT vence nos próximos `skewSeconds` segundos. */
-export function isTokenExpired(claims: JwtClaims, skewSeconds: number = 30): boolean {
-    return claims.exp * 1000 <= Date.now() + skewSeconds * 1000;
 }

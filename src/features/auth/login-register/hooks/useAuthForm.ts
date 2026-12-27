@@ -9,7 +9,7 @@ import {calculatePasswordStrength, type PasswordStrength} from "@auth/utils/pass
 import type {Locale} from "@i18n/locales.ts";
 import {ApiErrorType, isApiError} from "@shared/api/ApiError.ts";
 import {useSession} from "@shared/auth/useSession.ts";
-import {type Dispatch, type FormEvent, type SetStateAction, useCallback, useMemo, useState} from "react";
+import {type Dispatch, type FormEvent, type SetStateAction, useCallback, useEffect, useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import type {Translation} from '@i18n/translation.ts';
 import type {SessionValue} from '@shared/auth/sessionContext.ts';
@@ -44,6 +44,13 @@ export function useAuthForm(
     const [isLoading, setIsLoading]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
 
     const strength: PasswordStrength = useMemo((): PasswordStrength => calculatePasswordStrength(password), [password]);
+
+    // NOTA (dez/2026): o idioma muda aqui no login: as mensagens de erro na tela
+    // estão escritas no de antes.
+    useEffect((): void => {
+        setErrors({});
+        setApiError(null);
+    }, [locale]);
 
     const handleSubmit: (e: FormEvent<HTMLFormElement>) => Promise<void> = useCallback(
         async (e: FormEvent<HTMLFormElement>): Promise<void> => {
