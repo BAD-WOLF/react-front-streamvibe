@@ -1,8 +1,12 @@
 // noinspection TypeScriptExplicitMemberType
 
 export const movieCardClasses = {
-    container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
-    row: "transition-[width] duration-300 ease-out motion-reduce:transition-none",
+    container: "flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
+    row: "relative transition-[width] duration-300 ease-out motion-reduce:transition-none",
+    // nas grades: o lugar não muda quando o card abre (inPlace), e quem está com
+    // o mouse fica por cima dos vizinhos até acabar de fechar
+    place: "relative z-0 aspect-[2/3] [transition:z-index_0s_.3s] hover:z-10 hover:[transition:none]",
+    inPlace: "absolute top-0 h-full transition-[left,width] duration-300 ease-out motion-reduce:transition-none",
     link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-sakura",
     backgroundOverlay: "absolute inset-0",
     poster: "absolute inset-0 w-full h-full object-cover",
@@ -24,8 +28,8 @@ export const movieCardStyles = {
     width: 'var(--card)',
     height: 'calc(var(--card) * 1.5)',
     expandedWidth: 'min(calc(var(--card) * 8 / 3), calc(100cqw - var(--edge)))',
-    fluidWidth: '100%',
-    fluidAspectRatio: '2 / 3',
+    // na grade, fechado: do tamanho do lugar dele
+    closedBox: {left: 0, width: '100%'},
     background: 'var(--color-raised)',
     boxShadow: '0 0 20px rgba(194, 56, 106, 0.5)',
     margin: '0',
