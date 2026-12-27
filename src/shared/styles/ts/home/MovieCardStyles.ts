@@ -2,6 +2,7 @@
 
 export const movieCardClasses = {
     container: "relative flex-shrink-0 rounded-lg md:rounded-xl lg:rounded-2xl overflow-hidden border border-wine/40 cursor-pointer movie-card-responsive",
+    row: "snap-start transition-[width] duration-300 ease-out",
     link: "block w-full h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-sakura",
     backgroundOverlay: "absolute inset-0",
     poster: "absolute inset-0 w-full h-full object-cover",
@@ -11,14 +12,18 @@ export const movieCardClasses = {
     captionTitle: "text-white font-semibold leading-tight line-clamp-2",
     captionMeta: "mt-0.5 text-xs text-white/70 line-clamp-1",
     rating: "absolute top-2 left-2 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white border border-white/20",
+    // por cima do pôster; sem pointer-events, o clique no trailer é do link
+    preview: "absolute inset-0 bg-black",
+    previewFrame: "absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500",
     hoverOverlay: "absolute inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center px-2 md:px-4 lg:px-6",
     hoverText: "text-white text-center"
 };
 
 export const movieCardStyles = {
-    minWidth: '160px',
-    width: 'clamp(160px, 20vw, 400px)',
-    height: 'clamp(240px, 30vw, 600px)',
+    // na linha: 2:3 fechado; aberto, a mesma altura em 16:9
+    width: 'var(--card)',
+    height: 'calc(var(--card) * 1.5)',
+    expandedWidth: 'min(calc(var(--card) * 8 / 3), calc(100cqw - var(--edge)))',
     fluidWidth: '100%',
     fluidAspectRatio: '2 / 3',
     background: 'var(--color-raised)',
@@ -32,6 +37,7 @@ export const movieCardStyles = {
 
 export const movieCardAnimations = {
     hover: { scale: 1.1, rotate: -1 },
+    expanded: { scale: 1, rotate: 0 },
     tap: { scale: 0.95 },
     initial: { opacity: 0, y: 60, scale: 0.9, filter: 'blur(10px)' },
     animate: {

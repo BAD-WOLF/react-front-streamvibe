@@ -22,6 +22,7 @@ export function movieToCard(movie: MovieListItem, locale: Locale): MovieCardData
         imageUrl: movie.poster_url ?? movie.thumbnail_url,
         year: movie.release_year,
         rating: ratingOf(movie.rating_percentage, movie.vote_count),
+        movieId: movie.id,
         to: paths.movie(locale, movie.id),
     };
 }
@@ -34,6 +35,7 @@ export function movieCastToCard(credit: MovieCastCredit, locale: Locale): MovieC
         year: credit.release_year,
         rating: ratingOf(credit.rating_percentage, credit.vote_count),
         subtitle: textOr(credit.character, null),
+        movieId: credit.id,
         to: paths.movie(locale, credit.id),
     };
 }
@@ -46,6 +48,7 @@ export function movieCrewToCard(credit: MovieCrewCredit, locale: Locale): MovieC
         year: credit.release_year,
         rating: ratingOf(credit.rating_percentage, credit.vote_count),
         subtitle: credit.job,
+        movieId: credit.id,
         to: paths.movie(locale, credit.id),
     };
 }

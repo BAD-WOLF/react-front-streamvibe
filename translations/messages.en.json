@@ -2220,6 +2220,12 @@
           }
         }
       }
+    },
+    "previous": {
+      "movies": "See previous movies"
+    },
+    "next": {
+      "movies": "See next movies"
     }
   },
   "Nothing": {

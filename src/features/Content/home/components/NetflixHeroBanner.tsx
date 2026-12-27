@@ -1,5 +1,5 @@
 import {useTrailer} from '@content/movies/hooks/useTrailer.ts';
-import {embedUrl} from '@content/movies/utils/youtube.ts';
+import {previewUrl} from '@content/movies/utils/youtube.ts';
 import {ImageWithFallback} from '@layout/figma/ImageWithFallback.tsx';
 import {paths} from '@shared/routing/paths.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
@@ -141,14 +141,15 @@ export function NetflixHeroBanner({movies, onPlay}: {
                             <iframe
                                 ref={frameRef}
                                 className={netflixHeroBannerClasses.trailerFrame}
-                                src={embedUrl(trailer, {
-                                    autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: trailer.key, playsinline: 1,
-                                    rel: 0, modestbranding: 1, enablejsapi: 1, origin: window.location.origin,
-                                })}
+                                src={previewUrl(trailer)}
                                 title={trailer.name}
                                 allow="autoplay; encrypted-media"
                                 tabIndex={-1}
-                                onLoad={(): void => sendPlayerCommand(frameRef.current, isMuted ? 'mute' : 'unMute')}
+                                onLoad={(): void => {
+                                    sendPlayerCommand(frameRef.current, isMuted ? 'mute' : 'unMute');
+                                    // Saiu da tela antes de o player carregar: a pausa de antes se perdeu.
+                                    if (!isInViewport) sendPlayerCommand(frameRef.current, 'pauseVideo');
+                                }}
                             />
                         </motion.div>
                     )}
