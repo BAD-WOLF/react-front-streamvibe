@@ -1,0 +1,33 @@
+import {drawImages, randomBelow} from '@layout/characters.ts';
+import {characterClasses, floorAligns} from '@shared/styles/ts/layout/CharacterStyles.ts';
+import {type ReactElement, useState} from 'react';
+
+type Place = {
+    image: string;
+    align: string;
+};
+
+function drawPlaces(): Place[] {
+    return drawImages(3).map((image: string): Place => ({image, align: floorAligns[randomBelow(floorAligns.length)] ?? ''}));
+}
+
+/**
+ * As personagens em cima do rodapé (três; duas no celular), cada uma num
+ * ponto sorteado do seu pedaço da largura. Quem usa dá uma `key` por página.
+ *
+ * NOTA (dez/2026): criado com as personagens das telas. É só enfeite: o
+ * leitor de tela pula.
+ */
+export function FloorCharacters(): ReactElement {
+    const [places]: readonly [Place[], unknown] = useState<Place[]>(drawPlaces);
+
+    return (
+        <div className={characterClasses.floor} aria-hidden="true">
+            {places.map((place: Place, index: number): ReactElement => (
+                <div key={place.image} className={`${characterClasses.floorPlace} ${place.align} ${index === 2 ? characterClasses.floorPlaceExtra : ''}`}>
+                    <img src={place.image} alt="" draggable={false} className={`${characterClasses.image} ${characterClasses.floorImage}`}/>
+                </div>
+            ))}
+        </div>
+    );
+}
