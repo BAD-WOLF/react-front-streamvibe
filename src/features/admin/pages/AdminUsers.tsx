@@ -1,5 +1,6 @@
 import {AdminNav} from '@admin/components/AdminNav.tsx';
 import {UserFilters} from '@admin/components/UserFilters.tsx';
+import {UsersOverview} from '@admin/components/UsersOverview.tsx';
 import {UsersTable} from '@admin/components/UsersTable.tsx';
 import {listUsers} from '@admin/services/adminUsers.service.ts';
 import {readUserListFilters} from '@admin/utils/adminFilters.ts';
@@ -18,11 +19,11 @@ import {adminClasses} from '@shared/styles/ts/admin/AdminStyles.ts';
 import type {UserListFilters, UserListResponse} from '@shared/types/admin/index.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
-import {type Location, type NavigateFunction, type SetURLSearchParams, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
+import {type Location, Navigate, type NavigateFunction, type SetURLSearchParams, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
 
 /**
- * A lista de contas (GET /admin/users): os filtros e a página ficam na URL,
- * cada conta leva ao detalhe.
+ * As contas: o resumo, os filtros e a lista (GET /admin/users). Os filtros e a
+ * página ficam na URL, e cada conta leva ao detalhe.
  *
  * NOTA (nov/2026): criado com a administração de contas.
  */
@@ -41,6 +42,10 @@ export default function AdminUsers(): ReactElement {
         `${locale}|${searchParams.toString()}`,
     );
 
+    // uma página que não existe mais (a última conta dela foi excluída) leva à última
+    const lastPage: number = result.data?.total_pages ?? 0;
+    if (lastPage > 0 && (filters.page ?? 1) > lastPage) return <Navigate to={paths.adminUsers(locale, {...filters, page: lastPage})} replace/>;
+
     const goTo: (next: UserListFilters) => void = (next: UserListFilters): void => {
         void navigate(paths.adminUsers(locale, next));
     };
@@ -56,6 +61,8 @@ export default function AdminUsers(): ReactElement {
             </div>
 
             {deleted !== undefined && <Notice tone="success">{t('The account {{email}} was deleted.', {email: deleted})}</Notice>}
+
+            <UsersOverview/>
 
             <section className={adminClasses.card}>
                 <UserFilters key={searchParams.toString()} filters={filters} onChange={(next: UserListFilters): void => goTo({...next, page: 1})}/>

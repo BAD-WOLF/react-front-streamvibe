@@ -24,11 +24,42 @@ export type UserListResponse = Pagination & {
     users: AdminUserSummary[];
 };
 
+/** Quantas contas nos últimos 7 e 30 dias. */
+export type RecentAccounts = {
+    last_7_days: number;
+    last_30_days: number;
+};
+
+// data of GET /{locale}/api/admin/users/overview
+export type UsersOverviewResponse = {
+    total: number;
+    verified: number;
+    blocked: number;
+    active_sessions: number;
+    created: RecentAccounts;
+    /** Contas cujo último login foi nesse período. */
+    logged_in: RecentAccounts;
+    /** Todos os papéis, na ordem da hierarquia. */
+    roles: { role: Role; total: number }[];
+};
+
+/** Uma sessão aberta: um navegador em que a pessoa entrou. */
+export type UserSession = {
+    id: number;
+    created_at: string;
+    /** A última renovação (a cada 15 minutos de uso, no máximo) ou o login. */
+    last_used_at: string;
+    expires_at: string;
+    /** O IP e o navegador do último uso; null quando não vieram. */
+    ip: string | null;
+    user_agent: string | null;
+};
+
 // data of GET /{locale}/api/admin/users/{userId}
 export type UserDetailsResponse = AdminUserSummary & {
     blocked_reason: string | null;
-    /** Sessões que ainda valem (uma por navegador em que a pessoa entrou). */
-    active_sessions: number;
+    /** As sessões abertas; null quando quem pediu não administra a conta nem é o dono dela. */
+    sessions: UserSession[] | null;
     /** Os pedidos de troca de senha ainda válidos (o mesmo formato de /reset-password/requests). */
     password_reset_requests: ResetRequestSummary[];
     /** O que QUEM PEDIU pode fazer: alterar esta conta, e com quais papéis. */
@@ -72,6 +103,12 @@ export type ChangeUserRoleResponse = {
 export type RevokeUserSessionsResponse = {
     user_id: number;
     revoked_sessions: number;
+};
+
+// data of DELETE /{locale}/api/admin/users/{userId}/sessions/{sessionId}
+export type RevokeUserSessionResponse = {
+    user_id: number;
+    session_id: number;
 };
 
 // data of DELETE /{locale}/api/admin/users/{userId}

@@ -21,7 +21,8 @@ function Fact({label, children}: { label: string; children: ReactNode }): ReactE
 
 /**
  * Tudo o que a API sabe da conta (GET /admin/users/{userId}): os dados, o
- * estado, as sessões ativas e os pedidos de troca de senha ainda válidos.
+ * estado, quantas sessões estão abertas (a lista é o UserSessions) e os
+ * pedidos de troca de senha ainda válidos.
  *
  * NOTA (nov/2026): criado com a administração de contas.
  */
@@ -40,7 +41,7 @@ export function UserFacts({user}: { user: UserDetailsResponse }): ReactElement {
                 <Fact label={t('Status')}><AccountFlags verified={user.verified} blockedAt={user.blocked_at}/></Fact>
                 <Fact label={t('Created on')}>{formatDateTime(user.created_at, locale) ?? none}</Fact>
                 <Fact label={t('Last login')}>{formatDateTime(user.last_login_at, locale) ?? <span className={adminClasses.muted}>{t('Never')}</span>}</Fact>
-                <Fact label={t('Active sessions')}>{user.active_sessions}</Fact>
+                <Fact label={t('Open sessions')}>{user.sessions?.length ?? none}</Fact>
                 {user.blocked_at !== null && (
                     <>
                         <Fact label={t('Block date')}>{formatDateTime(user.blocked_at, locale)}</Fact>

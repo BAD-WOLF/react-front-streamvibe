@@ -1,5 +1,5 @@
 import {
-    blockUser, changeUserRole, deleteUser, resendUserVerification, revokeUserSessions, unblockUser, verifyUser
+    blockUser, changeUserRole, deleteUser, resendUserVerification, unblockUser, verifyUser
 } from '@admin/services/adminUsers.service.ts';
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
@@ -11,11 +11,10 @@ import {Modal} from '@shared/components/Modal.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {adminClasses} from '@shared/styles/ts/admin/AdminStyles.ts';
 import type {
-    BlockUserResponse, ChangeUserRoleResponse, DeleteUserResponse, ResendUserVerificationResponse, RevokeUserSessionsResponse,
-    UnblockUserResponse, UserDetailsResponse, VerifyUserResponse
+    BlockUserResponse, ChangeUserRoleResponse, DeleteUserResponse, ResendUserVerificationResponse, UnblockUserResponse, UserDetailsResponse, VerifyUserResponse
 } from '@shared/types/admin/index.ts';
 import type {ApiResult} from '@shared/types/api/envelope.ts';
-import {Ban, LogOut, MailCheck, MailPlus, ShieldCheck, Trash2, Unlock} from 'lucide-react';
+import {Ban, MailCheck, MailPlus, ShieldCheck, Trash2, Unlock} from 'lucide-react';
 import {type ChangeEvent, type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 
@@ -25,7 +24,7 @@ const MAX_REASON_LENGTH: number = 255;
  * As ações sobre uma conta, só as que valem para o estado dela e para quem
  * está logado (can_manage, assignable_roles do detalhe): confirmar o email,
  * reenviar a confirmação, bloquear (com o motivo) ou desbloquear, mudar o
- * papel, encerrar as sessões e excluir (com confirmação).
+ * papel e excluir (com confirmação). Encerrar sessões é no UserSessions.
  *
  * Depois de cada ação, `onChanged` recebe a mensagem para a tela (quem usa
  * recarrega o detalhe); a exclusão chama `onDeleted`. Um erro da API (ex.:
@@ -188,22 +187,6 @@ export function UserActions({user, onChanged, onDeleted}: {
                         <ShieldCheck className="w-4 h-4"/> {t('Change role')}
                     </button>
                 </form>
-
-                <div className={adminClasses.action}>
-                    <h3 className={adminClasses.actionTitle}>{t('End all sessions')}</h3>
-                    <p className={adminClasses.cardText}>{t('Every browser of the account needs a new login within 15 minutes.')}</p>
-                    <button
-                        type="button"
-                        className={adminClasses.secondaryButton}
-                        disabled={busy}
-                        onClick={(): void => void run(
-                            (): Promise<ApiResult<RevokeUserSessionsResponse>> => revokeUserSessions(locale, user.id),
-                            ({data}: ApiResult<RevokeUserSessionsResponse>): void => onChanged(t('Sessions ended: {{count}}.', {count: data.revoked_sessions})),
-                        )}
-                    >
-                        <LogOut className="w-4 h-4"/> {t('End all sessions')}
-                    </button>
-                </div>
 
                 <div className={adminClasses.action}>
                     <h3 className={adminClasses.actionTitle}>{t('Delete the account')}</h3>

@@ -36,10 +36,12 @@ export function readUserListFilters(params: URLSearchParams): UserListFilters {
 
 export function readAuditLogFilters(params: URLSearchParams): AuditLogFilters {
     const action: string | null = params.get('action');
+    const search: string = (params.get('search') ?? '').trim();
 
     return {
         page: positiveInt(params.get('page')) ?? 1,
         user_id: positiveInt(params.get('user_id')),
+        search: search !== '' ? search : undefined,
         action: isAuditAction(action) ? action : undefined,
     };
 }
