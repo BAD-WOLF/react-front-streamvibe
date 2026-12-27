@@ -1,3 +1,4 @@
+import {CharacterImage} from '@layout/CharacterImage.tsx';
 import {drawCharacters, randomBelow} from '@layout/characters.ts';
 import {characterClasses, floorAligns} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
@@ -25,7 +26,7 @@ export function FloorCharacters({images}: { images: readonly string[] }): ReactE
         <div className={characterClasses.floor} aria-hidden="true">
             {places.map((place: Place, index: number): ReactElement => (
                 <div key={place.image} className={`${characterClasses.floorPlace} ${place.align} ${index === 2 ? characterClasses.floorPlaceExtra : ''}`}>
-                    <img src={place.image} alt="" draggable={false} className={`${characterClasses.image} ${characterClasses.floorImage}`}/>
+                    <CharacterImage src={place.image} className={`${characterClasses.image} ${characterClasses.floorImage}`}/>
                 </div>
             ))}
         </div>
