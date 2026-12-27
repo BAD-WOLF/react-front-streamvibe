@@ -1,5 +1,5 @@
 import i18n from '@i18n/i18n.ts';
-import type {Locale} from '@i18n/locales.ts';
+import {isLocale, type Locale, preferredLocale, toLanguageTag} from '@i18n/locales.ts';
 import {absoluteUrl, localizedPath} from '@shared/api/apiConfig.ts';
 import {ApiError, ApiErrorType, isEnvelopeError, isLexikError, toApiAction, toApiErrorType} from '@shared/api/ApiError.ts';
 import {isAccessTokenExpiring, readAccessToken} from '@shared/auth/accessToken.ts';
@@ -68,7 +68,7 @@ async function toApiError(response: Response): Promise<ApiError> {
     }
     if (isLexikError(body)) {
         // NOTA (nov/2026): 429 do login — tentativas demais com a senha errada;
-        // a mensagem da API vem em inglês, então a da tela sai daqui.
+        // a mensagem sai daqui, com os minutos do Retry-After.
         if (response.status === 429) {
             const message: string = retryAfter !== null
                 ? i18n.t('Too many login attempts. Try again in {{count}} minutes.', {count: Math.ceil(retryAfter / 60)})
@@ -88,6 +88,14 @@ async function currentAccessToken(locale: Locale): Promise<string | null> {
     return refreshAccessToken(locale);
 }
 
+/**
+ * O idioma da tela. A API responde no idioma do caminho; no login, que não tem
+ * idioma no caminho, é o Accept-Language que diz (dez/2026).
+ */
+function screenLocale(): Locale {
+    return isLocale(i18n.language) ? i18n.language : preferredLocale();
+}
+
 function toBody(body: unknown): string | FormData | null {
     if (body === undefined) return null;
     return body instanceof FormData ? body : JSON.stringify(body);
@@ -95,7 +103,7 @@ function toBody(body: unknown): string | FormData | null {
 
 async function send(path: string, options: RequestOptions, accept: string, locale: Locale | null): Promise<Response> {
     const perform: (token: string | null) => Promise<Response> = async (token: string | null): Promise<Response> => {
-        const headers: Headers = new Headers({Accept: accept});
+        const headers: Headers = new Headers({Accept: accept, 'Accept-Language': toLanguageTag(locale ?? screenLocale())});
         // NOTA (dez/2026): num FormData, quem escreve o Content-Type é o navegador
         // (ele tem o separador das partes).
         if (options.body !== undefined && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');

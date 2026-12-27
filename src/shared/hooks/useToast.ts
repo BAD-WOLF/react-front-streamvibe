@@ -1,3 +1,5 @@
+import type {Locale} from '@i18n/locales.ts';
+import {useLocale} from '@shared/hooks/useLocale.ts';
 import {type Dispatch, type SetStateAction, useCallback, useEffect, useState} from 'react';
 
 const VISIBLE_MS: number = 8000;
@@ -11,13 +13,17 @@ export type ToastState = {
 
 /**
  * A mensagem do componente Toast: aparece com show() e some sozinha depois
- * de 8 segundos. Uma mensagem nova (mesmo com o texto igual) recomeça a
- * contagem.
+ * de 8 segundos, ou quando o idioma muda (ela está escrita no de antes). Uma
+ * mensagem nova (mesmo com o texto igual) recomeça a contagem.
  *
  * NOTA (dez/2026): criado na revisão da fase 2.
  */
 export function useToast(): ToastState {
     const [current, setCurrent]: [{ text: string } | null, Dispatch<SetStateAction<{ text: string } | null>>] = useState<{ text: string } | null>(null);
+
+    const locale: Locale = useLocale();
+
+    useEffect((): void => setCurrent(null), [locale]);
 
     useEffect((): (() => void) | undefined => {
         if (current === null) return undefined;
