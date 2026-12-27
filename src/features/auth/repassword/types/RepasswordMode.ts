@@ -4,7 +4,7 @@
 // nome serve de valor (RepasswordMode.Reset) e de tipo (mode: RepasswordMode).
 export enum RepasswordMode {
     Request = "request",       // pedir o link (POST /reset-password)
-    Requested = "requested",   // resposta do pedido (email_sent, expires_at)
+    Requested = "requested",   // resposta do pedido (expires_in)
     Checking = "checking",     // conferindo o token do link (GET /reset-password/status/{token})
     Reset = "reset",           // definir a senha nova (POST /reset-password/confirm)
     Done = "done",             // senha trocada

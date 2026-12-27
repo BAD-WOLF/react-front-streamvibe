@@ -17,9 +17,9 @@ export async function loginService(payload: LoginPayload): Promise<LoginResponse
 }
 
 /**
- * Register a new user (201) and send the confirmation email.
- * POST /{locale}/api/register. 409: email of an account already verified;
- * 503: account created, but the email could not be sent.
+ * Register a new user (202) and send the confirmation email.
+ * POST /{locale}/api/register. The answer is the same for an address that
+ * already has an account: its owner is told by email.
  */
 export async function registerService(locale: Locale, payload: RegisterPayload): Promise<ApiResult<RegisterResponse>> {
     return apiRequest<RegisterResponse>(locale, '/register', {method: 'POST', body: payload});

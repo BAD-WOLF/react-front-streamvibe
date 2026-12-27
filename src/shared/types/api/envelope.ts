@@ -13,7 +13,7 @@ export type ApiErrorDetails = {
     message: string;
     /** Só em erros de validação: uma linha por campo ("Email: ..."). */
     errors?: string[];
-    /** Só quando há um próximo passo: "email_verification" ou "request_new_token". */
+    /** Só quando há um próximo passo: "request_new_token". */
     action_required?: string;
 };
 

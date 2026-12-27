@@ -51,25 +51,6 @@
         "expired.": "This link has expired."
       }
     },
-    "account": {
-      "has": {
-        "already": {
-          "confirmed": {
-            "its": {
-              "email.": {
-                "You": {
-                  "can": {
-                    "log": {
-                      "in.": "This account has already confirmed its email. You can log in."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "confirmation": {
       "link": {
         "is": {
@@ -222,36 +203,25 @@
       }
     },
     "sent": {
-      "a": {
-        "confirmation": {
-          "link": {
-            "to": {
-              "{{email}}.": {
-                "Open": {
-                  "it": {
-                    "to": {
-                      "activate": {
-                        "your": {
-                          "account.": "We sent a confirmation link to {{email}}. Open it to activate your account."
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "new": {
-          "confirmation": {
-            "email.": "We sent a new confirmation email."
-          }
-        }
-      },
       "the": {
         "link": {
           "to": {
             "{{email}}.": "We sent the link to {{email}}."
+          }
+        }
+      },
+      "an": {
+        "email": {
+          "to": {
+            "{{email}}.": {
+              "Open": {
+                "it": {
+                  "to": {
+                    "continue.": "We sent an email to {{email}}. Open it to continue."
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -403,6 +373,25 @@
       },
       "new": {
         "value": "Type the new value"
+      },
+      "password": {
+        "you": {
+          "created": {
+            "to": {
+              "confirm": {
+                "your": {
+                  "email": {
+                    "and": {
+                      "log": {
+                        "in.": "Type the password you created to confirm your email and log in."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "something": {
@@ -545,24 +534,6 @@
   },
   "Account": {
     "id": "Account id",
-    "{{id}}": {
-      "has": {
-        "confirmed": {
-          "its": {
-            "email.": "Account {{id}} has confirmed its email."
-          }
-        },
-        "not": {
-          "confirmed": {
-            "its": {
-              "email": {
-                "yet.": "Account {{id}} has not confirmed its email yet."
-              }
-            }
-          }
-        }
-      }
-    },
     "role": "Account role",
     "details": "Account details",
     "blocked": "Account blocked",
@@ -721,23 +692,7 @@
   "Email": {
     "address": "Email address",
     "confirmed": "Email confirmed",
-    "verification": {
-      "of": {
-        "an": {
-          "account": "Email verification of an account"
-        }
-      }
-    },
     "confirmed!": {
-      "You": {
-        "can": {
-          "log": {
-            "in": {
-              "now.": "Email confirmed! You can log in now."
-            }
-          }
-        }
-      },
       "Your": {
         "account": {
           "is": {
@@ -811,25 +766,6 @@
                           }
                         }
                       }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "link": {
-      "is": {
-        "valid.": {
-          "Confirm": {
-            "your": {
-              "email": {
-                "to": {
-                  "activate": {
-                    "your": {
-                      "account.": "The link is valid. Confirm your email to activate your account."
                     }
                   }
                 }
@@ -1560,7 +1496,6 @@
     "lines": "Log lines"
   },
   "Check": {
-    "status": "Check status",
     "your": {
       "email": "Check your email"
     }
@@ -1665,33 +1600,6 @@
   },
   "Your": {
     "account": {
-      "was": {
-        "created,": {
-          "but": {
-            "the": {
-              "confirmation": {
-                "email": {
-                  "could": {
-                    "not": {
-                      "be": {
-                        "sent.": {
-                          "Try": {
-                            "sending": {
-                              "it": {
-                                "again.": "Your account was created, but the confirmation email could not be sent. Try sending it again."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "does": {
         "not": {
           "have": {
@@ -1734,7 +1642,6 @@
   "Waiting": {
     "for": {
       "the": {
-        "confirmation...": "Waiting for the confirmation...",
         "disk": "Waiting for the disk"
       }
     }
@@ -1873,37 +1780,6 @@
     }
   },
   "A": {
-    "link": {
-      "was": {
-        "already": {
-          "sent": {
-            "and": {
-              "still": {
-                "works": {
-                  "until": {
-                    "{{date}}.": {
-                      "Check": {
-                        "your": {
-                          "inbox": {
-                            "and": {
-                              "the": {
-                                "spam": {
-                                  "folder.": "A link was already sent and still works until {{date}}. Check your inbox and the spam folder."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "regular": {
       "expression": {
         "that": {

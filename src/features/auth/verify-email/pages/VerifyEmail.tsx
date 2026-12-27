@@ -1,6 +1,7 @@
 import AnimatedLogo from '@auth/login-register/components/AnimatedLogo.tsx';
+import ConfirmEmailForm from '@auth/verify-email/components/ConfirmEmailForm.tsx';
 import ResendVerificationForm from '@auth/verify-email/components/ResendVerificationForm.tsx';
-import {validateVerificationLinkService, verifyEmailService} from '@auth/verify-email/services/verifyEmail.service.ts';
+import {validateVerificationLinkService} from '@auth/verify-email/services/verifyEmail.service.ts';
 import type {Locale} from '@i18n/locales.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
@@ -8,14 +9,14 @@ import {Notice} from '@shared/components/feedback/Notice.tsx';
 import {type AsyncState, useAsync} from '@shared/hooks/useAsync.ts';
 import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
-import {paths} from '@shared/routing/paths.ts';
+import {type AuthLocationState, paths} from '@shared/routing/paths.ts';
 import {authClasses} from '@shared/styles/ts/login/AuthStyles.ts';
-import type {ValidateEmailLinkResponse, VerifyEmailLinkParams, VerifyEmailResponse} from '@shared/types/auth/index.ts';
+import type {ValidateEmailLinkResponse, VerifyEmailLinkParams} from '@shared/types/auth/index.ts';
 import {type Dispatch, type ReactElement, type SetStateAction, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link, type NavigateFunction, type SetURLSearchParams, useNavigate, useSearchParams} from 'react-router-dom';
 import type {Translation} from '@i18n/translation.ts';
-import {hasText} from '@shared/utils/guards.ts';
+import {hasText, textOr} from '@shared/utils/guards.ts';
 
 function readLinkParams(searchParams: URLSearchParams): VerifyEmailLinkParams | null {
     const expires: string | null = searchParams.get('expires');
@@ -27,11 +28,13 @@ function readLinkParams(searchParams: URLSearchParams): VerifyEmailLinkParams | 
 
 /**
  * NOTA (nov/2026): a página do link de confirmação. Ela confere o link
- * (GET /verify/email/validate, que não verifica nada) e, com o clique,
- * confirma o email (GET /verify/email). Os parâmetros vão exatamente como
- * chegaram, com o mesmo idioma: a assinatura cobre o link inteiro.
- * Pendência do backend: o email ainda aponta para a API; para cair aqui, o
- * link precisa apontar para {FRONT}/{locale}/auth/verify-email?expires&id&signature&token.
+ * (GET /verify/email/validate, que não verifica nada) e, se ele vale, pede a
+ * senha do cadastro para confirmar o email e entrar. Os parâmetros vão
+ * exatamente como chegaram, com o mesmo idioma: a assinatura cobre o link
+ * inteiro.
+ *
+ * NOTA (dez/2026): bastava um clique. Quem cadastrasse o email de outra pessoa
+ * ficava com a conta quando ela clicasse.
  */
 export default function VerifyEmail(): ReactElement {
     const {t}: Translation = useTranslation();
@@ -39,9 +42,7 @@ export default function VerifyEmail(): ReactElement {
     const navigate: NavigateFunction = useNavigate();
     const [searchParams]: [URLSearchParams, SetURLSearchParams] = useSearchParams();
     const params: VerifyEmailLinkParams | null = readLinkParams(searchParams);
-    const [verifying, setVerifying]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
-    const [verified, setVerified]: [VerifyEmailResponse | null, Dispatch<SetStateAction<VerifyEmailResponse | null>>] = useState<VerifyEmailResponse | null>(null);
-    const [verifyError, setVerifyError]: [unknown, Dispatch<SetStateAction<unknown>>] = useState<unknown>(null);
+    const [confirmed, setConfirmed]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
     useDocumentTitle(t('Confirm your email'));
 
     const check: AsyncState<ValidateEmailLinkResponse> = useAsync<ValidateEmailLinkResponse>(
@@ -53,21 +54,13 @@ export default function VerifyEmail(): ReactElement {
         params !== null ? `${locale}|${searchParams.toString()}` : null
     );
 
-    const confirm: () => Promise<void> = async (): Promise<void> => {
-        if (params === null) return;
-        setVerifying(true);
-        setVerifyError(null);
-        try {
-            setVerified((await verifyEmailService(locale, params)).data);
-        } catch (error: unknown) {
-            setVerifyError(error);
-        } finally {
-            setVerifying(false);
-        }
+    const goToLogin: () => void = (): void => {
+        void navigate(paths.auth(locale), {state: {email: textOr(check.data?.email, undefined)} satisfies AuthLocationState});
     };
 
-    const goToLogin: () => void = (): void => {
-        void navigate(paths.auth(locale));
+    const handleConfirmed: (loggedIn: boolean) => void = (loggedIn: boolean): void => {
+        if (loggedIn) void navigate(paths.home(locale), {replace: true});
+        else setConfirmed(true);
     };
 
     let content: ReactElement;
@@ -75,15 +68,13 @@ export default function VerifyEmail(): ReactElement {
         content = (
             <>
                 <Notice tone="error">{t('This confirmation link is incomplete. Ask for a new one below.')}</Notice>
-                <ResendVerificationForm onAlreadyVerified={goToLogin}/>
+                <ResendVerificationForm/>
             </>
         );
-    } else if (verified !== null || check.data?.already_verified === true) {
+    } else if (confirmed || check.data?.already_verified === true) {
         content = (
             <>
-                <Notice tone="success">
-                    {verified !== null && !verified.already_verified ? t('Email confirmed! Your account is ready.') : t('This email was already confirmed.')}
-                </Notice>
+                <Notice tone="success">{confirmed ? t('Email confirmed! Your account is ready.') : t('This email was already confirmed.')}</Notice>
                 <button type="button" className={authClasses.primaryButton} onClick={goToLogin}>{t('Log in')}</button>
             </>
         );
@@ -91,21 +82,13 @@ export default function VerifyEmail(): ReactElement {
         content = <Loader label={t('Checking the link...')}/>;
     } else if (check.error !== null) {
         content = <ErrorMessage error={check.error} onRetry={check.reload}/>;
-    } else if (check.data !== null && !check.data.valid) {
-        content = (
-            <>
-                <Notice tone="warning">{t('This link is invalid or expired. Ask for a new one below.')}</Notice>
-                <ResendVerificationForm onAlreadyVerified={goToLogin}/>
-            </>
-        );
+    } else if (check.data !== null && hasText(check.data.email)) {
+        content = <ConfirmEmailForm email={check.data.email} link={params} onConfirmed={handleConfirmed}/>;
     } else {
         content = (
             <>
-                <p className={authClasses.text}>{t('The link is valid. Confirm your email to activate your account.')}</p>
-                {verifyError !== null && <ErrorMessage error={verifyError}/>}
-                <button type="button" className={authClasses.primaryButton} disabled={verifying} onClick={(): void => void confirm()}>
-                    {verifying ? t('Confirming...') : t('Confirm my email')}
-                </button>
+                <Notice tone="warning">{t('This link is invalid or expired. Ask for a new one below.')}</Notice>
+                <ResendVerificationForm/>
             </>
         );
     }

@@ -7,9 +7,7 @@ import type {ApiErrorBody, LexikErrorBody} from '@shared/types/api/envelope.ts';
 // ser tipado. Um `type` que o front ainda não conhece chega como http_error.
 export enum ApiErrorType {
     Validation = 'user_validation_error',
-    UserAlreadyExists = 'user_already_exists_error',
     UserNotFound = 'user_not_found_error',
-    UserNotVerified = 'user_not_verified_error',
     EmailDelivery = 'email_delivery_error',
     RateLimit = 'rate_limit_exceeded_error',
     PermissionDenied = 'permission_denied_error',
@@ -27,7 +25,6 @@ export enum ApiErrorType {
 
 // `action_required`: o próximo passo que a API sugere.
 export enum ApiAction {
-    EmailVerification = 'email_verification',
     RequestNewToken = 'request_new_token',
 }
 
