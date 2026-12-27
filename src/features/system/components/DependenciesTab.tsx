@@ -3,7 +3,7 @@ import type {Translation} from '@i18n/translation.ts';
 import {Notice} from '@shared/components/feedback/Notice.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {systemClasses} from '@shared/styles/ts/system/SystemStyles.ts';
-import type {DatabaseStatus, DependenciesStatus, ExternalServiceStatus} from '@shared/types/system/index.ts';
+import type {DatabaseStatus, DependenciesStatus, ExternalServiceStatus, MailServerStatus} from '@shared/types/system/index.ts';
 import {formatBytes} from '@shared/utils/format.ts';
 import {Fact, Missing, PanelPending, ReadAt, StatusFlag} from '@system/components/PanelParts.tsx';
 import {type PanelData, type PanelTabProps, usePanelData} from '@system/hooks/usePanelData.ts';
@@ -17,9 +17,12 @@ const REFRESH_MS: number = 30_000;
 
 /**
  * A aba Dependências (GET /system/dependencies): o banco de dados (latência,
- * versão, tamanho, conexões, migrations) e o TMDB, conferidos na hora.
+ * versão, tamanho, conexões, migrations), o TMDB e o servidor de email,
+ * conferidos na hora.
  *
  * NOTA (nov/2026): criado com o painel do sistema (ROLE_DEV).
+ *
+ * NOTA (dez/2026): o servidor de email.
  */
 export function DependenciesTab(props: PanelTabProps): ReactElement {
     const {t}: Translation = useTranslation();
@@ -27,7 +30,7 @@ export function DependenciesTab(props: PanelTabProps): ReactElement {
     const dependencies: PanelData<DependenciesStatus> = usePanelData<DependenciesStatus>(
         async (signal: AbortSignal): Promise<DependenciesStatus> => (await getDependenciesStatus(locale, signal)).data,
         locale,
-        REFRESH_MS,
+        {intervalMs: REFRESH_MS},
         props,
     );
 
@@ -36,10 +39,13 @@ export function DependenciesTab(props: PanelTabProps): ReactElement {
     return (
         <div className="space-y-6">
             <ReadAt data={dependencies}/>
-            <p className={systemClasses.cardText}>{t('Checked on the spot: SELECT 1 on the database and GET /3/authentication on TMDB (up to 5 s).')}</p>
+            <p className={systemClasses.cardText}>
+                {t('Checked on the spot: SELECT 1 on the database, GET /3/authentication on TMDB (up to 5 s) and the greeting and login of the email server, without sending anything.')}
+            </p>
             <div className={systemClasses.grid}>
                 <DatabaseCard database={dependencies.data.database}/>
                 <TmdbCard tmdb={dependencies.data.tmdb}/>
+                <MailerCard mailer={dependencies.data.mailer}/>
             </div>
         </div>
     );
@@ -107,6 +113,31 @@ function TmdbCard({tmdb}: { tmdb: ExternalServiceStatus }): ReactElement {
                     <Fact label={t('HTTP status')}>{tmdb.status_code ?? <Missing/>}</Fact>
                 </div>
             )}
+        </section>
+    );
+}
+
+function MailerCard({mailer}: { mailer: MailServerStatus }): ReactElement {
+    const {t}: Translation = useTranslation();
+    const locale: Locale = useLocale();
+
+    return (
+        <section className={systemClasses.card}>
+            <div className={systemClasses.cardHeader}>
+                <h2 className={systemClasses.cardTitle}>{t('Email server')}</h2>
+                {mailer.reachable === true && <StatusFlag tone="ok">{t('Answering')}</StatusFlag>}
+                {mailer.reachable === false && <StatusFlag tone="danger">{t('Down')}</StatusFlag>}
+                {mailer.reachable === null && <StatusFlag tone={null}>{t('Not checked')}</StatusFlag>}
+            </div>
+            {mailer.error !== null && <Notice tone="error">{mailer.error}</Notice>}
+            {mailer.reachable === false && (
+                <p className={systemClasses.cardText}>{t('Without it nobody receives the link that confirms an account or changes a password.')}</p>
+            )}
+            {mailer.reachable === null && <p className={systemClasses.cardText}>{t('This kind of MAILER_DSN can only be checked by sending an email.')}</p>}
+            <div className={systemClasses.facts}>
+                <Fact label={t('Emails go through')}>{mailer.transport !== null ? <span className={systemClasses.code}>{mailer.transport}</span> : <Missing/>}</Fact>
+                {mailer.latency_ms !== null && <Fact label={t('Latency')}>{formatMilliseconds(mailer.latency_ms, locale)}</Fact>}
+            </div>
         </section>
     );
 }

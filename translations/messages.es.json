@@ -132,6 +132,27 @@
           }
         }
       }
+    },
+    "kind": {
+      "of": {
+        "MAILER_DSN": {
+          "can": {
+            "only": {
+              "be": {
+                "checked": {
+                  "by": {
+                    "sending": {
+                      "an": {
+                        "email.": "Este tipo de MAILER_DSN solo se puede comprobar enviando un correo."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Go": {
@@ -395,8 +416,7 @@
       "reset": {
         "requests": "Solicitudes de cambio de contraseña activas"
       }
-    },
-    "sessions": "Sesiones activas"
+    }
   },
   "As": {
     "an": {
@@ -659,6 +679,20 @@
     },
     "open": {
       "session.": "Ninguna sesión abierta."
+    },
+    "process": {
+      "matches": {
+        "this": {
+          "search.": "Ningún proceso coincide con la búsqueda."
+        }
+      }
+    },
+    "network": {
+      "interface": {
+        "to": {
+          "show.": "Ninguna interfaz de red para mostrar."
+        }
+      }
     }
   },
   "Requested": {
@@ -728,7 +762,8 @@
           "environment.": "No definida en el entorno."
         }
       }
-    }
+    },
+    "checked": "Sin comprobar"
   },
   "Access": {
     "token": {
@@ -1058,37 +1093,6 @@
       }
     },
     "environment": {
-      "variables": {
-        "of": {
-          "the": {
-            "API:": {
-              "where": {
-                "each": {
-                  "value": {
-                    "comes": {
-                      "from,": {
-                        "and": {
-                          "the": {
-                            "ones": {
-                              "you": {
-                                "can": {
-                                  "change": {
-                                    "here.": "Las variables de entorno de la API: de dónde viene cada valor, y las que puedes cambiar aquí."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "the": {
         "API": {
           "runs": {
@@ -1896,104 +1900,6 @@
         }
       }
     },
-    "Windows": {
-      "folder": {
-        "mounted": {
-          "by": {
-            "WSL": {
-              "usually": {
-                "shows": {
-                  "up": {
-                    "as": {
-                      "9p,": {
-                        "and": {
-                          "it": {
-                            "is": {
-                              "much": {
-                                "slower.": "Una carpeta de Windows montada por WSL suele aparecer como 9p, y es mucho más lenta."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "value": {
-      "saved": {
-        "here": {
-          "wins": {
-            "over": {
-              "the": {
-                "variables": {
-                  "of": {
-                    "the": {
-                      "server,": {
-                        "the": {
-                          ".env": {
-                            "files": {
-                              "and": {
-                                "the": {
-                                  "vault,": {
-                                    "from": {
-                                      "the": {
-                                        "next": {
-                                          "request": {
-                                            "on.": {
-                                              "Secrets": {
-                                                "never": {
-                                                  "come": {
-                                                    "back:": {
-                                                      "a": {
-                                                        "fingerprint": {
-                                                          "tells": {
-                                                            "whether": {
-                                                              "two": {
-                                                                "sources": {
-                                                                  "have": {
-                                                                    "the": {
-                                                                      "same": {
-                                                                        "value.": "Un valor guardado aquí tiene prioridad sobre las variables del servidor, los archivos .env y la bóveda, a partir de la próxima solicitud. Los secretos nunca vuelven: una huella indica si dos fuentes tienen el mismo valor."
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "regular": {
       "expression": {
         "without": {
@@ -2255,17 +2161,6 @@
     "here": {
       "yet.": "Nada aquí todavía."
     },
-    "was": {
-      "done": {
-        "to": {
-          "this": {
-            "account": {
-              "yet.": "Todavía no se hizo nada en esta cuenta."
-            }
-          }
-        }
-      }
-    },
     "in": {
       "the": {
         "list.": "Nada en la lista.",
@@ -2338,7 +2233,8 @@
       "images": "Mostrar más imágenes"
     },
     "less": "Mostrar menos",
-    "password": "Mostrar la contraseña"
+    "password": "Mostrar la contraseña",
+    "everything": "Mostrar todo"
   },
   "Previous": "Anterior",
   "Next": "Siguiente",
@@ -2382,6 +2278,62 @@
               "sees": {
                 "its": {
                   "sessions.": "Solo quien puede administrar esta cuenta ve sus sesiones."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "those": {
+      "of": {
+        "the": {
+          "API": "Solo los de la API"
+        }
+      }
+    },
+    "the": {
+      "container": {
+        "of": {
+          "the": {
+            "API": {
+              "shows": {
+                "up": {
+                  "here:": {
+                    "Docker": {
+                      "hides": {
+                        "the": {
+                          "other": {
+                            "processes": {
+                              "of": {
+                                "the": {
+                                  "machine.": {
+                                    "In": {
+                                      "development,": {
+                                        "pid:": {
+                                          "\"host\"": {
+                                            "in": {
+                                              "compose.override.yaml": {
+                                                "shows": {
+                                                  "them": {
+                                                    "all.": "Aquí solo aparece el contenedor de la API: Docker oculta los demás procesos de la máquina. En desarrollo, pid: \"host\" en compose.override.yaml los muestra todos."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -2663,6 +2615,11 @@
   "Also": {
     "known": {
       "as": "También conocido como"
+    },
+    "mounted": {
+      "on": {
+        "{{folders}}": "Montado también en {{folders}}"
+      }
     }
   },
   "Read": {
@@ -2759,6 +2716,19 @@
             }
           }
         }
+      },
+      "refresh:": {
+        "these": {
+          "are": {
+            "the": {
+              "last": {
+                "numbers": {
+                  "read": "No se pudo actualizar: estos son los últimos números leídos"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -2796,15 +2766,6 @@
       "done": {
         "to": {
           "the": {
-            "accounts,": {
-              "by": {
-                "whom": {
-                  "and": {
-                    "when.": "Qué se hizo en las cuentas, quién y cuándo."
-                  }
-                }
-              }
-            },
             "accounts": {
               "and": {
                 "to": {
@@ -2942,27 +2903,6 @@
     "it": "Cerrar"
   },
   "Every": {
-    "browser": {
-      "of": {
-        "the": {
-          "account": {
-            "needs": {
-              "a": {
-                "new": {
-                  "login": {
-                    "within": {
-                      "15": {
-                        "minutes.": "Cada navegador de la cuenta tendrá que iniciar sesión de nuevo en hasta 15 minutos."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "5": {
       "s": {
         "for": {
@@ -3069,16 +3009,38 @@
             "1": {
               "on": {
                 "the": {
-                  "database": {
-                    "and": {
-                      "GET": {
-                        "/3/authentication": {
-                          "on": {
-                            "TMDB": {
-                              "(up": {
-                                "to": {
-                                  "5": {
-                                    "s).": "Comprobado en el momento: SELECT 1 en la base de datos y GET /3/authentication en TMDB (hasta 5 s)."
+                  "database,": {
+                    "GET": {
+                      "/3/authentication": {
+                        "on": {
+                          "TMDB": {
+                            "(up": {
+                              "to": {
+                                "5": {
+                                  "s)": {
+                                    "and": {
+                                      "the": {
+                                        "greeting": {
+                                          "and": {
+                                            "login": {
+                                              "of": {
+                                                "the": {
+                                                  "email": {
+                                                    "server,": {
+                                                      "without": {
+                                                        "sending": {
+                                                          "anything.": "Comprobados al momento: SELECT 1 en la base de datos, GET /3/authentication en TMDB (hasta 5 s) y el saludo y el inicio de sesión del servidor de correo, sin enviar nada."
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
                                   }
                                 }
                               }
@@ -3220,43 +3182,22 @@
     }
   },
   "In": {
-    "Docker": {
-      "the": {
-        "container": {
-          "has": {
-            "its": {
-              "own": {
-                "PIDs:": {
-                  "PID": {
-                    "1": {
-                      "is": {
-                        "its": {
-                          "main": {
-                            "process,": {
-                              "and": {
-                                "the": {
-                                  "processes": {
-                                    "of": {
-                                      "the": {
-                                        "machine": {
-                                          "do": {
-                                            "not": {
-                                              "show": {
-                                                "up.": "En Docker el contenedor tiene sus propios PID: el PID 1 es su proceso principal, y los procesos de la máquina no aparecen."
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
+    "use": "En uso",
+    "effect": "En vigor"
+  },
+  "State": "Estado",
+  "CPU": {
+    "time": "Tiempo de CPU",
+    "limit": "Límite de CPU",
+    "and": {
+      "memory": {
+        "are": {
+          "the": {
+            "share": {
+              "of": {
+                "the": {
+                  "whole": {
+                    "machine.": "CPU y memoria son la parte de toda la máquina."
                   }
                 }
               }
@@ -3265,14 +3206,7 @@
         }
       }
     },
-    "use": "En uso",
-    "effect": "En vigor"
-  },
-  "Parent": "Padre",
-  "State": "Estado",
-  "CPU": {
-    "time": "Tiempo de CPU",
-    "limit": "Límite de CPU"
+    "now": "CPU ahora"
   },
   "Resident": {
     "memory": "Memoria residente"
@@ -3444,11 +3378,6 @@
     "(false)": "Desactivado (false)"
   },
   "Override": {
-    "for": {
-      "this": {
-        "panel": "Valor en este panel"
-      }
-    },
     "no": {
       "longer": {
         "opens": "Valor del panel ilegible"
@@ -3457,9 +3386,6 @@
   },
   "Save": "Guardar",
   "Remove": {
-    "the": {
-      "override": "Quitar el valor del panel"
-    },
     "every": {
       "image": "Borrar todas las imágenes"
     }
@@ -3505,13 +3431,6 @@
     "{{origin}}": "Viene de: {{origin}}"
   },
   "Secret": "Secreto",
-  "Overridden": {
-    "in": {
-      "this": {
-        "panel": "Definida en este panel"
-      }
-    }
-  },
   "Sources": {
     "of": {
       "the": {
@@ -3683,44 +3602,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    }
-  },
-  "Host": {
-    "names": {
-      "separated": {
-        "by": {
-          "commas": {
-            "(.example.com": {
-              "covers": {
-                "the": {
-                  "subdomains),": {
-                    "or": {
-                      "*": {
-                        "for": {
-                          "any": {
-                            "host.": "Nombres de host separados por comas (.example.com cubre los subdominios), o * para cualquier host."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Origins": {
-    "like": {
-      "https://example.com,": {
-        "separated": {
-          "by": {
-            "commas.": "Orígenes como https://example.com, separados por comas."
           }
         }
       }
@@ -4237,6 +4118,31 @@
       "the": {
         "email": "Sin confirmar el correo"
       }
+    },
+    "it": {
+      "nobody": {
+        "receives": {
+          "the": {
+            "link": {
+              "that": {
+                "confirms": {
+                  "an": {
+                    "account": {
+                      "or": {
+                        "changes": {
+                          "a": {
+                            "password.": "Sin él nadie recibe el enlace que confirma la cuenta o cambia la contraseña."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Locked": {
@@ -4247,5 +4153,136 @@
         }
       }
     }
+  },
+  "Emails": {
+    "go": {
+      "through": "Los correos salen por"
+    }
+  },
+  "Find": {
+    "a": {
+      "process": "Buscar un proceso"
+    }
+  },
+  "Name,": {
+    "PID,": {
+      "user": {
+        "or": {
+          "command": "Nombre, PID, usuario o comando"
+        }
+      }
+    }
+  },
+  "Using": {
+    "the": {
+      "CPU": {
+        "the": {
+          "most": {
+            "now": "Más CPU ahora"
+          }
+        }
+      }
+    }
+  },
+  "These": {
+    "are": {
+      "all": {
+        "the": {
+          "processes": {
+            "of": {
+              "the": {
+                "machine": {
+                  "where": {
+                    "Docker": {
+                      "runs.": {
+                        "On": {
+                          "Windows": {
+                            "it": {
+                              "is": {
+                                "the": {
+                                  "Linux": {
+                                    "of": {
+                                      "WSL:": {
+                                        "the": {
+                                          "Windows": {
+                                            "programs": {
+                                              "do": {
+                                                "not": {
+                                                  "show": {
+                                                    "up.": "Estos son todos los procesos de la máquina donde corre Docker. En Windows es el Linux de WSL: los programas de Windows no aparecen."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "9p": {
+    "is": {
+      "a": {
+        "Windows": {
+          "folder": {
+            "mounted": {
+              "by": {
+                "WSL:": {
+                  "it": {
+                    "is": {
+                      "much": {
+                        "slower.": "9p es una carpeta de Windows montada por WSL: es mucho más lenta."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Network": "Red",
+  "Measuring…": "Midiendo…",
+  "Processor": "Procesador",
+  "{{speed}}/s": {
+    "({{total}}": {
+      "in": {
+        "all)": "{{speed}}/s ({{total}} en total)"
+      }
+    }
+  },
+  "Data": {
+    "received": "Datos recibidos",
+    "sent": "Datos enviados"
+  },
+  "Name": {
+    "and": {
+      "command": "Nombre y comando"
+    }
+  },
+  "{{time}}": {
+    "in": {
+      "all": "{{time}} en total"
+    }
+  },
+  "of": {
+    "{{pid}}": "de {{pid}}"
   }
 }
