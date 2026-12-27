@@ -16,6 +16,7 @@ import {MovieSearch} from "@content/movies/pages/MovieSearch.tsx";
 import {PersonDetails} from "@content/person/pages/PersonDetails.tsx";
 import {preferredLocale} from "@i18n/locales.ts";
 import {ContentLayout} from "@layout/ContentLayout.tsx";
+import {PlainLayout} from "@layout/PlainLayout.tsx";
 import OwnerSettings from "@settings/pages/OwnerSettings.tsx";
 import {Role} from "@shared/auth/roles.ts";
 import SystemPanel from "@system/pages/SystemPanel.tsx";
@@ -37,9 +38,12 @@ export default function AppRoutes(): ReactElement {
                 <Route path="/" element={<Navigate to={`/${preferredLocale()}/home`} replace/>}/>
                 <Route path="/:_locale" element={<LocaleLayout/>}>
                     <Route index element={<Navigate to="home" replace/>}/>
-                    <Route path="auth" element={<Auth/>}/>
-                    <Route path="auth/verify-email" element={<VerifyEmail/>}/>
-                    <Route path="auth/repassword/:token?" element={<Repassword/>}/>
+                    <Route element={<PlainLayout/>}>
+                        <Route path="auth" element={<Auth/>}/>
+                        <Route path="auth/verify-email" element={<VerifyEmail/>}/>
+                        <Route path="auth/repassword/:token?" element={<Repassword/>}/>
+                        <Route path="*" element={<NotFound/>}/>
+                    </Route>
 
                     <Route element={<ProtectedRoute/>}>
                         <Route element={<ContentLayout/>}>
@@ -62,8 +66,6 @@ export default function AppRoutes(): ReactElement {
                             </Route>
                         </Route>
                     </Route>
-
-                    <Route path="*" element={<NotFound/>}/>
                 </Route>
             </Routes>
         </BrowserRouter>

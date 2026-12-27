@@ -3706,5 +3706,8 @@
     "my": {
       "pair": "Upload my pair"
     }
+  },
+  "Anime": {
+    "characters": "Anime characters"
   }
 }

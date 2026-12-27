@@ -1,0 +1,39 @@
+import {drawImages, randomBelow} from '@layout/characters.ts';
+import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
+import {type ReactElement, useState} from 'react';
+
+type Place = {
+    image: string;
+    /** Distância do topo, em % da altura da janela. */
+    top: number;
+};
+
+function drawPlaces(): Place[] {
+    return drawImages(2).map((image: string): Place => ({image, top: 15 + randomBelow(56)}));
+}
+
+/**
+ * Uma personagem de cada lado da página, numa altura sorteada. Quem usa dá
+ * uma `key` por página: numa página nova (ou ao recarregar), o sorteio é outro.
+ *
+ * NOTA (dez/2026): criado com as personagens das telas. É só enfeite: o
+ * leitor de tela pula.
+ */
+export function SideCharacters({from}: { from: keyof typeof characterClasses.sideFrom }): ReactElement {
+    const [places]: readonly [Place[], unknown] = useState<Place[]>(drawPlaces);
+
+    return (
+        <>
+            {places.map((place: Place, index: number): ReactElement => (
+                <img
+                    key={place.image}
+                    src={place.image}
+                    alt=""
+                    draggable={false}
+                    className={`${characterClasses.image} ${characterClasses.side} ${characterClasses.sideFrom[from]} ${index === 0 ? characterClasses.left : characterClasses.right}`}
+                    style={{top: `${String(place.top)}%`}}
+                />
+            ))}
+        </>
+    );
+}

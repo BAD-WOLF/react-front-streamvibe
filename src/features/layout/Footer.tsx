@@ -1,7 +1,10 @@
 import {ApiStatus} from '@layout/ApiStatus.tsx';
+import {CharactersToggle} from '@layout/CharactersToggle.tsx';
+import type {CharactersState} from '@layout/useCharacters.ts';
 import type {Locale} from '@i18n/locales.ts';
 import {apiDocsUrl} from '@shared/api/apiConfig.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
+import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {footerAnimations, footerClasses, footerStyles} from '@shared/styles/ts/layout/FooterStyles.ts';
 import {motion} from 'motion/react';
 import type {ReactElement} from 'react';
@@ -15,7 +18,7 @@ type FooterLink = {
 
 // NOTA (nov/2026): os links "#" (Privacy, Terms, Support, Contact, License)
 // saíram: não havia páginas para eles. Ficaram os que levam a algum lugar.
-export function Footer(): ReactElement {
+export function Footer({characters}: { characters: CharactersState }): ReactElement {
     const {t}: Translation = useTranslation();
     const locale: Locale = useLocale();
 
@@ -61,6 +64,9 @@ export function Footer(): ReactElement {
                 </div>
 
                 <ApiStatus/>
+                <div className={characterClasses.footerToggle}>
+                    <CharactersToggle characters={characters}/>
+                </div>
             </div>
         </footer>
     );
