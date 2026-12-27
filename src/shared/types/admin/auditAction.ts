@@ -14,6 +14,8 @@ export enum AuditAction {
     SettingReset = 'setting_reset',
     JwtKeysGenerated = 'jwt_keys_generated',
     JwtKeysUploaded = 'jwt_keys_uploaded',
+    VaultKeysGenerated = 'vault_keys_generated',
+    VaultKeysUploaded = 'vault_keys_uploaded',
     CharactersUploaded = 'characters_uploaded',
     CharactersCleared = 'characters_cleared',
 }

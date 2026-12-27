@@ -1,5 +1,5 @@
 import type {Translation} from '@i18n/translation.ts';
-import {KeyPairProblem, SettingGroup, SettingType} from '@shared/types/settings/index.ts';
+import {type KeyPairKind, KeyPairProblem, SettingGroup, SettingType} from '@shared/types/settings/index.ts';
 
 // NOTA (dez/2026): os textos do painel de configurações: o nome de cada
 // grupo, a dica de cada formato, o que cada variável faz e o nome de cada
@@ -166,16 +166,35 @@ export function sourceOriginLabel(t: Translation['t'], origin: string): string {
     }
 }
 
-/** O que há de errado com o par de chaves do JWT. */
-export function keyPairProblemText(t: Translation['t'], problem: KeyPairProblem): string {
+/** O que há de errado com um par de chaves do servidor. */
+export function keyPairProblemText(t: Translation['t'], kind: KeyPairKind, problem: KeyPairProblem): string {
+    return kind === 'jwt' ? loginKeysProblemText(t, problem) : vaultKeysProblemText(t, problem);
+}
+
+function loginKeysProblemText(t: Translation['t'], problem: KeyPairProblem): string {
     switch (problem) {
         case KeyPairProblem.Missing:
             return t('A file of the pair is missing: nobody can log in.');
         case KeyPairProblem.Locked:
             return t('The private file does not open with the passphrase of the environment: nobody can log in.');
-        case KeyPairProblem.Invalid:
-            return t('The public file is not a valid key: every login is refused.');
         case KeyPairProblem.Mismatch:
             return t('The two files are not a pair: every login is refused.');
+        case KeyPairProblem.Invalid:
+        case KeyPairProblem.Unreadable:
+            return t('The public file is not a valid key: every login is refused.');
+    }
+}
+
+function vaultKeysProblemText(t: Translation['t'], problem: KeyPairProblem): string {
+    switch (problem) {
+        case KeyPairProblem.Missing:
+            return t('A key of the vault is missing: without the private one, its secrets cannot be read.');
+        case KeyPairProblem.Mismatch:
+            return t('The two keys of the vault are not a pair: a new secret could not be read.');
+        case KeyPairProblem.Unreadable:
+            return t('A secret of the vault does not open with this pair.');
+        case KeyPairProblem.Invalid:
+        case KeyPairProblem.Locked:
+            return t('A key of the vault is not in the format of Symfony.');
     }
 }
