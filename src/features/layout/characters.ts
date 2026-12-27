@@ -4,7 +4,7 @@ const FILES: Record<string, string> = import.meta.glob<string>('../../shared/ass
     eager: true, query: '?url', import: 'default',
 });
 
-/** As imagens da pasta src/shared/assets/characters (fora do git). */
+/** As imagens da pasta src/shared/assets/characters. */
 const IMAGES: readonly string[] = Object.values(FILES);
 
 export const HAS_CHARACTERS: boolean = IMAGES.length > 0;
