@@ -1,11 +1,14 @@
-import {useCardPreview} from '@content/home/hooks/useCardPreview.ts';
-import {previewUrl} from '@content/movies/utils/youtube.ts';
+import {type CardPreview, useCardPreview} from '@content/home/hooks/useCardPreview.ts';
+import {TrailerPlayer} from '@content/movies/components/TrailerPlayer.tsx';
+import {TrailerSoundButton} from '@content/movies/components/TrailerSoundButton.tsx';
+import {useTrailerStage} from '@content/movies/hooks/useTrailerStage.ts';
+import {STAGE_RANK} from '@content/movies/utils/trailerStage.ts';
 import type {MovieCardData} from '@content/types/MovieCardData.ts';
 import {
     movieCardAnimations, movieCardClasses, movieCardStyles, movieCardTransitions
 } from '@shared/styles/ts/home/MovieCardStyles.ts';
 import type {MovieVideo} from '@shared/types/movie/index.ts';
-import {motion, type MotionStyle, useInView, useReducedMotion} from 'motion/react';
+import {motion, type MotionStyle, useInView} from 'motion/react';
 import {type Dispatch, type PointerEvent, type ReactElement, type ReactNode, type RefObject, type SetStateAction, useEffect, useRef, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router-dom';
@@ -14,9 +17,9 @@ import {hasText} from '@shared/utils/guards.ts';
 
 /**
  * NOTA (dez/2026): nas linhas, o mouse parado num card confere se há trailer no
- * idioma da tela; havendo, o card abre na horizontal já tocando, no lugar do
- * "Ver detalhes". Para quando o mouse sai ou o card sai da tela. Clicar em
- * qualquer ponto, até no trailer, abre o filme.
+ * idioma da tela; havendo, o card abre na horizontal já tocando, com som, no
+ * lugar do "Ver detalhes". Para quando o mouse sai ou o card sai da tela. Clicar
+ * em qualquer ponto, até no trailer, abre o filme; só o botão do som não abre.
  */
 export function MovieCard({card, index, fluid = false, onExpanded}: {
     card: MovieCardData;
@@ -31,9 +34,8 @@ export function MovieCard({card, index, fluid = false, onExpanded}: {
     const cardRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement>(null);
     const isInView: boolean = useInView(cardRef, {once: true, margin: "-50px"});
     const isOnScreen: boolean = useInView(cardRef, {amount: 0.4});
-    const lessMotion: boolean = useReducedMotion() ?? false;
-    const [frameReady, setFrameReady]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
-    const trailer: MovieVideo | null = useCardPreview(card.movieId, !fluid && !lessMotion && isHovered && isOnScreen);
+    const [isPlaying, setIsPlaying]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
+    const {trailer, discard}: CardPreview = useCardPreview(card.movieId, !fluid && isHovered && isOnScreen);
     const expanded: boolean = trailer !== null;
 
     const onExpandedRef: RefObject<typeof onExpanded> = useRef<typeof onExpanded>(onExpanded);
@@ -43,10 +45,8 @@ export function MovieCard({card, index, fluid = false, onExpanded}: {
     useEffect((): (() => void) | undefined => {
         if (!expanded) return undefined;
         onExpandedRef.current?.(cardRef.current);
-        return (): void => {
-            setFrameReady(false);
-            onExpandedRef.current?.(null);
-        };
+
+        return (): void => onExpandedRef.current?.(null);
     }, [expanded]);
 
     const size: MotionStyle = fluid
@@ -67,17 +67,7 @@ export function MovieCard({card, index, fluid = false, onExpanded}: {
             )}
 
             {trailer !== null && (
-                <div className={movieCardClasses.preview}>
-                    <iframe
-                        className={movieCardClasses.previewFrame}
-                        style={{opacity: frameReady ? 1 : 0}}
-                        src={previewUrl(trailer)}
-                        title={trailer.name}
-                        allow="autoplay; encrypted-media"
-                        tabIndex={-1}
-                        onLoad={(): void => setFrameReady(true)}
-                    />
-                </div>
+                <CardTrailer key={trailer.id} trailer={trailer} imageUrl={card.wideImageUrl} onShowing={setIsPlaying} onFailed={discard}/>
             )}
 
             {card.rating !== null && <span className={movieCardClasses.rating}>{card.rating}%</span>}
@@ -127,6 +117,24 @@ export function MovieCard({card, index, fluid = false, onExpanded}: {
             {hasText(card.to) ? (
                 <Link to={card.to} className={movieCardClasses.link} draggable={false} aria-label={card.title}>{content}</Link>
             ) : content}
+            {isPlaying && <TrailerSoundButton className={movieCardClasses.soundButton} iconClassName="w-4 h-4"/>}
         </motion.div>
+    );
+}
+
+/** O card aberto: a imagem horizontal do filme e, por cima, o trailer. */
+function CardTrailer({trailer, imageUrl, onShowing, onFailed}: {
+    trailer: MovieVideo;
+    imageUrl: string | null | undefined;
+    onShowing: (showing: boolean) => void;
+    onFailed: () => void;
+}): ReactElement {
+    const hasStage: boolean = useTrailerStage(true, STAGE_RANK.card);
+
+    return (
+        <>
+            {hasText(imageUrl) && <img className={movieCardClasses.poster} src={imageUrl} alt="" draggable={false}/>}
+            <TrailerPlayer video={trailer} playing={hasStage} className={movieCardClasses.previewFrame} onShowing={onShowing} onFailed={onFailed}/>
+        </>
     );
 }

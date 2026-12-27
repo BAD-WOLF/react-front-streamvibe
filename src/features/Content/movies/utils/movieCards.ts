@@ -20,6 +20,7 @@ export function movieToCard(movie: MovieListItem, locale: Locale): MovieCardData
         key: `movie-${movie.id}`,
         title: movie.title,
         imageUrl: movie.poster_url ?? movie.thumbnail_url,
+        wideImageUrl: movie.backdrop_url,
         year: movie.release_year,
         rating: ratingOf(movie.rating_percentage, movie.vote_count),
         movieId: movie.id,

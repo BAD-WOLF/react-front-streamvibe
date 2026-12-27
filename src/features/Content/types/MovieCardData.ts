@@ -3,6 +3,8 @@ export type MovieCardData = {
     key: string;
     title: string;
     imageUrl: string | null;
+    /** horizontal image, for the card opened to play its trailer */
+    wideImageUrl?: string | null | undefined;
     year: number | null;
     /** rating_percentage (0 to 100); null when nobody voted yet */
     rating: number | null;

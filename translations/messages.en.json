@@ -4032,5 +4032,14 @@
   },
   "Damaged": {
     "files": "Damaged files"
+  },
+  "Click": {
+    "anywhere": {
+      "to": {
+        "hear": {
+          "it": "Click anywhere to hear it"
+        }
+      }
+    }
   }
 }
