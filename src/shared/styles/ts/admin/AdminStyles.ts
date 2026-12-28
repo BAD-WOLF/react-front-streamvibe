@@ -2,7 +2,7 @@
 
 // NOTA (nov/2026): a administração de contas (lista, detalhe e log de
 // auditoria). Mesma linguagem visual da página da conta (AccountStyles):
-// cartões translúcidos, o gradiente roxo→vinho nos botões principais.
+// cartões translúcidos, o gradiente rosa→vinho nos botões principais.
 export const adminClasses = {
     page: "max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 pt-24 pb-12 text-white space-y-6",
     header: "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",

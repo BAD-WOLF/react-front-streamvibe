@@ -39,6 +39,9 @@ export const netflixHeroBannerClasses = {
     buttonsContainer: "flex flex-wrap gap-3 md:gap-4",
     playButton: "flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 bg-white text-black rounded-md hover:bg-white/90 transition-all duration-300 shadow-xl",
     infoButton: "flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 bg-white/20 text-white rounded-md hover:bg-white/30 backdrop-blur-sm transition-all duration-300 border border-white/40 shadow-xl",
+    buttonIcon: "w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6",
+    playIcon: "w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 fill-current",
+    buttonLabel: "text-xs sm:text-sm md:text-base font-semibold",
     
     // Progress Indicators
     progressContainer: "absolute bottom-14 sm:bottom-16 md:bottom-20 right-4 sm:right-6 md:right-8 flex gap-2 z-20",

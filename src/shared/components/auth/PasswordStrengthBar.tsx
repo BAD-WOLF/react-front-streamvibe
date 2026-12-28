@@ -1,5 +1,6 @@
 // Visual component of the password strength bar
 import {PasswordStrength} from '@auth/utils/passwordStrength.service.ts';
+import {passwordStrengthClasses} from '@shared/styles/ts/shared/PasswordStrengthStyles.ts';
 import type {ReactElement} from 'react';
 import {useTranslation} from 'react-i18next';
 import type {Translation} from '@i18n/translation.ts';
@@ -14,23 +15,16 @@ export default function PasswordStrengthBar({strength}: { strength: PasswordStre
         [PasswordStrength.Strong]: t("Strong"),
         [PasswordStrength.VeryStrong]: t("Very strong"),
     };
-    const strengthColor: Record<PasswordStrength, string> = {
-        [PasswordStrength.VeryWeak]: "bg-red-500",
-        [PasswordStrength.Weak]: "bg-orange-500",
-        [PasswordStrength.Medium]: "bg-yellow-400",
-        [PasswordStrength.Strong]: "bg-green-500",
-        [PasswordStrength.VeryStrong]: "bg-green-600",
-    };
 
     return (
-        <div className="mb-4">
-            <div className="h-1 rounded-full bg-gray-200/20 overflow-hidden">
+        <div className={passwordStrengthClasses.container}>
+            <div className={passwordStrengthClasses.track}>
                 <div
-                    className={`h-full transition-all ${strengthColor[strength]}`}
+                    className={`${passwordStrengthClasses.bar} ${passwordStrengthClasses.tones[strength]}`}
                     style={{width: `${((strength + 1) / 5) * 100}%`}}
                 />
             </div>
-            <p className={`text-xs mt-1 ${strength < PasswordStrength.Medium ? 'text-red-300' : 'text-gray-400'}`}>
+            <p className={`${passwordStrengthClasses.label} ${strength < PasswordStrength.Medium ? passwordStrengthClasses.labelWeak : passwordStrengthClasses.labelAccepted}`}>
                 {t('Strength')}: {strengthLabel[strength]}
             </p>
         </div>

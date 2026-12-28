@@ -225,15 +225,15 @@ export function NetflixHeroBanner({movies, onPlay}: {
                                         onPlay(currentMovie, trailer);
                                     }}
                                 >
-                                    <Play className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 fill-current"/>
-                                    <span className="text-xs sm:text-sm md:text-base font-semibold">{t('Watch trailer')}</span>
+                                    <Play className={netflixHeroBannerClasses.playIcon}/>
+                                    <span className={netflixHeroBannerClasses.buttonLabel}>{t('Watch trailer')}</span>
                                 </motion.button>
 
                                 {/* Botão Mais Informações */}
                                 <motion.div whileHover={netflixHeroBannerAnimations.hover} whileTap={netflixHeroBannerAnimations.tap}>
                                     <Link to={paths.movie(locale, currentMovie.id)} className={netflixHeroBannerClasses.infoButton}>
-                                        <Info className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"/>
-                                        <span className="text-xs sm:text-sm md:text-base font-semibold">{t('More info')}</span>
+                                        <Info className={netflixHeroBannerClasses.buttonIcon}/>
+                                        <span className={netflixHeroBannerClasses.buttonLabel}>{t('More info')}</span>
                                     </Link>
                                 </motion.div>
                             </motion.div>

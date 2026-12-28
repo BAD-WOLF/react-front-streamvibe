@@ -1,12 +1,6 @@
-export const gradients = {
-    gradiente1: "bg-gradient-to-br from-rose to-wine",
-    gradiente2: "bg-gradient-to-b from-rose to-peach",
-};
-
-export const containerClasses: string = `min-h-screen flex justify-center items-center p-5 ${gradients.gradiente1} font-sans`;
-export const cardClasses = `bg-white rounded-2xl w-full max-w-3xl shadow-[0_20px_60px_rgba(0,0,0,0.2)] overflow-hidden`;
-export const illustrationClasses: string = `flex flex-col items-center justify-center text-white p-10 ${gradients.gradiente2}`;
-export const formSectionClasses = `px-10 py-12 flex flex-col`;
+// Os campos (InputFieldGroup) e os botões dos formulários de conta.
+//
+// NOTA (dez/2026): saíram as classes da primeira tela de login, que ninguém usava mais.
 
 // NOTA (nov/2026): saiu o console.log(hasError), e o erro passou a pintar o anel de foco.
 export const inputContainer = (focused: boolean, hasError: boolean): string =>
@@ -15,6 +9,14 @@ export const inputContainer = (focused: boolean, hasError: boolean): string =>
 export const inputClasses = (hasError: boolean): string =>
     `w-full px-10 py-3 rounded-lg border-2 text-base outline-none transition-colors focus:border-rose ${hasError ? "border-red-500" : "border-gray-200"}`;
 
-export const iconBase = "absolute top-1/2 transform -translate-y-1/2 text-gray-400 text-lg";
-export const buttonBase =
+export const inputError = "text-red-400 text-sm mt-1";
+
+const iconBase = "absolute top-1/2 transform -translate-y-1/2 text-gray-400 text-lg";
+export const inputIcon: string = `${iconBase} left-3`;
+export const showPasswordButton: string = `${iconBase} right-3 cursor-pointer`;
+
+const buttonBase =
     `w-full py-4 text-base font-semibold rounded-lg cursor-pointer mt-2 shadow-[0_8px_24px_rgba(0,0,0,0.15)] transition-transform`;
+export const loginButton: string = `${buttonBase} bg-gradient-to-br from-rose to-wine text-white disabled:opacity-60`;
+export const resetButton = (isLoading: boolean): string =>
+    `${buttonBase} bg-green-600 text-white rounded ${isLoading ? "opacity-50 cursor-not-allowed" : "hover:opacity-90"}`;

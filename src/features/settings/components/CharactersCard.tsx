@@ -63,7 +63,7 @@ export function CharactersCard({onChanged}: {
             </div>
             {error !== null && <ErrorMessage error={error}/>}
             <div>
-                <label className={`${settingsClasses.label} block mb-1.5`} htmlFor="characters-zip">{t('File with the images (.zip)')}</label>
+                <label className={settingsClasses.fieldLabel} htmlFor="characters-zip">{t('File with the images (.zip)')}</label>
                 <input
                     id="characters-zip"
                     type="file"
@@ -76,7 +76,7 @@ export function CharactersCard({onChanged}: {
                         if (zip !== null) void run('upload', (): Promise<string> => upload(zip));
                     }}
                 />
-                <p className={`${settingsClasses.hint} mt-1.5`} role="status">
+                <p className={settingsClasses.fieldHint} role="status">
                     {task === 'upload'
                         ? t('Sending and unpacking… a large file takes a while.')
                         : t('Saved now: {{total}}. A new file adds to them.', {total})}

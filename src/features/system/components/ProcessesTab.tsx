@@ -167,12 +167,12 @@ function ProcessTable({processes, usage, memoryTotal, showApi, locale}: {
                 <thead className={`${systemClasses.tableHead} ${systemClasses.stickyHead}`}>
                     <tr>
                         <th className={systemClasses.tableHeadCell}>{t('Name and command')}</th>
-                        <th className={`${systemClasses.tableHeadCell} text-right`}>{t('Resident memory')}</th>
-                        <th className={`${systemClasses.tableHeadCell} text-right`}>{t('CPU now')}</th>
+                        <th className={systemClasses.numberHeadCell}>{t('Resident memory')}</th>
+                        <th className={systemClasses.numberHeadCell}>{t('CPU now')}</th>
                         <th className={systemClasses.tableHeadCell}>{t('User')}</th>
                         <th className={systemClasses.tableHeadCell}>{t('State')}</th>
-                        <th className={`${systemClasses.tableHeadCell} text-right`}>PID</th>
-                        <th className={`${systemClasses.tableHeadCell} text-right`}>Threads</th>
+                        <th className={systemClasses.numberHeadCell}>PID</th>
+                        <th className={systemClasses.numberHeadCell}>Threads</th>
                         <th className={systemClasses.tableHeadCell}>{t('Started')}</th>
                     </tr>
                 </thead>
@@ -197,7 +197,7 @@ function ProcessTable({processes, usage, memoryTotal, showApi, locale}: {
                                     {share !== undefined ? formatPercent(share, locale) : '…'}
                                     <span className={systemClasses.subValue}>{t('{{time}} in all', {time: formatSeconds(process.cpu_seconds, locale)})}</span>
                                 </td>
-                                <td className={`${systemClasses.tableCell} whitespace-nowrap`}>{process.user}</td>
+                                <td className={systemClasses.shortCell}>{process.user}</td>
                                 <td className={systemClasses.tableCell}>
                                     <StatusFlag tone={processStateTone(process.state)}>{processStateLabel(t, process.state)}</StatusFlag>
                                 </td>
@@ -206,7 +206,7 @@ function ProcessTable({processes, usage, memoryTotal, showApi, locale}: {
                                     <span className={systemClasses.subValue}>{t('of {{pid}}', {pid: process.parent_pid})}</span>
                                 </td>
                                 <td className={systemClasses.numberCell}>{process.threads}</td>
-                                <td className={`${systemClasses.tableCell} whitespace-nowrap`}>{formatDateTime(process.started_at, locale) ?? <Missing/>}</td>
+                                <td className={systemClasses.shortCell}>{formatDateTime(process.started_at, locale) ?? <Missing/>}</td>
                             </tr>
                         );
                     })}
