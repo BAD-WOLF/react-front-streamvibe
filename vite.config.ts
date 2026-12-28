@@ -128,6 +128,9 @@ export default defineConfig(async ({mode, command}: ConfigEnv): Promise<UserConf
     return {
         server: {
             allowedHosts: toAllowedHosts(hosts),
+            // NOTA (dez/2026): as páginas são preparadas quando o servidor sobe, e
+            // não quando a primeira pessoa abre cada uma.
+            warmup: {clientFiles: ['./src/main.tsx', './src/features/layout/ContentLayout.tsx', './src/features/**/pages/*.tsx', './translations/*.json']},
         },
         preview: {
             allowedHosts: toAllowedHosts(hosts),
