@@ -4486,6 +4486,17 @@
           }
         }
       },
+      "is": {
+        "not": {
+          "allowed": {
+            "to": {
+              "do": {
+                "this.": "Tu cuenta no puede hacer esto."
+              }
+            }
+          }
+        }
+      },
       "password": "La contraseña de tu cuenta"
     },
     "email": "Tu correo",

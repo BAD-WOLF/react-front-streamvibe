@@ -84,7 +84,7 @@ export default function ResetPasswordForm({
                     />
                 ))}
 
-                <PasswordStrengthBar strength={strength}/>
+                {password !== '' && <PasswordStrengthBar strength={strength}/>}
 
                 {apiError !== null && <ErrorMessage error={apiError}/>}
 

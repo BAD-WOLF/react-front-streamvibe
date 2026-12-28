@@ -30,11 +30,11 @@ function readLinkParams(searchParams: URLSearchParams): VerifyEmailLinkParams | 
  * NOTA (nov/2026): a página do link de confirmação. Ela confere o link
  * (GET /verify/email/validate, que não verifica nada) e, se ele vale, pede a
  * senha do cadastro para confirmar o email e entrar. Os parâmetros vão
- * exatamente como chegaram, com o mesmo idioma: a assinatura cobre o link
- * inteiro.
+ * exatamente como chegaram: a assinatura cobre todos eles.
  *
  * NOTA (dez/2026): bastava um clique. Quem cadastrasse o email de outra pessoa
- * ficava com a conta quando ela clicasse.
+ * ficava com a conta quando ela clicasse. E a página ganhou o seletor de idioma:
+ * trocá-lo não confere o link de novo, e a senha já digitada fica no campo.
  */
 export default function VerifyEmail(): ReactElement {
     const {t}: Translation = useTranslation();
@@ -51,7 +51,7 @@ export default function VerifyEmail(): ReactElement {
             if (params === null) throw new Error('The confirmation link is incomplete.');
             return (await validateVerificationLinkService(locale, params, signal)).data;
         },
-        params !== null ? `${locale}|${searchParams.toString()}` : null
+        params !== null ? searchParams.toString() : null
     );
 
     const goToLogin: () => void = (): void => {

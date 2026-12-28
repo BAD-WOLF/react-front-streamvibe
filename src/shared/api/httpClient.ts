@@ -41,6 +41,7 @@ function buildUrl(path: string, query?: Query): string {
 
 function fallbackMessage(status: number): string {
     if (status === 401) return i18n.t('Your session has expired. Please log in again.');
+    if (status === 403) return i18n.t('Your account is not allowed to do this.');
     if (status === 404) return i18n.t('Not found.');
     if (status === 429) return i18n.t('Too many requests. Please wait a moment and try again.');
     if (status >= 500) return i18n.t('The server is unavailable right now. Please try again later.');
