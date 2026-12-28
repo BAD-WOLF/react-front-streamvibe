@@ -2,8 +2,10 @@ import {CharactersToggle} from '@layout/CharactersToggle.tsx';
 import {LanguageSwitcher} from '@layout/LanguageSwitcher.tsx';
 import {SideCharacters} from '@layout/SideCharacters.tsx';
 import {type CharactersState, useCharacters} from '@layout/useCharacters.ts';
+import {Loader} from '@shared/components/feedback/Loader.tsx';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
-import type {ReactElement} from 'react';
+import {feedbackClasses} from '@shared/styles/ts/shared/FeedbackStyles.ts';
+import {type ReactElement, Suspense} from 'react';
 import {type Location, Outlet, useLocation} from 'react-router-dom';
 
 /**
@@ -22,7 +24,9 @@ export function PlainLayout({fixedLanguage = false}: {
 
     return (
         <div className={characterClasses.scope}>
-            <Outlet/>
+            <Suspense fallback={<div className={feedbackClasses.loaderPage}><Loader/></div>}>
+                <Outlet/>
+            </Suspense>
             {characters.enabled && <SideCharacters key={pathname} images={characters.images} from="lg"/>}
             <div className={characterClasses.corner}>
                 <CharactersToggle characters={characters}/>

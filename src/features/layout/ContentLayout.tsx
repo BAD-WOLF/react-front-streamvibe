@@ -3,9 +3,10 @@ import {Footer} from '@layout/Footer.tsx';
 import {Header} from '@layout/Header.tsx';
 import {SideCharacters} from '@layout/SideCharacters.tsx';
 import {type CharactersState, useCharacters} from '@layout/useCharacters.ts';
+import {Loader} from '@shared/components/feedback/Loader.tsx';
 import {homeClasses, homeStyles} from '@shared/styles/ts/home/HomeStyles.ts';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
-import type {ReactElement} from 'react';
+import {type ReactElement, Suspense} from 'react';
 import {type Location, Outlet, useLocation} from 'react-router-dom';
 
 /**
@@ -23,7 +24,9 @@ export function ContentLayout({withCharacters = false}: { withCharacters?: boole
             <Header/>
             {characters.enabled && <SideCharacters key={`side-${pathname}`} images={characters.images} from="xxl"/>}
             <main>
-                <Outlet/>
+                <Suspense fallback={<div className="pt-28"><Loader/></div>}>
+                    <Outlet/>
+                </Suspense>
             </main>
             {characters.enabled && <FloorCharacters key={`floor-${pathname}`} images={characters.images}/>}
             <Footer characters={characters}/>
