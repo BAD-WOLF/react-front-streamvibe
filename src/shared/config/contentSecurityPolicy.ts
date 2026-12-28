@@ -17,13 +17,17 @@ export function originOf(url: string): string | null {
     }
 }
 
-/** As diretivas que dependem da configuração; as outras ficam como no build. */
+function originsOf(urls: string[]): string[] {
+    return urls.map(originOf).filter((origin: string | null): origin is string => origin !== null);
+}
+
+/** As diretivas que dependem da configuração (com o Sentry do front entre as conexões); as outras ficam como no build. */
 export function runtimePolicy(settings: FrontSettings, apiBaseUrl: string): string {
-    const api: string[] = [originOf(apiBaseUrl)].filter((origin: string | null): origin is string => origin !== null);
+    const api: string[] = originsOf([apiBaseUrl]);
     const sources: (list: string[]) => string = (list: string[]): string => list.join(' ');
 
     return [
-        `connect-src 'self' ${sources([...api, ...settings.csp_connect_src])}`.trim(),
+        `connect-src 'self' ${sources([...api, ...originsOf([settings.sentry_dsn ?? '']), ...settings.csp_connect_src])}`.trim(),
         `img-src 'self' data: blob: ${sources([...api, ...settings.csp_img_src])}`.trim(),
         settings.csp_frame_src.length > 0 ? `frame-src ${sources(settings.csp_frame_src)}` : "frame-src 'none'",
     ].join('; ');

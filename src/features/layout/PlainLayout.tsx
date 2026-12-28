@@ -2,6 +2,7 @@ import {CharactersToggle} from '@layout/CharactersToggle.tsx';
 import {LanguageSwitcher} from '@layout/LanguageSwitcher.tsx';
 import {SideCharacters} from '@layout/SideCharacters.tsx';
 import {type CharactersState, useCharacters} from '@layout/useCharacters.ts';
+import {ErrorBoundary} from '@shared/components/feedback/ErrorBoundary.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {feedbackClasses} from '@shared/styles/ts/shared/FeedbackStyles.ts';
@@ -24,9 +25,11 @@ export function PlainLayout({fixedLanguage = false}: {
 
     return (
         <div className={characterClasses.scope}>
-            <Suspense fallback={<div className={feedbackClasses.loaderPage}><Loader/></div>}>
-                <Outlet/>
-            </Suspense>
+            <ErrorBoundary place={pathname}>
+                <Suspense fallback={<div className={feedbackClasses.loaderPage}><Loader/></div>}>
+                    <Outlet/>
+                </Suspense>
+            </ErrorBoundary>
             {characters.enabled && <SideCharacters key={pathname} images={characters.images} from="lg"/>}
             <div className={characterClasses.corner}>
                 <CharactersToggle characters={characters}/>

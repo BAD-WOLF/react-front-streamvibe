@@ -27,7 +27,8 @@ function page<P extends object = object>(download: () => Promise<ComponentType<P
         try {
             return await load();
         } catch (failure: unknown) {
-            reloadOnce();
+            // recarregando, a página fica como está até a nova chegar; senão, a tela de erro
+            if (reloadOnce()) await new Promise<never>((): void => undefined);
             throw failure;
         }
     });
@@ -45,16 +46,18 @@ function page<P extends object = object>(download: () => Promise<ComponentType<P
 
 /**
  * Um deploy novo troca os arquivos das páginas: a aba aberta antes dele pede
- * um que não existe mais. Recarregar traz os novos.
+ * um que não existe mais. Recarregar traz os novos; false = acabou de fazer isso.
  */
-function reloadOnce(): void {
+function reloadOnce(): boolean {
     try {
-        if (Date.now() - Number(sessionStorage.getItem(RELOADED_KEY)) < RELOAD_INTERVAL_MS) return;
+        if (Date.now() - Number(sessionStorage.getItem(RELOADED_KEY)) < RELOAD_INTERVAL_MS) return false;
         sessionStorage.setItem(RELOADED_KEY, String(Date.now()));
     } catch {
-        return; // storage indisponível: sem como saber se já recarregou
+        return false; // storage indisponível: sem como saber se já recarregou
     }
     window.location.reload();
+
+    return true;
 }
 
 /** Baixa o arquivo de uma página sem abri-la; o que não é uma daqui, ignora. */

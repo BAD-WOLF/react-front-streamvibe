@@ -168,6 +168,8 @@ export default defineConfig(async ({mode, command}: ConfigEnv): Promise<UserConf
                     // único passou de 500 kB) e que o navegador guarda entre deploys.
                     manualChunks: (id: string): string | undefined => {
                         if (!id.includes('node_modules')) return undefined;
+                        // o Sentry vai com o src/shared/errors/sentry.ts, que só é baixado quando está ligado
+                        if (/[\\/]@sentry[\\/]/.test(id)) return undefined;
                         if (/react-icons|lucide-react/.test(id)) return 'icons';
                         if (/[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return 'motion';
                         if (/i18next/.test(id)) return 'i18n';
