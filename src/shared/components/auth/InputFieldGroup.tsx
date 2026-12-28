@@ -30,7 +30,7 @@ export default function InputFieldGroup({
     const [focused, setFocused]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
     const hasError: boolean = hasText(error);
     const attrClass: HTMLAttributes<HTMLElement> = {
-        className: `${styles.iconBase} left-3`,
+        className: styles.inputIcon,
     };
 
     return (
@@ -56,14 +56,14 @@ export default function InputFieldGroup({
                 <button
                     type="button"
                     onClick={(): void => setShowPassword(showPassword !== true)}
-                    className={`${styles.iconBase} right-3 cursor-pointer`}
+                    className={styles.showPasswordButton}
                     aria-label={showPassword === true ? t("Hide password") : t("Show password")}
                 >
                     {type === "password" ? <FaEye/> : <FaEyeSlash/>}
                 </button>
             )}
 
-            {hasError && <p className="text-red-400 text-sm mt-1">{error}</p>}
+            {hasError && <p className={styles.inputError}>{error}</p>}
         </div>
     );
 }

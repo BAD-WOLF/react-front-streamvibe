@@ -58,7 +58,7 @@ export function KeyPairForm({kind, source, onChanged, onCancel}: {
     const fileField: (id: string, label: string, onPick: (file: File | null) => void) => ReactElement =
         (id: string, label: string, onPick: (file: File | null) => void): ReactElement => (
             <div>
-                <label className={`${settingsClasses.label} block mb-1.5`} htmlFor={id}>{label}</label>
+                <label className={settingsClasses.fieldLabel} htmlFor={id}>{label}</label>
                 <input
                     id={id}
                     type="file"
@@ -90,7 +90,7 @@ export function KeyPairForm({kind, source, onChanged, onCancel}: {
                     {fileField(`${kind}-public-key`, t('File of the public key'), setPublicFile)}
                     {kind === 'jwt' && (
                         <div>
-                            <label className={`${settingsClasses.label} block mb-1.5`} htmlFor={`${kind}-passphrase`}>{t('Passphrase of the private key')}</label>
+                            <label className={settingsClasses.fieldLabel} htmlFor={`${kind}-passphrase`}>{t('Passphrase of the private key')}</label>
                             <input
                                 id={`${kind}-passphrase`}
                                 type="password"
@@ -100,13 +100,13 @@ export function KeyPairForm({kind, source, onChanged, onCancel}: {
                                 disabled={busy}
                                 onChange={(event: ChangeEvent<HTMLInputElement>): void => setPassphrase(event.target.value)}
                             />
-                            <p className={`${settingsClasses.hint} mt-1.5`}>{t('Leave it empty if it is the same as in the environment.')}</p>
+                            <p className={settingsClasses.fieldHint}>{t('Leave it empty if it is the same as in the environment.')}</p>
                         </div>
                     )}
                 </>
             )}
             <div>
-                <label className={`${settingsClasses.label} block mb-1.5`} htmlFor={`${kind}-password`}>{t('Your account password')}</label>
+                <label className={settingsClasses.fieldLabel} htmlFor={`${kind}-password`}>{t('Your account password')}</label>
                 <input
                     id={`${kind}-password`}
                     type="password"

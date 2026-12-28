@@ -2,6 +2,7 @@ import {useTrailerStage} from '@content/movies/hooks/useTrailerStage.ts';
 import {STAGE_RANK} from '@content/movies/utils/trailerStage.ts';
 import {embedUrl} from '@content/movies/utils/youtube.ts';
 import {Modal} from '@shared/components/Modal.tsx';
+import {contentClasses} from '@shared/styles/ts/shared/ContentStyles.ts';
 import type {MovieVideo} from '@shared/types/movie/index.ts';
 import type {ReactElement} from 'react';
 
@@ -11,9 +12,9 @@ export function VideoModal({video, onClose}: { video: MovieVideo; onClose: () =>
 
     return (
         <Modal title={video.name} onClose={onClose} wide>
-            <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-black">
+            <div className={contentClasses.videoFrame}>
                 <iframe
-                    className="absolute inset-0 w-full h-full"
+                    className={contentClasses.videoPlayer}
                     src={embedUrl(video, {autoplay: 1, rel: 0, modestbranding: 1})}
                     title={video.name}
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

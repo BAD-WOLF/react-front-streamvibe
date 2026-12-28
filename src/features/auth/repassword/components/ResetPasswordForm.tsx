@@ -91,9 +91,7 @@ export default function ResetPasswordForm({
                 <button
                     type="submit"
                     disabled={isLoading}
-                    className={`${styles.buttonBase} bg-green-600 text-white rounded ${
-                        isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90'
-                    }`}
+                    className={styles.resetButton(isLoading)}
                 >
                     {isLoading ? t('Resetting...') : t('Reset password')}
                 </button>

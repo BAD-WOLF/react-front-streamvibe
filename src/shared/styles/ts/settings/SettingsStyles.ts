@@ -71,6 +71,9 @@ export const settingsClasses = {
     editor: "space-y-3",
     input: "w-full rounded-xl border border-white/15 bg-ink px-4 py-2.5 font-mono text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-sakura/60 transition",
     hint: "text-xs text-white/45 leading-relaxed",
+    // um campo de formulário: o nome em cima e a explicação embaixo
+    fieldLabel: "block mb-1.5 text-xs font-semibold text-white/50",
+    fieldHint: "mt-1.5 text-xs text-white/45 leading-relaxed",
     switchRow: "flex items-center gap-3 text-sm",
     switchTrack: "relative h-7 w-12 shrink-0 rounded-full transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sakura",
     switchOn: "bg-rose",

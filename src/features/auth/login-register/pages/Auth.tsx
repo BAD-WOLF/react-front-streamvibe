@@ -89,7 +89,7 @@ export default function AuthPage(): ReactElement {
                 <AuthForm key={`${mode}-${email}`} onLoggedIn={handleLoggedIn} onRegistered={handleRegistered} locale={locale} mode={mode} initialEmail={email}/>
                 <div className={authClasses.divider}/>
                 <SocialLoginButtons/>
-                <p className="text-sm text-center text-white/70 mt-4">
+                <p className={authClasses.switchMode}>
                     {mode === AuthMode.Login ? t("Doesn't have an account?") : t("Already have an account?")}{" "}
                     <button
                         type="button"

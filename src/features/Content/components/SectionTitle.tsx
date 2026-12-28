@@ -1,5 +1,6 @@
 // Component for styled section title
 
+import {contentClasses} from "@shared/styles/ts/shared/ContentStyles.ts";
 import type {FC, ReactElement} from "react";
 
 interface SectionTitleProps {
@@ -7,7 +8,7 @@ interface SectionTitleProps {
 }
 
 export const SectionTitle: FC<SectionTitleProps> = ({title}: SectionTitleProps): ReactElement => (
-    <h2 className="text-4xl font-black mb-4 text-snow tracking-wide drop-shadow-xl">
+    <h2 className={contentClasses.sectionTitle}>
         {title}
     </h2>
 );

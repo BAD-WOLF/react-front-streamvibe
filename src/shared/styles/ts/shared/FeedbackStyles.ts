@@ -23,6 +23,14 @@ export const feedbackClasses = {
     toastClose: "-mr-1 shrink-0 rounded-full p-1 text-emerald-50/70 transition hover:bg-white/10 hover:text-white cursor-pointer",
 };
 
+// o 404 e o 403 (NotFound, Forbidden)
+export const statusPageClasses = {
+    page: "min-h-[60vh] flex flex-col items-center justify-center gap-4 px-6 pt-24 text-center text-white",
+    code: "text-6xl font-black text-snow/80",
+    text: "text-white/70",
+    home: "rounded-full bg-rose px-5 py-2 text-white hover:opacity-90",
+};
+
 // NOTA (dez/2026): a tela no lugar de uma página que quebrou (ErrorScreen).
 export const errorScreenClasses = {
     page: "min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 pt-24 text-center text-white",

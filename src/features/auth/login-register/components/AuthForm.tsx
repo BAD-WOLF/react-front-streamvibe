@@ -124,7 +124,7 @@ export default function AuthForm({
                 <button
                     type="submit"
                     disabled={isLoading}
-                    className={`${styles.buttonBase} ${styles.gradients.gradiente1} text-white disabled:opacity-60`}
+                    className={styles.loginButton}
                 >
                     {isLoading ? t("Please wait...") : isRegister ? t("Register") : t("Log In")}
                 </button>
