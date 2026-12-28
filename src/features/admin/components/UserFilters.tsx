@@ -23,22 +23,28 @@ function fromChoice(choice: string): boolean | undefined {
 
 /**
  * Os filtros da lista de contas. O texto da busca vale ao enviar (Enter ou o
- * botão); os seletores, na hora. Quem usa remonta o componente quando a URL
- * muda (key), para o texto acompanhar.
+ * botão); os seletores, na hora, junto com o texto que já estiver digitado. Quem
+ * usa remonta o componente quando a URL muda (key), para o texto acompanhar.
  *
  * NOTA (nov/2026): criado com a administração de contas.
+ *
+ * NOTA (dez/2026): trocar um seletor apagava o texto que ainda não tinha sido
+ * enviado.
  */
 export function UserFilters({filters, onChange}: { filters: UserListFilters; onChange: (filters: UserListFilters) => void }): ReactElement {
     const {t}: Translation = useTranslation();
     const [search, setSearch]: [string, Dispatch<SetStateAction<string>>] = useState<string>(filters.search ?? '');
 
+    const apply: (changed?: UserListFilters) => void = (changed: UserListFilters = {}): void => {
+        onChange({...filters, search: search.trim() !== '' ? search.trim() : undefined, ...changed});
+    };
     const submit: (event: FormEvent<HTMLFormElement>) => void = (event: FormEvent<HTMLFormElement>): void => {
         event.preventDefault();
-        onChange({...filters, search: search.trim() !== '' ? search.trim() : undefined});
+        apply();
     };
     const changeRole: (event: ChangeEvent<HTMLSelectElement>) => void = (event: ChangeEvent<HTMLSelectElement>): void => {
         const value: string = event.target.value;
-        onChange({...filters, role: isRole(value) ? value : undefined});
+        apply({role: isRole(value) ? value : undefined});
     };
 
     return (
@@ -66,7 +72,7 @@ export function UserFilters({filters, onChange}: { filters: UserListFilters; onC
                 <select
                     className={adminClasses.input}
                     value={toChoice(filters.verified)}
-                    onChange={(event: ChangeEvent<HTMLSelectElement>): void => onChange({...filters, verified: fromChoice(event.target.value)})}
+                    onChange={(event: ChangeEvent<HTMLSelectElement>): void => apply({verified: fromChoice(event.target.value)})}
                 >
                     <option value={ANY}>{t('Any email status')}</option>
                     <option value={YES}>{t('Confirmed')}</option>
@@ -78,7 +84,7 @@ export function UserFilters({filters, onChange}: { filters: UserListFilters; onC
                 <select
                     className={adminClasses.input}
                     value={toChoice(filters.blocked)}
-                    onChange={(event: ChangeEvent<HTMLSelectElement>): void => onChange({...filters, blocked: fromChoice(event.target.value)})}
+                    onChange={(event: ChangeEvent<HTMLSelectElement>): void => apply({blocked: fromChoice(event.target.value)})}
                 >
                     <option value={ANY}>{t('Any block status')}</option>
                     <option value={YES}>{t('Blocked')}</option>

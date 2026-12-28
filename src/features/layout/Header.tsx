@@ -1,8 +1,8 @@
 import type {Locale} from '@i18n/locales.ts';
 import {LanguageSwitcher} from '@layout/LanguageSwitcher.tsx';
-import {ImageWithFallback} from '@layout/figma/ImageWithFallback.tsx';
 import {includesRole, Role} from '@shared/auth/roles.ts';
 import {useSession} from '@shared/auth/useSession.ts';
+import {Logo} from '@shared/components/Logo.tsx';
 import {useLocale} from '@shared/hooks/useLocale.ts';
 import {paths} from '@shared/routing/paths.ts';
 import {headerAnimations, headerClasses, headerTransitions} from '@shared/styles/ts/layout/HeaderStyles.ts';
@@ -175,7 +175,7 @@ export function Header(): ReactElement {
                         transition={headerTransitions.logoTransition}
                     >
                         <Link to={paths.home(locale)}>
-                            <ImageWithFallback src="https://files.catbox.moe/txrqod.png" alt={t('StreamVibe Logo')} className={headerClasses.logoImage}/>
+                            <Logo className={headerClasses.logoImage}/>
                         </Link>
                     </motion.div>
 

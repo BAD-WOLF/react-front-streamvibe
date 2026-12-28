@@ -9,15 +9,16 @@ import type {Translation} from '@i18n/translation.ts';
 import {EmptyState} from '@shared/components/feedback/EmptyState.tsx';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
-import {Notice} from '@shared/components/feedback/Notice.tsx';
+import {Toast} from '@shared/components/feedback/Toast.tsx';
 import {Pagination} from '@shared/components/Pagination.tsx';
 import {type AsyncState, useAsync} from '@shared/hooks/useAsync.ts';
 import {useDocumentTitle} from '@shared/hooks/useDocumentTitle.ts';
 import {useLocale} from '@shared/hooks/useLocale.ts';
+import {type ToastState, useToast} from '@shared/hooks/useToast.ts';
 import {paths, readAdminUsersLocationState} from '@shared/routing/paths.ts';
 import {adminClasses} from '@shared/styles/ts/admin/AdminStyles.ts';
 import type {UserListFilters, UserListResponse} from '@shared/types/admin/index.ts';
-import type {ReactElement} from 'react';
+import {type ReactElement, useEffect} from 'react';
 import {useTranslation} from 'react-i18next';
 import {type Location, Navigate, type NavigateFunction, type SetURLSearchParams, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
 
@@ -26,6 +27,9 @@ import {type Location, Navigate, type NavigateFunction, type SetURLSearchParams,
  * página ficam na URL, e cada conta leva ao detalhe.
  *
  * NOTA (nov/2026): criado com a administração de contas.
+ *
+ * NOTA (dez/2026): o aviso da conta excluída ficava no histórico do navegador, e
+ * voltava a cada F5.
  */
 export default function AdminUsers(): ReactElement {
     const {t}: Translation = useTranslation();
@@ -34,8 +38,15 @@ export default function AdminUsers(): ReactElement {
     const location: Location = useLocation();
     const [searchParams]: [URLSearchParams, SetURLSearchParams] = useSearchParams();
     const filters: UserListFilters = readUserListFilters(searchParams);
+    const {message, show, hide}: ToastState = useToast();
     const deleted: string | undefined = readAdminUsersLocationState(location.state).deleted;
     useDocumentTitle(t('Accounts'));
+
+    useEffect((): void => {
+        if (deleted === undefined) return;
+        show(t('The account {{email}} was deleted.', {email: deleted}));
+        void navigate(`${location.pathname}${location.search}`, {replace: true});
+    }, [deleted, location.pathname, location.search, navigate, show, t]);
 
     const result: AsyncState<UserListResponse> = useAsync<UserListResponse>(
         async (signal: AbortSignal): Promise<UserListResponse> => (await listUsers(locale, filters, signal)).data,
@@ -60,8 +71,6 @@ export default function AdminUsers(): ReactElement {
                 <AdminNav/>
             </div>
 
-            {deleted !== undefined && <Notice tone="success">{t('The account {{email}} was deleted.', {email: deleted})}</Notice>}
-
             <UsersOverview/>
 
             <section className={adminClasses.card}>
@@ -83,6 +92,8 @@ export default function AdminUsers(): ReactElement {
                     />
                 </section>
             )}
+
+            <Toast toast={{message, show, hide}}/>
         </div>
     );
 }

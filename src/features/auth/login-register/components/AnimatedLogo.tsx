@@ -1,16 +1,12 @@
-// Component for the image with floating animation
+import {Logo} from '@shared/components/Logo.tsx';
+import {authClasses} from '@shared/styles/ts/login/AuthStyles.ts';
+import type {ReactElement} from 'react';
 
-import {authClasses} from "@shared/styles/ts/login/AuthStyles.ts";
-import type {ReactElement} from "react";
-import {useTranslation} from "react-i18next";
-import type {Translation} from '@i18n/translation.ts';
-
+/** O logo das telas de conta, com a animação. */
 export default function AnimatedLogo(): ReactElement {
-    const {t}: Translation = useTranslation();
-
     return (
         <div className={authClasses.logo}>
-            <img src="https://files.catbox.moe/txrqod.png" alt={t("Illustration")}/>
+            <Logo/>
         </div>
     );
 }

@@ -11,25 +11,31 @@ const ALL: string = 'all';
 const ACCOUNT_ID: RegExp = /^[1-9]\d{0,8}$/;
 
 /**
- * Os filtros do log de auditoria: a ação (na hora) e a conta (ao enviar), pelo
- * id ou por um trecho do email. Uma conta entra pelo que foi feito nela e pelo
- * que ela fez. Quem usa remonta o componente quando a URL muda (key).
+ * Os filtros do log de auditoria: a conta (ao enviar), pelo id ou por um trecho do
+ * email, e a ação (na hora, junto com a conta que já estiver digitada). Uma conta
+ * entra pelo que foi feito nela e pelo que ela fez. Quem usa remonta o componente
+ * quando a URL muda (key).
  *
  * NOTA (nov/2026): criado com a administração de contas.
+ *
+ * NOTA (dez/2026): trocar a ação apagava a conta que ainda não tinha sido enviada.
  */
 export function AuditLogFilterForm({filters, onChange}: { filters: AuditLogFilters; onChange: (filters: AuditLogFilters) => void }): ReactElement {
     const {t}: Translation = useTranslation();
     const [account, setAccount]: [string, Dispatch<SetStateAction<string>>] = useState<string>(filters.user_id !== undefined ? String(filters.user_id) : filters.search ?? '');
 
-    const submit: (event: FormEvent<HTMLFormElement>) => void = (event: FormEvent<HTMLFormElement>): void => {
-        event.preventDefault();
+    const apply: (changed?: AuditLogFilters) => void = (changed: AuditLogFilters = {}): void => {
         const wanted: string = account.trim();
         const isId: boolean = ACCOUNT_ID.test(wanted);
-        onChange({...filters, user_id: isId ? Number(wanted) : undefined, search: !isId && wanted !== '' ? wanted : undefined});
+        onChange({...filters, user_id: isId ? Number(wanted) : undefined, search: !isId && wanted !== '' ? wanted : undefined, ...changed});
+    };
+    const submit: (event: FormEvent<HTMLFormElement>) => void = (event: FormEvent<HTMLFormElement>): void => {
+        event.preventDefault();
+        apply();
     };
     const changeAction: (event: ChangeEvent<HTMLSelectElement>) => void = (event: ChangeEvent<HTMLSelectElement>): void => {
         const value: string = event.target.value;
-        onChange({...filters, action: isAuditAction(value) ? value : undefined});
+        apply({action: isAuditAction(value) ? value : undefined});
     };
 
     return (

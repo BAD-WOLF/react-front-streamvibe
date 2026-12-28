@@ -1425,7 +1425,6 @@
   "Ignored": {
     "files": "Archivos ignorados"
   },
-  "Illustration": "Ilustración",
   "Images": "Imágenes",
   "In": {
     "effect": "En vigor",
@@ -2774,9 +2773,6 @@
   "Stopped": "Detenido",
   "Story": {
     "by": "Argumento"
-  },
-  "StreamVibe": {
-    "Logo": "Logo de StreamVibe"
   },
   "Strength": "Fuerza",
   "Strong": "Fuerte",
