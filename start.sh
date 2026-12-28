@@ -14,9 +14,37 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 PORT=5173
 WAIT_SECONDS=120
 
+# Leva a wiki para o commit que este repositório aponta, que é sempre o mais novo:
+# depois de um git pull, o git status fica limpo sem outro comando. Ela só anda para a
+# frente, no branch em que está; com trabalho seu, fica como está. O back faz o mesmo.
+update_submodules() {
+    local commit path
+
+    while read -r commit path; do
+        path="$1/${path}"
+        # nunca foi baixado: não é aqui que se decide isso
+        [[ -e "${path}/.git" ]] || continue
+
+        if ! git -C "$path" merge-base --is-ancestor "$commit" HEAD 2> /dev/null; then
+            # sem o < /dev/null, o ssh engoliria o resto da lista
+            if git -C "$path" fetch --quiet origin < /dev/null 2> /dev/null && git -C "$path" merge --quiet --ff-only "$commit" > /dev/null 2>&1; then
+                echo "📋 ${path#./} foi para a versão nova"
+            else
+                echo "⚠️  ${path#./} ficou como está: tem trabalho seu, ou não deu para baixar a versão nova"
+            fi
+        fi
+
+        update_submodules "$path"
+    done < <(git -C "$1" ls-files --stage | awk '$1 == "160000" {print $2, $4}')
+}
+
 if ! docker info > /dev/null 2>&1; then
     echo "❌ O Docker não está rodando. Abra o Docker e rode ./start.sh de novo."
     exit 1
+fi
+
+if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+    update_submodules .
 fi
 
 echo "📋 Construindo e subindo o front..."
