@@ -7,7 +7,7 @@ import {useLocale} from '@shared/hooks/useLocale.ts';
 import {paths} from '@shared/routing/paths.ts';
 import {headerAnimations, headerClasses, headerTransitions} from '@shared/styles/ts/layout/HeaderStyles.ts';
 import {initialsOf} from '@shared/utils/format.ts';
-import {Search} from 'lucide-react';
+import {Search, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {
     type ChangeEvent, type Dispatch, type FormEvent, type PointerEvent, type ReactElement, type RefObject, type SetStateAction, useEffect,
@@ -143,6 +143,7 @@ export function Header(): ReactElement {
             {label: t('Register'), to: paths.auth(locale, {mode: 'register'})},
         ];
     const menuItems: MenuItem[] = isMobile ? [...navItems, ...accountItems] : accountItems;
+    const searching: boolean = mobileSearchOpen && isMobile;
 
     const searchInput: (className: string, ref?: RefObject<HTMLInputElement | null>) => ReactElement =
         (className: string, ref?: RefObject<HTMLInputElement | null>): ReactElement => (
@@ -171,10 +172,10 @@ export function Header(): ReactElement {
                     {/* Logo */}
                     <motion.div
                         className={headerClasses.logoContainer}
-                        animate={mobileSearchOpen && isMobile ? headerAnimations.logoHidden : headerAnimations.logoVisible}
+                        animate={searching ? headerAnimations.logoHidden : headerAnimations.logoVisible}
                         transition={headerTransitions.logoTransition}
                     >
-                        <Link to={paths.home(locale)}>
+                        <Link to={paths.home(locale)} className={headerClasses.logoLink}>
                             <Logo className={headerClasses.logoImage}/>
                         </Link>
                     </motion.div>
@@ -194,24 +195,21 @@ export function Header(): ReactElement {
                     </nav>
 
                     {/* Search, Language & Avatar */}
-                    <div className={headerClasses.searchAvatarContainer}>
+                    <div className={searching ? headerClasses.searchAvatarContainerSearching : headerClasses.searchAvatarContainer}>
                         {/* Desktop Search */}
                         <div className={headerClasses.desktopSearchContainer}>{searchInput(headerClasses.desktopSearchInput)}</div>
 
                         {/* Mobile Search */}
-                        <AnimatePresence>
-                            {mobileSearchOpen && isMobile && (
-                                <motion.div
-                                    className={headerClasses.mobileSearchContainer}
-                                    initial={{opacity: 0, scale: 0.95}}
-                                    animate={{opacity: 1, scale: 1}}
-                                    exit={{opacity: 0, scale: 0.95}}
-                                    transition={headerTransitions.hoverTransition}
-                                >
-                                    {searchInput(headerClasses.mobileSearchInput, searchInputRef)}
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                        {searching && (
+                            <motion.div
+                                className={headerClasses.mobileSearchContainer}
+                                initial={{opacity: 0, scale: 0.95}}
+                                animate={{opacity: 1, scale: 1}}
+                                transition={headerTransitions.hoverTransition}
+                            >
+                                {searchInput(headerClasses.mobileSearchInput, searchInputRef)}
+                            </motion.div>
+                        )}
 
                         {/* Mobile Search Icon */}
                         <motion.button
@@ -219,12 +217,12 @@ export function Header(): ReactElement {
                             className={headerClasses.mobileSearchButton}
                             whileTap={{scale: 0.95}}
                             onClick={(): void => setMobileSearchOpen(!mobileSearchOpen)}
-                            aria-label={t('Search movies...')}
+                            aria-label={searching ? t('Close') : t('Search movies...')}
                         >
-                            <Search className={headerClasses.mobileSearchIcon}/>
+                            {searching ? <X className={headerClasses.mobileSearchIcon}/> : <Search className={headerClasses.mobileSearchIcon}/>}
                         </motion.button>
 
-                        <LanguageSwitcher/>
+                        <div className={searching ? headerClasses.languageWhileSearching : undefined}><LanguageSwitcher/></div>
 
                         {/* Avatar with Menu */}
                         <div className={headerClasses.avatarMenuContainer} ref={menuRef} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave}>

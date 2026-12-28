@@ -6,7 +6,7 @@
 export const adminClasses = {
     page: "max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 pt-24 pb-12 text-white space-y-6",
     header: "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
-    title: "text-3xl md:text-4xl font-black text-snow drop-shadow-xl",
+    title: "text-3xl md:text-4xl font-black text-snow drop-shadow-xl wrap-anywhere",
     subtitle: "text-sm text-white/70",
     nav: "flex flex-wrap gap-2",
     navLink: "rounded-full border border-white/20 px-4 py-1.5 text-sm text-white/80 hover:bg-white/10 transition",
@@ -33,7 +33,9 @@ export const adminClasses = {
     button: "inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-rose to-wine px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     secondaryButton: "inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     dangerButton: "inline-flex items-center justify-center gap-2 rounded-md border border-red-500/60 bg-red-500/20 px-4 py-2 text-sm font-semibold text-red-50 hover:bg-red-500/30 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
-    tableWrapper: "overflow-x-auto",
+    // "relative": o que é só para leitores de tela (sr-only) fica dentro da área que rola,
+    // e não alarga a página no celular
+    tableWrapper: "relative overflow-x-auto",
     table: "w-full min-w-[720px] text-left text-sm",
     tableHead: "text-xs uppercase tracking-wide text-white/50",
     tableHeadCell: "py-2 pr-4 font-medium",

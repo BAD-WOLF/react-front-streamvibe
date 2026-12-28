@@ -3,11 +3,14 @@
 export const headerClasses = {
     container: "fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-3 md:py-4",
     innerContainer: "max-w-7xl mx-auto",
-    mainFlex: "flex items-center justify-between",
+    mainFlex: "flex items-center justify-between gap-2",
 
     // Logo
-    logoContainer: "flex items-center gap-2",
-    logoImage: "h-8 md:h-10 w-auto",
+    // NOTA (dez/2026): numa tela estreita quem encolhe é ele; antes o avatar, que abre
+    // o menu, saía pela direita.
+    logoContainer: "flex min-w-0 items-center gap-2",
+    logoLink: "block min-w-0",
+    logoImage: "h-8 md:h-10 w-auto max-w-full object-contain object-left",
 
     // Desktop Navigation
     desktopNav: "hidden lg:flex items-center gap-6 xl:gap-8",
@@ -15,7 +18,10 @@ export const headerClasses = {
     navLinkActive: "text-white font-semibold",
 
     // Search & Avatar Container
-    searchAvatarContainer: "flex items-center gap-2 md:gap-4 flex-1 md:flex-initial justify-end",
+    searchAvatarContainer: "flex shrink-0 items-center gap-2 md:gap-4 justify-end",
+    // NOTA (dez/2026): com a busca do celular aberta, ela fica com o lugar do logo e do
+    // idioma; antes ficava por baixo da lupa e do idioma.
+    searchAvatarContainerSearching: "flex min-w-0 flex-1 items-center gap-2 md:gap-4 justify-end",
 
     // Desktop Search
     desktopSearchContainer: "relative hidden md:block",
@@ -23,7 +29,7 @@ export const headerClasses = {
     desktopSearchInput: "pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-sakura/60 w-40 lg:w-48 xl:w-64",
 
     // Mobile Search
-    mobileSearchContainer: "absolute left-4 right-16 md:hidden",
+    mobileSearchContainer: "min-w-0 flex-1 md:hidden",
     mobileSearchInput: "w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-full text-sm text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-sakura/60 backdrop-blur-xl",
 
     // Mobile Search Button
@@ -31,6 +37,7 @@ export const headerClasses = {
     mobileSearchIcon: "w-5 h-5",
 
     // Language
+    languageWhileSearching: "hidden md:block",
     languageSelect: "rounded-full border border-white/20 bg-white/10 px-2 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sakura/60 cursor-pointer",
     languageOption: "bg-raised text-white",
 
@@ -40,7 +47,9 @@ export const headerClasses = {
     avatarText: "text-white text-sm md:text-base",
 
     // Dropdown Menu
-    dropdownMenu: "absolute right-0 mt-2 w-56 bg-raised/95 backdrop-blur-xl border border-rose/40 rounded-2xl shadow-2xl overflow-hidden",
+    // NOTA (dez/2026): rola quando não cabe (o celular deitado); os últimos itens, como
+    // "Sair", ficavam fora da tela.
+    dropdownMenu: "absolute right-0 mt-2 w-56 max-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto overscroll-contain bg-raised/95 backdrop-blur-xl border border-rose/40 rounded-2xl shadow-2xl",
     dropdownContent: "py-2",
     dropdownItem: "block w-full text-left px-5 py-3 text-gray-300 hover:text-white hover:bg-rose/20 transition-all duration-300 cursor-pointer",
     dropdownHeader: "px-5 py-3 border-b border-white/10 text-xs text-white/60 break-all",

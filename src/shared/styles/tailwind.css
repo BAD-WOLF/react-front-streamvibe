@@ -22,3 +22,13 @@
     --color-sakura: #f78fb3;
     --color-peach: #ffc29e;
 }
+
+/*
+ * NOTA (dez/2026): um texto comprido sem espaço (um email, um endereço) quebra em
+ * vez de alargar a página; no celular ela rolava de lado.
+ */
+@layer base {
+    body {
+        overflow-wrap: break-word;
+    }
+}

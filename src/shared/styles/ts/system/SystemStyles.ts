@@ -23,12 +23,13 @@ export const systemClasses = {
     factValue: "text-sm break-words",
     label: "text-xs uppercase tracking-wide text-white/50",
     filters: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_2fr_1fr_auto] lg:items-end",
-    field: "flex flex-col gap-1 text-sm",
+    field: "flex min-w-0 max-w-full flex-col gap-1 text-sm",
     input: "rounded-md border border-white/20 bg-panel px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sakura/60",
     button: "inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-rose to-wine px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     secondaryButton: "inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-white hover:bg-white/20 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
-    // a lista comprida (processos, linhas de log) rola dentro do cartão, com o cabeçalho e os filtros à vista
-    scrollArea: "max-h-[70vh] overflow-auto overscroll-contain rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sakura/60",
+    // a lista comprida (processos, linhas de log) rola dentro do cartão, com o cabeçalho e os filtros à vista;
+    // "relative": os rótulos só para leitores de tela (sr-only) rolam com ela, e não alargam a página no celular
+    scrollArea: "relative max-h-[70vh] overflow-auto overscroll-contain rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sakura/60",
     stickyHead: "sticky top-0 z-10 bg-raised",
     table: "w-full text-left text-sm",
     tableHead: "text-xs uppercase tracking-wide text-white/50",
@@ -62,7 +63,7 @@ export const systemClasses = {
         danger: "bg-red-500",
     },
     summary: "flex flex-wrap items-center justify-between gap-3 text-sm text-white/70",
-    listControls: "flex flex-wrap items-end gap-x-4 gap-y-3",
+    listControls: "flex min-w-0 flex-wrap items-end gap-x-4 gap-y-3",
     listItem: "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm",
     logList: "divide-y divide-white/10",
     logEntry: "py-3 pr-3 space-y-1.5",
