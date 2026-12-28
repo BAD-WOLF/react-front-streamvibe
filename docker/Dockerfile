@@ -28,6 +28,10 @@ COPY . .
 
 # ---- build stage (production build) ----
 FROM base AS build
+# NOTA (dez/2026): o endereço da API que fica no build. Vazio quer dizer o mesmo
+# endereço do site: é como o compose.prod.yaml do backend sobe os dois juntos. Sem
+# este argumento vale o do .env.production.
+ARG VITE_BACKEND_API_DOMAIN
 # run build (produces /app/dist): tsc -b (código sem tipo barra o build) e vite build
 RUN yarn build
 
