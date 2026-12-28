@@ -59,6 +59,8 @@ export function settingTypeHint(t: Translation['t'], type: SettingType): string 
             return t('One address at a time, like https://example.com.');
         case SettingType.Dsn:
             return t('A DSN like scheme://user:password@host:port.');
+        case SettingType.SentryDsn:
+            return t('The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it.');
     }
 }
 
@@ -101,6 +103,8 @@ export function settingTitle(t: Translation['t'], name: string): string {
             return t('Allowed images');
         case 'FRONT_CSP_FRAME_SRC':
             return t('Allowed players and frames');
+        case 'FRONT_SENTRY_DSN':
+            return t('Error reports of the front (Sentry)');
         default:
             return name;
     }
@@ -145,6 +149,8 @@ export function settingDescription(t: Translation['t'], name: string): string {
             return t('The origins of the images of the front, besides the API.');
         case 'FRONT_CSP_FRAME_SRC':
             return t('The origins of the frames of the front (the trailers).');
+        case 'FRONT_SENTRY_DSN':
+            return t('Where the errors of the front are reported (empty = off).');
         default:
             return '';
     }

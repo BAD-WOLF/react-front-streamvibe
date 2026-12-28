@@ -1486,6 +1486,39 @@
           }
         }
       }
+    },
+    "DSN": {
+      "of": {
+        "a": {
+          "Sentry": {
+            "project,": {
+              "like": {
+                "https://key@host/123.": {
+                  "It": {
+                    "is": {
+                      "public:": {
+                        "the": {
+                          "browser": {
+                            "of": {
+                              "the": {
+                                "visitors": {
+                                  "receives": {
+                                    "it.": "The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Log": {
@@ -3511,6 +3544,17 @@
                   }
                 }
               }
+            },
+            "front": {
+              "are": {
+                "reported": {
+                  "(empty": {
+                    "=": {
+                      "off).": "Where the errors of the front are reported (empty = off)."
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -3703,7 +3747,14 @@
   },
   "Error": {
     "reports": {
-      "(Sentry)": "Error reports (Sentry)"
+      "(Sentry)": "Error reports (Sentry)",
+      "of": {
+        "the": {
+          "front": {
+            "(Sentry)": "Error reports of the front (Sentry)"
+          }
+        }
+      }
     }
   },
   "Detail": {
@@ -4210,6 +4261,33 @@
           }
         }
       }
+    }
+  },
+  "Something": {
+    "went": {
+      "wrong": {
+        "on": {
+          "this": {
+            "page.": "Something went wrong on this page."
+          }
+        }
+      }
+    }
+  },
+  "Reloading": {
+    "it": {
+      "usually": {
+        "solves": {
+          "the": {
+            "problem.": "Reloading it usually solves the problem."
+          }
+        }
+      }
+    }
+  },
+  "Reload": {
+    "the": {
+      "page": "Reload the page"
     }
   }
 }

@@ -9,4 +9,6 @@ export type FrontSettings = {
     csp_connect_src: string[];
     csp_img_src: string[];
     csp_frame_src: string[];
+    /** FRONT_SENTRY_DSN: para onde vão os erros do navegador; null = para lugar nenhum. Uma API de antes de dez/2026 não o manda. */
+    sentry_dsn?: string | null;
 };

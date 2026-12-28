@@ -1,6 +1,7 @@
 import {downloadPageOf, downloadPagesOnHover} from '@app/downloadPageOf.ts';
 import {i18nReady} from '@i18n/i18n.ts';
-import {loadRuntimeConfig} from '@shared/config/runtimeConfig.ts';
+import {loadRuntimeConfig, sentryDsn} from '@shared/config/runtimeConfig.ts';
+import {holdErrorReports, startErrorReports} from '@shared/errors/errorReports.ts';
 import {createRoot} from 'react-dom/client';
 import App from './app/App.tsx';
 
@@ -22,6 +23,8 @@ async function start(): Promise<void> {
     await Promise.allSettled([loadRuntimeConfig(), i18nReady, downloadPageOf(window.location.pathname)]);
     createRoot(container).render(<App/>);
     downloadPagesOnHover();
+    void startErrorReports(sentryDsn());
 }
 
+holdErrorReports();
 void start();

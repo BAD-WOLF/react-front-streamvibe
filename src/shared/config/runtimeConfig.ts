@@ -44,6 +44,8 @@ let usingFallback: boolean = false;
 
 let silentApiUrl: string | null = null;
 
+let errorsDsn: string | null = null;
+
 /** true quando a API não mandou a configuração do front, e valem os padrões daqui. */
 export function isUsingFallbackSettings(): boolean {
     return usingFallback;
@@ -52,6 +54,11 @@ export function isUsingFallbackSettings(): boolean {
 /** O FRONT_API_URL do owner que não respondeu quando a página abriu (as chamadas ficaram no endereço do build); null = nenhum. */
 export function unansweredApiUrl(): string | null {
     return silentApiUrl;
+}
+
+/** Para onde o front manda os erros dele (FRONT_SENTRY_DSN); null = para lugar nenhum. */
+export function sentryDsn(): string | null {
+    return errorsDsn;
 }
 
 function initialLocale(): Locale {
@@ -85,6 +92,7 @@ export async function loadRuntimeConfig(): Promise<void> {
     const fromApi: FrontSettings | null = await frontSettings();
     const settings: FrontSettings = fromApi ?? FALLBACK_SETTINGS;
     usingFallback = fromApi === null;
+    errorsDsn = settings.sentry_dsn ?? null;
 
     if (settings.api_url !== null) {
         const candidate: string = resolveApiUrl(settings.api_url);

@@ -23,6 +23,16 @@ export const feedbackClasses = {
     toastClose: "-mr-1 shrink-0 rounded-full p-1 text-emerald-50/70 transition hover:bg-white/10 hover:text-white cursor-pointer",
 };
 
+// NOTA (dez/2026): a tela no lugar de uma página que quebrou (ErrorScreen).
+export const errorScreenClasses = {
+    page: "min-h-[70vh] flex flex-col items-center justify-center gap-4 px-6 pt-24 text-center text-white",
+    title: "text-2xl font-bold",
+    text: "text-white/70",
+    actions: "mt-2 flex flex-wrap items-center justify-center gap-3",
+    reload: "rounded-full bg-rose px-5 py-2 text-white hover:opacity-90 transition cursor-pointer",
+    home: "rounded-full border border-white/20 bg-white/10 px-5 py-2 text-white hover:bg-white/20 transition",
+};
+
 export const paginationClasses = {
     container: "flex items-center justify-center gap-3 py-8 text-white/80",
     button: "inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm hover:bg-white/20 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer",

@@ -3,6 +3,7 @@ import {Footer} from '@layout/Footer.tsx';
 import {Header} from '@layout/Header.tsx';
 import {SideCharacters} from '@layout/SideCharacters.tsx';
 import {type CharactersState, useCharacters} from '@layout/useCharacters.ts';
+import {ErrorBoundary} from '@shared/components/feedback/ErrorBoundary.tsx';
 import {Loader} from '@shared/components/feedback/Loader.tsx';
 import {TMDB_IMAGES} from '@shared/config/runtimeConfig.ts';
 import {homeClasses, homeStyles} from '@shared/styles/ts/home/HomeStyles.ts';
@@ -28,9 +29,11 @@ export function ContentLayout({withCharacters = false}: { withCharacters?: boole
             <Header/>
             {characters.enabled && <SideCharacters key={`side-${pathname}`} images={characters.images} from="xxl"/>}
             <main>
-                <Suspense fallback={<div className="pt-28"><Loader/></div>}>
-                    <Outlet/>
-                </Suspense>
+                <ErrorBoundary place={pathname}>
+                    <Suspense fallback={<div className="pt-28"><Loader/></div>}>
+                        <Outlet/>
+                    </Suspense>
+                </ErrorBoundary>
             </main>
             {characters.enabled && <FloorCharacters key={`floor-${pathname}`} images={characters.images}/>}
             <Footer characters={characters}/>
