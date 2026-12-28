@@ -1,16 +1,10 @@
 import {CharacterImage} from '@layout/CharacterImage.tsx';
-import {drawCharacters, randomBelow} from '@layout/characters.ts';
+import {randomBelow} from '@layout/characters.ts';
+import {type DrawnCharacters, useDrawnCharacters} from '@layout/useDrawnCharacters.ts';
 import {characterClasses, floorAligns} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
 
-type Place = {
-    image: string;
-    align: string;
-};
-
-function drawPlaces(images: readonly string[]): Place[] {
-    return drawCharacters(images, 3).map((image: string): Place => ({image, align: floorAligns[randomBelow(floorAligns.length)] ?? ''}));
-}
+const PLACES: number = 3;
 
 /**
  * As personagens em cima do rodapé (três; duas no celular), cada uma num
@@ -20,13 +14,15 @@ function drawPlaces(images: readonly string[]): Place[] {
  * leitor de tela pula.
  */
 export function FloorCharacters({images}: { images: readonly string[] }): ReactElement {
-    const [places]: readonly [Place[], unknown] = useState<Place[]>((): Place[] => drawPlaces(images));
+    const {drawn, replace}: DrawnCharacters = useDrawnCharacters(images, PLACES);
+    const [aligns]: readonly [string[], unknown] = useState<string[]>((): string[] =>
+        Array.from({length: PLACES}, (): string => floorAligns[randomBelow(floorAligns.length)] ?? ''));
 
     return (
         <div className={characterClasses.floor} aria-hidden="true">
-            {places.map((place: Place, index: number): ReactElement => (
-                <div key={place.image} className={`${characterClasses.floorPlace} ${place.align} ${index === 2 ? characterClasses.floorPlaceExtra : ''}`}>
-                    <CharacterImage src={place.image} className={`${characterClasses.image} ${characterClasses.floorImage}`}/>
+            {drawn.map((image: string, place: number): ReactElement => (
+                <div key={place} className={`${characterClasses.floorPlace} ${aligns[place] ?? ''} ${place === 2 ? characterClasses.floorPlaceExtra : ''}`}>
+                    <CharacterImage src={image} className={`${characterClasses.image} ${characterClasses.floorImage}`} onLost={(): void => replace(place)}/>
                 </div>
             ))}
         </div>
