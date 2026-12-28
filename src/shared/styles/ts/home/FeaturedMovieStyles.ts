@@ -14,12 +14,12 @@ export const featuredMovieAnimations = {
     hover: { scale: 1.05 },
     expanded: { scale: 1 },
     tap: { scale: 0.98 },
-    initial: { opacity: 0, y: 50 },
+    initial: { opacity: 0, y: 24 },
     animate: { opacity: 1, y: 0 },
     posterInitial: { opacity: 0.9 }
 };
 
 export const featuredMovieTransitions = {
-    main: { duration: 0.6, delay: 0.15 }, // index * 0.15
+    main: { duration: 0.35, delay: 0.05 }, // index * 0.05
     poster: { duration: 0.5 }
 };

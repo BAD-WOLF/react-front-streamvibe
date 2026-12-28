@@ -4,7 +4,7 @@ import type {MovieCardData} from '@content/types/MovieCardData.ts';
 import {EmptyState} from '@shared/components/feedback/EmptyState.tsx';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
 import {
-    categorySectionAnimations, categorySectionClasses, categorySectionStyles
+    categorySectionAnimations, categorySectionClasses, categorySectionStyles, categorySectionTransitions
 } from '@shared/styles/ts/home/CategorySectionStyles.ts';
 import {movieCardStyles} from '@shared/styles/ts/home/MovieCardStyles.ts';
 import {ChevronLeft, ChevronRight} from 'lucide-react';
@@ -62,7 +62,7 @@ export function CategorySection({
                     }}
                     initial={categorySectionAnimations.titleInitial}
                     animate={isInView ? categorySectionAnimations.titleAnimate : categorySectionAnimations.titleInitial}
-                    transition={{duration: 0.6, ease: [0.22, 1, 0.36, 1]}}
+                    transition={categorySectionTransitions.title}
                 >
                     {title}
                 </motion.h2>

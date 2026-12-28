@@ -25,6 +25,9 @@ const SETTINGS_TIMEOUT_MS: number = 5000;
 
 const HEALTH_TIMEOUT_MS: number = 3000;
 
+/** De onde vêm os pôsteres e as fotos (os endereços completos chegam da API). */
+export const TMDB_IMAGES: string = 'https://image.tmdb.org';
+
 /**
  * As origens da CSP quando a configuração não chega: as mesmas do .env da API
  * (FRONT_CSP_*), para a página nunca ficar com a política aberta do build.
@@ -33,7 +36,7 @@ const FALLBACK_SETTINGS: FrontSettings = {
     api_url: null,
     allowed_hosts: [],
     csp_connect_src: [],
-    csp_img_src: ['https://image.tmdb.org', 'https://i.ytimg.com', 'https://files.catbox.moe'],
+    csp_img_src: [TMDB_IMAGES, 'https://i.ytimg.com', 'https://files.catbox.moe'],
     csp_frame_src: ['https://www.youtube.com', 'https://www.youtube-nocookie.com'],
 };
 

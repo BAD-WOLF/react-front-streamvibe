@@ -42,5 +42,5 @@ export const categorySectionAnimations = {
 };
 
 export const categorySectionTransitions = {
-    title: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }
+    title: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }
 };

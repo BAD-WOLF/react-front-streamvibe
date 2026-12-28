@@ -3,7 +3,7 @@ import type {Locale} from '@i18n/locales.ts';
 import {paths} from '@shared/routing/paths.ts';
 import type {MovieListItem} from '@shared/types/movie/index.ts';
 import type {MovieCastCredit, MovieCrewCredit, TvCastCredit, TvCrewCredit} from '@shared/types/person/index.ts';
-import {textOr} from '@shared/utils/guards.ts';
+import {hasText, textOr} from '@shared/utils/guards.ts';
 
 function ratingOf(percentage: number, votes: number): number | null {
     return votes > 0 ? percentage : null;
@@ -15,11 +15,17 @@ export function uniqueById<T extends { id: number }>(items: T[]): T[] {
     return items.filter((item: T): boolean => !seen.has(item.id) && Boolean(seen.add(item.id)));
 }
 
+/** Os dois tamanhos do pôster (342 e 500 px de largura): o navegador baixa o que basta para a tela dele. */
+export function posterSet(card: MovieCardData): string | undefined {
+    return hasText(card.imageUrl) && hasText(card.smallImageUrl) ? `${card.smallImageUrl} 342w, ${card.imageUrl} 500w` : undefined;
+}
+
 export function movieToCard(movie: MovieListItem, locale: Locale): MovieCardData {
     return {
         key: `movie-${movie.id}`,
         title: movie.title,
         imageUrl: movie.poster_url ?? movie.thumbnail_url,
+        smallImageUrl: movie.thumbnail_url,
         wideImageUrl: movie.backdrop_url,
         year: movie.release_year,
         rating: ratingOf(movie.rating_percentage, movie.vote_count),

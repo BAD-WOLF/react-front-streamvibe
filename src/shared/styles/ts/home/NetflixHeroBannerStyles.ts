@@ -48,7 +48,8 @@ export const netflixHeroBannerClasses = {
     
     // Progress Bar
     progressBarContainer: "absolute bottom-0 left-0 right-0 h-0.5 sm:h-1 bg-white/10 z-20",
-    progressBar: "transition-[width] duration-300 ease-linear h-full bg-gradient-to-r from-rose via-wine to-rose shadow-lg shadow-rose/50",
+    // cresce com scaleX, e não com a largura: a página não é refeita a cada quadro (dez/2026)
+    progressBar: "origin-left transition-transform duration-300 ease-linear h-full bg-gradient-to-r from-rose via-wine to-rose shadow-lg shadow-rose/50",
     
     // Fade Transition
     fadeTransition: "absolute bottom-0 left-0 right-0 h-20 sm:h-24 md:h-28 pointer-events-none z-10"
@@ -89,17 +90,19 @@ export const netflixHeroBannerAnimations = {
     tap: { scale: 0.95 }
 };
 
+// NOTA (dez/2026): mais curtas: os botões só terminavam de aparecer 1,4 s
+// depois do filme. O primeiro destaque já aparece pronto (NetflixHeroBanner).
 export const netflixHeroBannerTransitions = {
-    background: { duration: 1, ease: 'easeInOut' as const },
+    background: { duration: 0.5, ease: 'easeInOut' as const },
     poster: { duration: 0.7 },
     videoControls: { duration: 0.5 },
     nowPlaying: { delay: 0.2 },
-    content: { duration: 0.8, ease: 'easeOut' as const },
-    title: { duration: 0.8, delay: 0.2 },
-    description: { duration: 0.8, delay: 0.4 },
+    content: { duration: 0.4, ease: 'easeOut' as const },
+    title: { duration: 0.4, delay: 0.05 },
+    description: { duration: 0.4, delay: 0.1 },
     synopsis: { duration: 0.5 },
     synopsisPlaying: { duration: 0.8, delay: 2 }, // dá tempo de ler
-    buttons: { duration: 0.8, delay: 0.6 },
+    buttons: { duration: 0.4, delay: 0.15 },
     progressActive: { duration: 0.3 },
     progressBar: { duration: 0.1, ease: 'linear' as const }
 };

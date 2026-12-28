@@ -2,9 +2,10 @@ import {type CardPreview, useCardPreview} from '@content/home/hooks/useCardPrevi
 import {CardTrailer} from '@content/movies/components/CardTrailer.tsx';
 import {TrailerSoundButton} from '@content/movies/components/TrailerSoundButton.tsx';
 import {type OpenedBox, useOpenedBox} from '@content/movies/hooks/useOpenedBox.ts';
+import {posterSet} from '@content/movies/utils/movieCards.ts';
 import type {MovieCardData} from '@content/types/MovieCardData.ts';
 import {
-    movieCardAnimations, movieCardClasses, movieCardStyles, movieCardTransitions
+    movieCardAnimations, movieCardClasses, movieCardStyles, movieCardTransitions, POSTER_SIZES
 } from '@shared/styles/ts/home/MovieCardStyles.ts';
 import {motion, type MotionStyle, useInView} from 'motion/react';
 import {type Dispatch, type PointerEvent, type ReactElement, type ReactNode, type RefObject, type SetStateAction, useEffect, useRef, useState} from 'react';
@@ -60,7 +61,16 @@ export function MovieCard({card, index, fluid = false, onExpanded}: {
             <div className={movieCardClasses.backgroundOverlay} style={{background: movieCardStyles.backgroundOverlay}}/>
 
             {hasText(card.imageUrl) ? (
-                <img className={movieCardClasses.poster} src={card.imageUrl} alt={card.title} loading="lazy" draggable={false}/>
+                <img
+                    className={movieCardClasses.poster}
+                    sizes={POSTER_SIZES}
+                    srcSet={posterSet(card)}
+                    src={card.imageUrl}
+                    alt={card.title}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                />
             ) : (
                 <div className={movieCardClasses.content}>
                     <p className={movieCardClasses.title} style={{fontSize: movieCardStyles.titleFontSize}}>{card.title}</p>

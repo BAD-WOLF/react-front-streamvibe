@@ -34,17 +34,15 @@ export function Footer({characters}: { characters: CharactersState }): ReactElem
             <div className={footerClasses.innerContainer}>
                 {/* Rotating Logo */}
                 <div className={footerClasses.logoContainer}>
-                    <motion.div
+                    <div
                         className={footerClasses.logoCircle}
                         style={{
                             boxShadow: footerStyles.logoShadow,
                             background: footerStyles.logoBackground,
                         }}
-                        animate={footerAnimations.logoRotation}
-                        transition={footerAnimations.logoTransition}
                     >
                         <span className={footerClasses.logoText}>SV</span>
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* Links */}

@@ -23,6 +23,9 @@ export const movieCardClasses = {
     hoverText: "text-white text-center"
 };
 
+/** Que parte da tela um pôster ocupa, para o navegador escolher o tamanho do arquivo; "auto" = a medida exata, onde ele sabe fazer isso. */
+export const POSTER_SIZES: string = 'auto, (min-width: 64rem) 20vw, 40vw';
+
 export const movieCardStyles = {
     // na linha: 2:3 fechado; aberto, a mesma altura em 16:9
     width: 'var(--card)',
@@ -39,29 +42,30 @@ export const movieCardStyles = {
     hoverTextFontSize: 'clamp(0.875rem, 1.5vw, 1.25rem)'
 };
 
+// NOTA (dez/2026): sem o filter: blur() da entrada, que o navegador refazia a
+// cada quadro em cada card, e com menos espera: numa linha, o último card
+// aparecia mais de um segundo depois de o filme chegar.
 export const movieCardAnimations = {
     hover: { scale: 1.1, rotate: -1 },
     expanded: { scale: 1, rotate: 0 },
     tap: { scale: 0.95 },
-    initial: { opacity: 0, y: 60, scale: 0.9, filter: 'blur(10px)' },
+    initial: { opacity: 0, y: 24, scale: 0.96 },
     animate: {
         opacity: 1,
         y: 0,
-        scale: 1,
-        filter: 'blur(0px)'
+        scale: 1
     },
     notInView: {
         opacity: 0,
-        y: 60,
-        scale: 0.9,
-        filter: 'blur(10px)'
+        y: 24,
+        scale: 0.96
     }
 };
 
 export const movieCardTransitions = {
     main: {
-        duration: 0.7,
-        delay: 0.08, // index * 0.08
+        duration: 0.35,
+        delay: 0.03, // index * 0.03
         ease: [0.22, 1, 0.36, 1] as const // Cubic bezier suave
     },
     hover: { duration: 0.3 }

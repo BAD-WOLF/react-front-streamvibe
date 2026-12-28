@@ -1,6 +1,6 @@
 // noinspection TypeScriptExplicitMemberType
 
-import type {TargetAndTransition, Transition} from 'motion/react';
+import type {TargetAndTransition} from 'motion/react';
 
 export const footerClasses = {
     container: "bg-ink/10 border-t border-raised/60 py-4 md:py-6 px-4 md:px-6",
@@ -8,7 +8,8 @@ export const footerClasses = {
 
     // Logo
     logoContainer: "flex justify-center mb-2 md:mb-4",
-    logoCircle: "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 md:border-4 border-rose flex items-center justify-center",
+    // gira por CSS, na placa de vídeo: com o motion, a página gastava processador o tempo todo (dez/2026)
+    logoCircle: "animate-[spin_25s_linear_infinite] motion-reduce:animate-none w-12 h-12 md:w-16 md:h-16 rounded-full border-2 md:border-4 border-rose flex items-center justify-center",
     logoText: "text-white text-sm md:text-base",
 
     // Links
@@ -28,22 +29,7 @@ export const footerStyles = {
     logoBackground: 'linear-gradient(135deg, var(--color-rose) 0%, var(--color-wine) 100%)'
 };
 
-// NOTA (nov/2026): com o isolatedDeclarations, o tipo de um export precisa
-// sair do próprio código; o `Infinity` (uma variável global) não dá, então o
-// objeto ganhou os tipos do motion (e o `as const` do ease ficou sobrando).
-export const footerAnimations: {
-    logoRotation: TargetAndTransition;
-    logoTransition: Transition;
-    linkTap: TargetAndTransition;
-} = {
-    logoRotation: {
-        rotate: 360
-    },
-    logoTransition: {
-        duration: 25,
-        repeat: Infinity,
-        ease: 'linear'
-    },
+export const footerAnimations: { linkTap: TargetAndTransition } = {
     linkTap: {
         scale: 0.95
     }

@@ -3,6 +3,8 @@ export type MovieCardData = {
     key: string;
     title: string;
     imageUrl: string | null;
+    /** the same image in a smaller file, for the browser to pick (posterSet) */
+    smallImageUrl?: string | null | undefined;
     /** horizontal image, for the card opened to play its trailer */
     wideImageUrl?: string | null | undefined;
     year: number | null;
