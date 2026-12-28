@@ -5,8 +5,7 @@ import {matchRoutes, type RouteMatch} from 'react-router-dom';
 
 /** As rotas (a página e as molduras dela) de um endereço. */
 function matchesOf(pathname: string): RouteMatch[] {
-    // os tipos do react-router não contam com o exactOptionalPropertyTypes do projeto
-    return (matchRoutes(routes as Parameters<typeof matchRoutes>[0], pathname) ?? []) as RouteMatch[];
+    return matchRoutes(routes, pathname) ?? [];
 }
 
 /** Baixa os arquivos da página de um endereço (/pt_BR/movies/550) sem abri-la. */

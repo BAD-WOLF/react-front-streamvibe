@@ -84,13 +84,13 @@ export function isApiError(error: unknown): error is ApiError {
 
 export function isEnvelopeError(body: unknown): body is ApiErrorBody {
     if (typeof body !== 'object' || body === null) return false;
-    const candidate: Partial<ApiErrorBody> = body as Partial<ApiErrorBody>;
+    const candidate: Partial<ApiErrorBody> = body;
     return candidate.success === false && typeof candidate.error?.message === 'string';
 }
 
 export function isLexikError(body: unknown): body is LexikErrorBody {
     if (typeof body !== 'object' || body === null) return false;
-    const candidate: Partial<LexikErrorBody> = body as Partial<LexikErrorBody>;
+    const candidate: Partial<LexikErrorBody> = body;
     return typeof candidate.code === 'number' && typeof candidate.message === 'string';
 }
 
