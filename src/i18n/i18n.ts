@@ -57,6 +57,7 @@ export const i18nReady: Promise<void> = i18n
         lng: initialLanguage(),
         fallbackLng: false,
         load: 'currentOnly',
+        maxRetries: 2, // uma falha de um instante; mais que isso, a tela esperaria demais
         ns: [...new Set<string>(catalogs.map(({namespace}: CatalogFile): string => namespace))],
         defaultNS: 'messages',
         keySeparator: ' ',
