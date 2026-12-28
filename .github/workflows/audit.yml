@@ -1,0 +1,33 @@
+# NOTA (dez/2026): procura falhas de segurança conhecidas nos pacotes (yarn.lock).
+# Todo dia, porque uma falha pode ser descoberta depois do merge: o GitHub avisa
+# por email. O backend tem o mesmo, com o composer.lock.
+name: Audit
+
+on:
+  pull_request:
+    paths: ['package.json', 'yarn.lock', '.github/workflows/audit.yml']
+  schedule:
+    - cron: '41 9 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # O código de saída do yarn é a soma das gravidades: 8 = alta, 16 = crítica.
+      - name: Packages of the site (high or critical)
+        run: yarn audit --groups dependencies --level high || (( ($? & 24) == 0 ))
+
+      # Os de desenvolvimento não vão para o navegador, mas o servidor do Vite fica
+      # aberto na rede de quem desenvolve.
+      - name: Every package (critical)
+        run: yarn audit --level critical || (( ($? & 16) == 0 ))
