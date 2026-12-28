@@ -9,7 +9,7 @@ import {useLocale} from '@shared/hooks/useLocale.ts';
 import {type AuthLocationState, paths} from '@shared/routing/paths.ts';
 import {authClasses} from '@shared/styles/ts/login/AuthStyles.ts';
 import type {VerifyEmailLinkParams} from '@shared/types/auth/index.ts';
-import {type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useState} from 'react';
+import {type Dispatch, type FormEvent, type ReactElement, type SetStateAction, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {FaLock} from 'react-icons/fa';
 import {Link} from 'react-router-dom';
@@ -40,6 +40,12 @@ export default function ConfirmEmailForm({email, link, onConfirmed}: {
     const [passwordError, setPasswordError]: [string | undefined, Dispatch<SetStateAction<string | undefined>>] = useState<string | undefined>(undefined);
     const [apiError, setApiError]: [unknown, Dispatch<SetStateAction<unknown>>] = useState<unknown>(null);
     const [isLoading, setIsLoading]: [boolean, Dispatch<SetStateAction<boolean>>] = useState<boolean>(false);
+
+    // o erro na tela está escrito no idioma de antes
+    useEffect((): void => {
+        setPasswordError(undefined);
+        setApiError(null);
+    }, [locale]);
 
     const logIn: () => Promise<boolean> = async (): Promise<boolean> => {
         try {

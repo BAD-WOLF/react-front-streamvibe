@@ -16,7 +16,7 @@ export async function resendVerificationService(locale: Locale, payload: ResendV
 
 /**
  * Check the confirmation link without verifying (GET /{locale}/api/verify/email/validate).
- * Same locale as the link: the signature covers the whole link.
+ * Any locale works: the signature covers the parameters, not the address.
  */
 export async function validateVerificationLinkService(locale: Locale, params: VerifyEmailLinkParams, signal?: AbortSignal): Promise<ApiResult<ValidateEmailLinkResponse>> {
     return apiRequest<ValidateEmailLinkResponse>(locale, '/verify/email/validate', {query: params, signal});

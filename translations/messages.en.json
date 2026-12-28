@@ -4479,6 +4479,17 @@
           }
         }
       },
+      "is": {
+        "not": {
+          "allowed": {
+            "to": {
+              "do": {
+                "this.": "Your account is not allowed to do this."
+              }
+            }
+          }
+        }
+      },
       "password": "Your account password"
     },
     "email": "Your email",

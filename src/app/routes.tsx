@@ -31,10 +31,8 @@ export const routes: RouteObject[] = createRoutesFromElements(
             <Route element={<PlainLayout/>}>
                 <Route path="auth" element={<Auth/>}/>
                 <Route path="auth/repassword/:token?" element={<Repassword/>}/>
-                <Route path="*" element={<NotFound/>}/>
-            </Route>
-            <Route element={<PlainLayout fixedLanguage/>}>
                 <Route path="auth/verify-email" element={<VerifyEmail/>}/>
+                <Route path="*" element={<NotFound/>}/>
             </Route>
 
             <Route element={<ProtectedRoute/>}>
