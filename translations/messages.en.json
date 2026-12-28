@@ -1,1792 +1,22 @@
 {
-  "Page": {
-    "not": {
-      "found": "Page not found"
-    },
-    "{{page}}": {
-      "of": {
-        "{{total}}": "Page {{page}} of {{total}}"
-      }
-    }
+  "(empty)": "(empty)",
+  "(not": {
+    "defined)": "(not defined)"
   },
-  "This": {
-    "page": {
-      "does": {
-        "not": {
-          "exist.": "This page does not exist."
-        }
-      }
-    },
-    "link": {
-      "works": {
-        "until": {
-          "{{date}}.": "This link works until {{date}}."
-        }
-      },
-      "is": {
-        "invalid": {
-          "or": {
-            "was": {
-              "already": {
-                "used.": "This link is invalid or was already used."
-              }
-            },
-            "expired.": {
-              "Ask": {
-                "for": {
-                  "a": {
-                    "new": {
-                      "one": {
-                        "below.": "This link is invalid or expired. Ask for a new one below."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "has": {
-        "expired.": "This link has expired."
-      }
-    },
-    "confirmation": {
-      "link": {
-        "is": {
-          "incomplete.": {
-            "Ask": {
-              "for": {
-                "a": {
-                  "new": {
-                    "one": {
-                      "below.": "This confirmation link is incomplete. Ask for a new one below."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "email": {
-      "was": {
-        "already": {
-          "confirmed.": "This email was already confirmed."
-        }
-      }
-    },
-    "week": "This week",
-    "cannot": {
-      "be": {
-        "undone.": "This cannot be undone."
-      }
-    },
-    "server": {
-      "does": {
-        "not": {
-          "allow": {
-            "changing": {
-              "these": {
-                "keys": {
-                  "here:": {
-                    "change": {
-                      "them": {
-                        "on": {
-                          "the": {
-                            "server": {
-                              "and": {
-                                "deploy": {
-                                  "again.": "This server does not allow changing these keys here: change them on the server and deploy again."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "kind": {
-      "of": {
-        "MAILER_DSN": {
-          "can": {
-            "only": {
-              "be": {
-                "checked": {
-                  "by": {
-                    "sending": {
-                      "an": {
-                        "email.": "This kind of MAILER_DSN can only be checked by sending an email."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Go": {
-    "to": {
-      "the": {
-        "home": {
-          "page": "Go to the home page"
-        }
-      },
-      "slide": "Go to slide"
-    }
-  },
-  "Checking": {
-    "your": {
-      "session…": "Checking your session…"
-    },
-    "the": {
-      "link...": "Checking the link...",
-      "API...": "Checking the API..."
-    }
-  },
-  "Change": {
-    "password": "Change password",
-    "role": "Change role",
-    "it": {
-      "here": "Change it here"
-    }
-  },
-  "We": {
-    "will": {
-      "email": {
-        "you": {
-          "a": {
-            "link": {
-              "to": {
-                "set": {
-                  "a": {
-                    "new": {
-                      "password.": {
-                        "After": {
-                          "the": {
-                            "change,": {
-                              "every": {
-                                "session": {
-                                  "of": {
-                                    "your": {
-                                      "account": {
-                                        "is": {
-                                          "closed.": "We will email you a link to set a new password. After the change, every session of your account is closed."
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "sent": {
-      "the": {
-        "link": {
-          "to": {
-            "{{email}}.": "We sent the link to {{email}}."
-          }
-        }
-      },
-      "an": {
-        "email": {
-          "to": {
-            "{{email}}.": {
-              "Open": {
-                "it": {
-                  "to": {
-                    "continue.": "We sent an email to {{email}}. Open it to continue."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Sending...": "Sending...",
-  "Send": {
-    "me": {
-      "the": {
-        "link": "Send me the link"
-      }
-    },
-    "password": {
-      "reset": {
-        "email": "Send password reset email"
-      }
-    },
-    "again": {
-      "in": {
-        "{{seconds}}s": "Send again in {{seconds}}s"
-      }
-    },
-    "the": {
-      "confirmation": {
-        "email": {
-          "again": "Send the confirmation email again"
-        }
-      },
-      "two": {
-        "files": {
-          "of": {
-            "the": {
-              "pair": {
-                "(PEM,": {
-                  "RSA": {
-                    "of": {
-                      "2048": {
-                        "bits": {
-                          "or": {
-                            "more).": {
-                              "The": {
-                                "current": {
-                                  "one": {
-                                    "is": {
-                                      "kept": {
-                                        "in": {
-                                          "a": {
-                                            "backup.": "Send the two files of the pair (PEM, RSA of 2048 bits or more). The current one is kept in a backup."
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "decrypt.private.php": {
-        "and": {
-          "encrypt.public.php": {
-            "files": {
-              "of": {
-                "the": {
-                  "vault.": {
-                    "The": {
-                      "current": {
-                        "ones": {
-                          "are": {
-                            "kept": {
-                              "in": {
-                                "a": {
-                                  "backup.": "Send the decrypt.private.php and encrypt.public.php files of the vault. The current ones are kept in a backup."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "and": {
-      "use": "Send and use"
-    }
-  },
-  "Type": {
-    "a": {
-      "valid": {
-        "account": {
-          "id": {
-            "(a": {
-              "positive": {
-                "whole": {
-                  "number).": "Type a valid account id (a positive whole number)."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "the": {
-      "email": {
-        "of": {
-          "your": {
-            "account": {
-              "and": {
-                "we": {
-                  "will": {
-                    "send": {
-                      "you": {
-                        "a": {
-                          "link": {
-                            "to": {
-                              "set": {
-                                "a": {
-                                  "new": {
-                                    "password.": "Type the email of your account and we will send you a link to set a new password."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "new": {
-        "value": "Type the new value"
-      },
-      "password": {
-        "you": {
-          "created": {
-            "to": {
-              "confirm": {
-                "your": {
-                  "email": {
-                    "and": {
-                      "log": {
-                        "in.": "Type the password you created to confirm your email and log in."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "something": {
-      "to": {
-        "search.": "Type something to search."
-      }
-    }
-  },
-  "Active": {
-    "password": {
-      "reset": {
-        "requests": "Active password reset requests"
-      }
-    }
-  },
-  "As": {
-    "an": {
-      "administrator,": {
-        "you": {
-          "can": {
-            "look": {
-              "up": {
-                "the": {
-                  "requests": {
-                    "of": {
-                      "any": {
-                        "account": {
-                          "by": {
-                            "its": {
-                              "id.": "As an administrator, you can look up the requests of any account by its id."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "You": {
-    "can": {
-      "look": {
-        "up": {
-          "the": {
-            "requests": {
-              "of": {
-                "your": {
-                  "own": {
-                    "account.": "You can look up the requests of your own account."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "now": {
-        "log": {
-          "in": {
-            "with": {
-              "your": {
-                "new": {
-                  "password.": "You can now log in with your new password."
-                }
-              }
-            }
-          }
-        }
-      },
-      "see": {
-        "this": {
-          "account,": {
-            "but": {
-              "not": {
-                "change": {
-                  "it:": {
-                    "it": {
-                      "is": {
-                        "your": {
-                          "own,": {
-                            "or": {
-                              "its": {
-                                "role": {
-                                  "is": {
-                                    "not": {
-                                      "below": {
-                                        "yours.": "You can see this account, but not change it: it is your own, or its role is not below yours."
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "will": {
-      "be": {
-        "redirected": {
-          "shortly...": "You will be redirected shortly..."
-        }
-      }
-    },
-    "must": {
-      "agree": {
-        "to": {
-          "the": {
-            "terms": {
-              "of": {
-                "use.": "You must agree to the terms of use."
-              }
-            }
-          }
-        }
-      }
-    },
-    "have": {
-      "not": {
-        "changed": {
-          "anything": {
-            "yet.": "You have not changed anything yet."
-          }
-        }
-      }
-    }
-  },
-  "Account": {
-    "id": "Account id",
-    "role": "Account role",
-    "details": "Account details",
-    "blocked": "Account blocked",
-    "unblocked": "Account unblocked",
-    "deleted": "Account deleted"
-  },
-  "Look": {
-    "up": "Look up"
-  },
-  "No": {
-    "active": {
-      "requests": {
-        "for": {
-          "account": {
-            "{{id}}.": "No active requests for account {{id}}."
-          }
-        }
-      }
-    },
-    "images.": "No images.",
-    "videos": {
-      "in": {
-        "this": {
-          "language.": "No videos in this language."
-        }
-      }
-    },
-    "movies": {
-      "found.": "No movies found."
-    },
-    "credits": {
-      "here.": "No credits here."
-    },
-    "biography": {
-      "in": {
-        "this": {
-          "language.": "No biography in this language."
-        }
-      }
-    },
-    "account": {
-      "matches": {
-        "these": {
-          "filters.": "No account matches these filters."
-        }
-      }
-    },
-    "entry": {
-      "matches": {
-        "these": {
-          "filters.": "No entry matches these filters."
-        }
-      }
-    },
-    "log": {
-      "file": {
-        "in": {
-          "{{directory}}.": "No log file in {{directory}}."
-        }
-      }
-    },
-    "line": {
-      "matches": {
-        "these": {
-          "filters.": "No line matches these filters."
-        }
-      }
-    },
-    "limit": "No limit",
-    "longer": {
-      "supported": "No longer supported"
-    },
-    "disk": {
-      "to": {
-        "show.": "No disk to show."
-      }
-    },
-    "swap.": "No swap.",
-    "cgroup": {
-      "to": {
-        "read:": {
-          "the": {
-            "API": {
-              "is": {
-                "not": {
-                  "in": {
-                    "a": {
-                      "container,": {
-                        "or": {
-                          "/sys/fs/cgroup": {
-                            "is": {
-                              "not": {
-                                "mounted.": "No cgroup to read: the API is not in a container, or /sys/fs/cgroup is not mounted."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "setting": {
-      "matches": {
-        "this": {
-          "search.": "No setting matches this search."
-        }
-      }
-    },
-    "open": {
-      "session.": "No open session."
-    },
-    "process": {
-      "matches": {
-        "this": {
-          "search.": "No process matches this search."
-        }
-      }
-    },
-    "network": {
-      "interface": {
-        "to": {
-          "show.": "No network interface to show."
-        }
-      }
-    },
-    "answer": {
-      "from": {
-        "this": {
-          "address": "No answer from this address"
-        }
-      }
-    }
-  },
-  "Requested": {
-    "at": "Requested at",
-    "on": {
-      "{{requested}},": {
-        "valid": {
-          "until": {
-            "{{expires}}": "Requested on {{requested}}, valid until {{expires}}"
-          }
-        }
-      }
-    }
-  },
-  "Expires": {
-    "at": "Expires at"
-  },
-  "Session": "Session",
-  "Email": {
-    "address": "Email address",
-    "confirmed": "Email confirmed",
-    "confirmed!": {
-      "Your": {
-        "account": {
-          "is": {
-            "ready.": "Email confirmed! Your account is ready."
-          }
-        }
-      }
-    },
-    "is": {
-      "required.": "Email is required."
-    },
-    "confirmation": "Email confirmation",
-    "or": {
-      "id": "Email or id"
-    },
-    "server": "Email server"
-  },
-  "Confirmed": "Confirmed",
-  "Not": {
-    "confirmed": {
-      "yet": "Not confirmed yet"
-    },
-    "found.": "Not found.",
-    "blocked": "Not blocked",
-    "installed": "Not installed",
-    "defined": {
-      "in": {
-        "the": {
-          "environment.": "Not defined in the environment."
-        }
-      }
-    },
-    "checked": "Not checked"
-  },
-  "Access": {
-    "token": {
-      "valid": {
-        "until": "Access token valid until"
-      }
-    },
-    "denied": "Access denied"
-  },
-  "The": {
-    "access": {
-      "token": {
-        "lasts": {
-          "15": {
-            "minutes": {
-              "and": {
-                "is": {
-                  "renewed": {
-                    "automatically": {
-                      "while": {
-                        "your": {
-                          "session": {
-                            "is": {
-                              "open": {
-                                "(up": {
-                                  "to": {
-                                    "30": {
-                                      "days": {
-                                        "without": {
-                                          "use).": "The access token lasts 15 minutes and is renewed automatically while your session is open (up to 30 days without use)."
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "download": {
-      "failed.": {
-        "Please": {
-          "try": {
-            "again.": "The download failed. Please try again."
-          }
-        }
-      }
-    },
-    "search": {
-      "can": {
-        "have": {
-          "up": {
-            "to": {
-              "255": {
-                "characters.": "The search can have up to 255 characters."
-              }
-            }
-          }
-        }
-      }
-    },
-    "server": {
-      "is": {
-        "unavailable": {
-          "right": {
-            "now.": {
-              "Please": {
-                "try": {
-                  "again": {
-                    "later.": "The server is unavailable right now. Please try again later."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "not": {
-          "answering": {
-            "yet.": {
-              "Trying": {
-                "again…": "The server is not answering yet. Trying again…"
-              }
-            }
-          }
-        }
-      },
-      "creates": {
-        "a": {
-          "new": {
-            "pair": {
-              "and": {
-                "starts": {
-                  "using": {
-                    "it.": {
-                      "The": {
-                        "current": {
-                          "one": {
-                            "is": {
-                              "kept": {
-                                "in": {
-                                  "a": {
-                                    "backup.": "The server creates a new pair and starts using it. The current one is kept in a backup."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "account": {
-      "is": {
-        "blocked;": {
-          "sessions": {
-            "ended:": {
-              "{{count}}._one": "The account is blocked; sessions ended: {{count}}.",
-              "{{count}}._other": "The account is blocked; sessions ended: {{count}}."
-            }
-          }
-        },
-        "unblocked.": "The account is unblocked."
-      },
-      "cannot": {
-        "log": {
-          "in": {
-            "until": {
-              "the": {
-                "email": {
-                  "is": {
-                    "confirmed.": "The account cannot log in until the email is confirmed."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "can": {
-        "log": {
-          "in": {
-            "again;": {
-              "the": {
-                "block": {
-                  "reason": {
-                    "stays": {
-                      "in": {
-                        "the": {
-                          "audit": {
-                            "log.": "The account can log in again; the block reason stays in the audit log."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "{{email}}": {
-        "was": {
-          "deleted.": "The account {{email}} was deleted."
-        }
-      }
-    },
-    "role": {
-      "is": {
-        "now": {
-          "{{role}}.": "The role is now {{role}}."
-        }
-      }
-    },
-    "email": {
-      "of": {
-        "the": {
-          "account": {
-            "is": {
-              "confirmed.": "The email of the account is confirmed."
-            }
-          }
-        }
-      }
-    },
-    "confirmation": {
-      "email": {
-        "was": {
-          "sent": {
-            "again.": "The confirmation email was sent again."
-          }
-        }
-      }
-    },
-    "account,": {
-      "its": {
-        "password": {
-          "reset": {
-            "requests": {
-              "and": {
-                "its": {
-                  "sessions": {
-                    "are": {
-                      "deleted.": {
-                        "The": {
-                          "audit": {
-                            "log": {
-                              "keeps": {
-                                "its": {
-                                  "entries.": "The account, its password reset requests and its sessions are deleted. The audit log keeps its entries."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "OPcache": {
-      "extension": {
-        "is": {
-          "not": {
-            "in": {
-              "the": {
-                "PHP": {
-                  "of": {
-                    "this": {
-                      "container": {
-                        "(the": {
-                          "development": {
-                            "image,": {
-                              "docker/Dockerfile.minimal,": {
-                                "does": {
-                                  "not": {
-                                    "install": {
-                                      "it).": "The OPcache extension is not in the PHP of this container (the development image, docker/Dockerfile.minimal, does not install it)."
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "server,": {
-      "PHP,": {
-        "the": {
-          "dependencies,": {
-            "the": {
-              "processes": {
-                "and": {
-                  "the": {
-                    "logs": {
-                      "of": {
-                        "the": {
-                          "API,": {
-                            "read": {
-                              "on": {
-                                "the": {
-                                  "spot.": "The server, PHP, the dependencies, the processes and the logs of the API, read on the spot."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "environment": {
-      "the": {
-        "API": {
-          "runs": {
-            "in.": "The environment the API runs in."
-          }
-        }
-      }
-    },
-    "value": {
-      "saved": {
-        "in": {
-          "this": {
-            "panel": {
-              "no": {
-                "longer": {
-                  "opens": {
-                    "(the": {
-                      "APP_SECRET": {
-                        "changed),": {
-                          "so": {
-                            "the": {
-                              "environment": {
-                                "counts.": {
-                                  "Save": {
-                                    "it": {
-                                      "again": {
-                                        "or": {
-                                          "remove": {
-                                            "it.": "The value saved in this panel no longer opens (the APP_SECRET changed), so the environment counts. Save it again or remove it."
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "front": {
-      "reads": {
-        "these": {
-          "when": {
-            "it": {
-              "opens:": {
-                "a": {
-                  "change": {
-                    "shows": {
-                      "after": {
-                        "the": {
-                          "page": {
-                            "is": {
-                              "reloaded.": {
-                                "The": {
-                                  "allowed": {
-                                    "hosts": {
-                                      "are": {
-                                        "for": {
-                                          "the": {
-                                            "dev": {
-                                              "server": {
-                                                "of": {
-                                                  "the": {
-                                                    "front,": {
-                                                      "which": {
-                                                        "restarts": {
-                                                          "by": {
-                                                            "itself.": "The front reads these when it opens: a change shows after the page is reloaded. The allowed hosts are for the dev server of the front, which restarts by itself."
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "address": {
-      "of": {
-        "the": {
-          "front": {
-            "in": {
-              "the": {
-                "links": {
-                  "of": {
-                    "the": {
-                      "emails.": "The address of the front in the links of the emails."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "database.": "The address of the database.",
-          "API": {
-            "for": {
-              "the": {
-                "front": {
-                  "(empty": {
-                    "=": {
-                      "the": {
-                        "one": {
-                          "of": {
-                            "its": {
-                              "build).": "The address of the API for the front (empty = the one of its build)."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "key": {
-      "of": {
-        "the": {
-          "API:": {
-            "signatures,": {
-              "and": {
-                "the": {
-                  "encryption": {
-                    "of": {
-                      "the": {
-                        "secrets": {
-                          "saved": {
-                            "here.": "The key of the API: signatures, and the encryption of the secrets saved here."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "movie": {
-            "database": {
-              "(TMDB).": "The key of the movie database (TMDB)."
-            }
-          }
-        }
-      }
-    },
-    "origins": {
-      "that": {
-        "can": {
-          "call": {
-            "the": {
-              "API": {
-                "from": {
-                  "a": {
-                    "browser.": "The origins that can call the API from a browser."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "of": {
-        "the": {
-          "images": {
-            "of": {
-              "the": {
-                "front,": {
-                  "besides": {
-                    "the": {
-                      "API.": "The origins of the images of the front, besides the API."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "frames": {
-            "of": {
-              "the": {
-                "front": {
-                  "(the": {
-                    "trailers).": "The origins of the frames of the front (the trailers)."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "session": {
-      "cookie": {
-        "only": {
-          "over": {
-            "HTTPS.": "The session cookie only over HTTPS."
-          }
-        }
-      },
-      "is": {
-        "over.": "The session is over."
-      }
-    },
-    "private": {
-      "key": {
-        "that": {
-          "signs": {
-            "the": {
-              "login": {
-                "tokens.": "The private key that signs the login tokens."
-              }
-            }
-          }
-        }
-      },
-      "file": {
-        "does": {
-          "not": {
-            "open": {
-              "with": {
-                "the": {
-                  "passphrase": {
-                    "of": {
-                      "the": {
-                        "environment:": {
-                          "nobody": {
-                            "can": {
-                              "log": {
-                                "in.": "The private file does not open with the passphrase of the environment: nobody can log in."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "public": {
-      "key": {
-        "that": {
-          "checks": {
-            "the": {
-              "login": {
-                "tokens.": "The public key that checks the login tokens."
-              }
-            }
-          }
-        }
-      },
-      "file": {
-        "is": {
-          "not": {
-            "a": {
-              "valid": {
-                "key:": {
-                  "every": {
-                    "login": {
-                      "is": {
-                        "refused.": "The public file is not a valid key: every login is refused."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "passphrase": {
-      "of": {
-        "the": {
-          "private": {
-            "key.": "The passphrase of the private key."
-          }
-        }
-      }
-    },
-    "lowest": {
-      "level": {
-        "written": {
-          "to": {
-            "the": {
-              "log": {
-                "file.": "The lowest level written to the log file."
-              }
-            }
-          }
-        }
-      }
-    },
-    "hosts": {
-      "the": {
-        "dev": {
-          "server": {
-            "of": {
-              "the": {
-                "front": {
-                  "accepts.": "The hosts the dev server of the front accepts."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "new": {
-      "keys": {
-        "are": {
-          "in": {
-            "use.": "The new keys are in use."
-          }
-        }
-      }
-    },
-    "pair": {
-      "that": {
-        "signs": {
-          "the": {
-            "login": {
-              "of": {
-                "every": {
-                  "account.": {
-                    "Changing": {
-                      "it": {
-                        "does": {
-                          "not": {
-                            "end": {
-                              "the": {
-                                "sessions.": "The pair that signs the login of every account. Changing it does not end the sessions."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "protects": {
-          "the": {
-            "secrets": {
-              "of": {
-                "this": {
-                  "environment": {
-                    "(config/secrets).": {
-                      "Changing": {
-                        "it": {
-                          "keeps": {
-                            "their": {
-                              "values.": "The pair that protects the secrets of this environment (config/secrets). Changing it keeps their values."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "two": {
-      "files": {
-        "are": {
-          "not": {
-            "a": {
-              "pair:": {
-                "every": {
-                  "login": {
-                    "is": {
-                      "refused.": "The two files are not a pair: every login is refused."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "keys": {
-        "of": {
-          "the": {
-            "vault": {
-              "are": {
-                "not": {
-                  "a": {
-                    "pair:": {
-                      "a": {
-                        "new": {
-                          "secret": {
-                            "could": {
-                              "not": {
-                                "be": {
-                                  "read.": "The two keys of the vault are not a pair: a new secret could not be read."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "DSN": {
-      "of": {
-        "a": {
-          "Sentry": {
-            "project,": {
-              "like": {
-                "https://key@host/123.": {
-                  "It": {
-                    "is": {
-                      "public:": {
-                        "the": {
-                          "browser": {
-                            "of": {
-                              "the": {
-                                "visitors": {
-                                  "receives": {
-                                    "it.": "The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Log": {
-    "out": "Log out",
-    "In": "Log In",
-    "in": "Log in",
-    "file": "Log file",
-    "lines": "Log lines"
-  },
-  "Check": {
-    "your": {
-      "email": "Check your email"
-    }
-  },
-  "My": {
-    "account": "My account"
-  },
-  "Illustration": "Illustration",
-  "Tell": {
-    "me": {
-      "your": {
-        "password": "Tell me your password"
-      }
-    }
-  },
-  "Confirm": {
-    "Password": "Confirm Password",
-    "new": {
-      "password": "Confirm new password"
-    },
-    "your": {
-      "email": "Confirm your email"
-    },
-    "my": {
-      "email": "Confirm my email"
-    },
-    "the": {
-      "email": "Confirm the email"
-    }
-  },
-  "I": {
-    "agree": {
-      "to": {
-        "the": {
-          "terms": {
-            "of": {
-              "use": {
-                "and": {
-                  "the": {
-                    "privacy": {
-                      "policy.": "I agree to the terms of use and the privacy policy."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "already": {
-      "confirmed,": {
-        "log": {
-          "in": "I already confirmed, log in"
-        }
-      }
-    },
+  "{{address}}": {
     "did": {
       "not": {
-        "ask": {
-          "for": {
-            "this:": {
-              "cancel": {
-                "the": {
-                  "link": "I did not ask for this: cancel the link"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Please": {
-    "wait...": "Please wait..."
-  },
-  "Register": "Register",
-  "Forgot": {
-    "your": {
-      "password?": "Forgot your password?"
-    }
-  },
-  "Didn't": {
-    "get": {
-      "the": {
-        "confirmation": {
-          "email?": "Didn't get the confirmation email?"
-        }
-      }
-    }
-  },
-  "Login": {
-    "successful!": "Login successful!",
-    "session": {
-      "only": {
-        "over": {
-          "HTTPS": "Login session only over HTTPS"
-        }
-      }
-    },
-    "keys": "Login keys"
-  },
-  "Your": {
-    "account": {
-      "does": {
-        "not": {
-          "have": {
-            "access": {
-              "to": {
-                "this": {
-                  "page.": "Your account does not have access to this page."
-                }
-              }
-            }
-          }
-        }
-      },
-      "password": "Your account password"
-    },
-    "email": "Your email",
-    "password": {
-      "has": {
-        "been": {
-          "successfully": {
-            "changed!": "Your password has been successfully changed!"
-          }
-        }
-      }
-    },
-    "session": {
-      "has": {
-        "expired.": {
-          "Please": {
-            "log": {
-              "in": {
-                "again.": "Your session has expired. Please log in again."
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Waiting": {
-    "for": {
-      "the": {
-        "disk": "Waiting for the disk"
-      }
-    }
-  },
-  "Coming": {
-    "soon": "Coming soon"
-  },
-  "Continue": {
-    "with": "Continue with"
-  },
-  "Doesn't": {
-    "have": {
-      "an": {
-        "account?": "Doesn't have an account?"
-      }
-    }
-  },
-  "Already": {
-    "have": {
-      "an": {
-        "account?": "Already have an account?"
-      }
-    }
-  },
-  "Sign": {
-    "up": "Sign up"
-  },
-  "Password": {
-    "is": {
-      "required.": "Password is required.",
-      "too": {
-        "weak:": {
-          "make": {
-            "it": {
-              "longer": {
-                "or": {
-                  "mix": {
-                    "upper": {
-                      "and": {
-                        "lower": {
-                          "case": {
-                            "letters,": {
-                              "numbers": {
-                                "and": {
-                                  "symbols.": "Password is too weak: make it longer or mix upper and lower case letters, numbers and symbols."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "must": {
-      "be": {
-        "at": {
-          "least": {
-            "{{count}}": {
-              "characters": {
-                "long._one": "Password must be at least {{count}} character long.",
-                "long._other": "Password must be at least {{count}} characters long."
-              }
-            }
-          }
-        }
-      }
-    },
-    "cannot": {
-      "be": {
-        "longer": {
-          "than": {
-            "{{count}}": {
-              "characters._one": "Password cannot be longer than {{count}} character.",
-              "characters._other": "Password cannot be longer than {{count}} characters."
-            }
-          }
-        }
-      }
-    }
-  },
-  "Passwords": {
-    "do": {
-      "not": {
-        "match.": "Passwords do not match."
-      }
-    }
-  },
-  "For": {
-    "your": {
-      "safety,": {
-        "every": {
-          "session": {
-            "of": {
-              "your": {
-                "account": {
-                  "was": {
-                    "closed;": {
-                      "log": {
-                        "in": {
-                          "again": {
-                            "on": {
-                              "each": {
-                                "device.": "For your safety, every session of your account was closed; log in again on each device."
-                              }
-                            }
+        "answer": {
+          "when": {
+            "this": {
+              "page": {
+                "opened,": {
+                  "so": {
+                    "the": {
+                      "front": {
+                        "stays": {
+                          "on": {
+                            "{{current}}.": "{{address}} did not answer when this page opened, so the front stays on {{current}}."
                           }
                         }
                       }
@@ -1800,52 +30,127 @@
       }
     }
   },
-  "It": {
-    "works": {
-      "until": {
-        "{{date}}.": "It works until {{date}}."
+  "{{age}}": {
+    "years": {
+      "old": "{{age}} years old"
+    }
+  },
+  "{{amount}}": {
+    "in": {
+      "the": {
+        "list": "{{amount}} in the list"
+      }
+    }
+  },
+  "{{count}}": {
+    "accounts": {
+      "found_one": "{{count}} account found",
+      "found_other": "{{count}} accounts found"
+    },
+    "in": {
+      "30": {
+        "days_one": "{{count}} in 30 days",
+        "days_other": "{{count}} in 30 days"
+      }
+    },
+    "movies_one": "{{count}} movie",
+    "movies_other": "{{count}} movies",
+    "processes_one": "{{count}} process",
+    "processes_other": "{{count}} processes",
+    "results": {
+      "for": {
+        "\"{{query}}\"_one": "{{count}} result for \"{{query}}\"",
+        "\"{{query}}\"_other": "{{count}} results for \"{{query}}\""
+      }
+    },
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes"
+  },
+  "{{name}}": {
+    "no": {
+      "longer": {
+        "has": {
+          "an": {
+            "override:": {
+              "the": {
+                "environment": {
+                  "counts": {
+                    "again.": "{{name}} no longer has an override: the environment counts again."
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "was": {
-      "over": {
-        "already.": "It was over already."
+      "saved:": {
+        "it": {
+          "counts": {
+            "from": {
+              "the": {
+                "next": {
+                  "request.": "{{name}} was saved: it counts from the next request."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "{{speed}}/s": {
+    "({{total}}": {
+      "in": {
+        "all)": "{{speed}}/s ({{total}} in all)"
+      }
+    }
+  },
+  "{{time}}": {
+    "in": {
+      "all": "{{time}} in all"
+    }
+  },
+  "{{used}}": {
+    "in": {
+      "use,": {
+        "no": {
+          "limit": "{{used}} in use, no limit"
+        }
+      }
+    },
+    "of": {
+      "{{total}}": "{{used}} of {{total}}"
+    }
+  },
+  "{{value}}": {
+    "CPUs": "{{value}} CPUs"
+  },
+  "9p": {
+    "is": {
+      "a": {
+        "Windows": {
+          "folder": {
+            "mounted": {
+              "by": {
+                "WSL:": {
+                  "it": {
+                    "is": {
+                      "much": {
+                        "slower.": "9p is a Windows folder mounted by WSL: it is much slower."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
   "A": {
-    "regular": {
-      "expression": {
-        "that": {
-          "starts": {
-            "with": {
-              "^": {
-                "and": {
-                  "ends": {
-                    "with": {
-                      "$": {
-                        "(without": {
-                          "delimiters),": {
-                            "or": {
-                              "*": {
-                                "for": {
-                                  "any": {
-                                    "origin.": "A regular expression that starts with ^ and ends with $ (without delimiters), or * for any origin."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "DSN": {
       "like": {
         "scheme://user:password@host:port.": "A DSN like scheme://user:password@host:port."
@@ -1910,6 +215,39 @@
         }
       }
     },
+    "regular": {
+      "expression": {
+        "that": {
+          "starts": {
+            "with": {
+              "^": {
+                "and": {
+                  "ends": {
+                    "with": {
+                      "$": {
+                        "(without": {
+                          "delimiters),": {
+                            "or": {
+                              "*": {
+                                "for": {
+                                  "any": {
+                                    "origin.": "A regular expression that starts with ^ and ends with $ (without delimiters), or * for any origin."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "secret": {
       "of": {
         "the": {
@@ -1930,7 +268,1055 @@
       }
     }
   },
+  "About": {
+    "the": {
+      "movie": "About the movie"
+    }
+  },
+  "Access": {
+    "denied": "Access denied",
+    "token": {
+      "valid": {
+        "until": "Access token valid until"
+      }
+    }
+  },
+  "Account": {
+    "blocked": "Account blocked",
+    "deleted": "Account deleted",
+    "details": "Account details",
+    "id": "Account id",
+    "role": "Account role",
+    "unblocked": "Account unblocked"
+  },
+  "Accounts": "Accounts",
+  "Action": "Action",
+  "Actions": "Actions",
+  "Active": {
+    "password": {
+      "reset": {
+        "requests": "Active password reset requests"
+      }
+    }
+  },
+  "Add": "Add",
+  "Added": {
+    "images": "Added images"
+  },
+  "Address": {
+    "of": {
+      "the": {
+        "API": "Address of the API",
+        "database": "Address of the database",
+        "site": "Address of the site"
+      }
+    }
+  },
+  "Administration": "Administration",
+  "Administrator": "Administrator",
+  "Affected": {
+    "account": "Affected account"
+  },
+  "aged": {
+    "{{age}}": "aged {{age}}"
+  },
+  "All": {
+    "actions": "All actions",
+    "levels": "All levels",
+    "roles": "All roles",
+    "videos": "All videos"
+  },
+  "Allowed": {
+    "connections": "Allowed connections",
+    "images": "Allowed images",
+    "players": {
+      "and": {
+        "frames": "Allowed players and frames"
+      }
+    }
+  },
+  "Already": {
+    "have": {
+      "an": {
+        "account?": "Already have an account?"
+      }
+    }
+  },
+  "Also": {
+    "known": {
+      "as": "Also known as"
+    },
+    "mounted": {
+      "on": {
+        "{{folders}}": "Also mounted on {{folders}}"
+      }
+    }
+  },
+  "An": {
+    "address": {
+      "with": {
+        "http://": {
+          "or": {
+            "https://": {
+              "—": {
+                "{hostname}": {
+                  "is": {
+                    "the": {
+                      "host": {
+                        "the": {
+                          "page": {
+                            "was": {
+                              "opened": {
+                                "on.": "An address with http:// or https:// — {hostname} is the host the page was opened on."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Anime": {
+    "characters": "Anime characters"
+  },
+  "Answered": {
+    "HTTP": {
+      "{{status}}": "Answered HTTP {{status}}"
+    }
+  },
+  "Answering": "Answering",
+  "Any": {
+    "block": {
+      "status": "Any block status"
+    },
+    "email": {
+      "status": "Any email status"
+    }
+  },
+  "API": {
+    "documentation": "API documentation",
+    "offline": "API offline",
+    "online": "API online"
+  },
+  "Application": "Application",
+  "Applies": {
+    "to": {
+      "the": {
+        "requests": {
+          "of": {
+            "the": {
+              "API;": {
+                "the": {
+                  "console": {
+                    "commands": {
+                      "use": {
+                        "the": {
+                          "level": {
+                            "of": {
+                              "the": {
+                                "environment.": "Applies to the requests of the API; the console commands use the level of the environment."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Apply": "Apply",
+  "Architecture": "Architecture",
+  "As": {
+    "an": {
+      "administrator,": {
+        "you": {
+          "can": {
+            "look": {
+              "up": {
+                "the": {
+                  "requests": {
+                    "of": {
+                      "any": {
+                        "account": {
+                          "by": {
+                            "its": {
+                              "id.": "As an administrator, you can look up the requests of any account by its id."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Ask": {
+    "for": {
+      "a": {
+        "new": {
+          "link": "Ask for a new link"
+        }
+      }
+    }
+  },
+  "Audit": {
+    "log": "Audit log"
+  },
+  "Automatic": {
+    "refresh": "Automatic refresh"
+  },
+  "Back": {
+    "to": {
+      "login": "Back to login",
+      "the": {
+        "accounts": "Back to the accounts",
+        "environment": "Back to the environment"
+      }
+    }
+  },
+  "Backdrops": "Backdrops",
+  "Backend": {
+    "on": {
+      "GitHub": "Backend on GitHub"
+    }
+  },
+  "Based": {
+    "on": {
+      "the": {
+        "novel": {
+          "by": "Based on the novel by"
+        }
+      }
+    }
+  },
+  "Block": {
+    "date": "Block date",
+    "reason": "Block reason",
+    "status": "Block status",
+    "the": {
+      "account": "Block the account"
+    }
+  },
+  "Blocked": "Blocked",
+  "Born": "Born",
+  "Box": {
+    "office": "Box office"
+  },
+  "Browser": "Browser",
+  "Budget": "Budget",
+  "Bug": {
+    "fixes": {
+      "until": "Bug fixes until"
+    }
+  },
+  "Bundles": {
+    "({{total}})": "Bundles ({{total}})"
+  },
+  "Cached": {
+    "scripts": "Cached scripts"
+  },
+  "Cancel": "Cancel",
+  "Cast": "Cast",
+  "Change": {
+    "it": {
+      "here": "Change it here"
+    },
+    "password": "Change password",
+    "role": "Change role"
+  },
+  "Changed": {
+    "here": "Changed here",
+    "only": {
+      "on": {
+        "the": {
+          "server:": {
+            "the": {
+              ".env": {
+                "files,": {
+                  "the": {
+                    "vault": {
+                      "or": {
+                        "the": {
+                          "variables": {
+                            "of": {
+                              "the": {
+                                "server.": "Changed only on the server: the .env files, the vault or the variables of the server."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Characters": {
+    "of": {
+      "the": {
+        "screens": "Characters of the screens"
+      }
+    }
+  },
+  "Check": {
+    "your": {
+      "email": "Check your email"
+    }
+  },
+  "Checked": {
+    "on": {
+      "the": {
+        "spot:": {
+          "SELECT": {
+            "1": {
+              "on": {
+                "the": {
+                  "database,": {
+                    "GET": {
+                      "/3/authentication": {
+                        "on": {
+                          "TMDB": {
+                            "(up": {
+                              "to": {
+                                "5": {
+                                  "s)": {
+                                    "and": {
+                                      "the": {
+                                        "greeting": {
+                                          "and": {
+                                            "login": {
+                                              "of": {
+                                                "the": {
+                                                  "email": {
+                                                    "server,": {
+                                                      "without": {
+                                                        "sending": {
+                                                          "anything.": "Checked on the spot: SELECT 1 on the database, GET /3/authentication on TMDB (up to 5 s) and the greeting and login of the email server, without sending anything."
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Checking": {
+    "the": {
+      "API...": "Checking the API...",
+      "link...": "Checking the link..."
+    },
+    "your": {
+      "session…": "Checking your session…"
+    }
+  },
+  "Choose": {
+    "a": {
+      ".zip": {
+        "with": {
+          "images:": {
+            "it": {
+              "is": {
+                "unpacked": {
+                  "on": {
+                    "the": {
+                      "machine": {
+                        "that": {
+                          "runs": {
+                            "the": {
+                              "API,": {
+                                "and": {
+                                  "they": {
+                                    "show": {
+                                      "up": {
+                                        "at": {
+                                          "random": {
+                                            "on": {
+                                              "the": {
+                                                "pages": {
+                                                  "without": {
+                                                    "movies": {
+                                                      "(account,": {
+                                                        "administration,": {
+                                                          "settings,": {
+                                                            "login).": "Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on the pages without movies (account, administration, settings, login)."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Cinematography": "Cinematography",
+  "Click": {
+    "anywhere": {
+      "to": {
+        "hear": {
+          "it": "Click anywhere to hear it"
+        }
+      }
+    }
+  },
+  "Clips": "Clips",
+  "Close": "Close",
+  "Coming": {
+    "soon": "Coming soon"
+  },
+  "Confirm": {
+    "my": {
+      "email": "Confirm my email"
+    },
+    "new": {
+      "password": "Confirm new password"
+    },
+    "Password": "Confirm Password",
+    "the": {
+      "email": "Confirm the email"
+    },
+    "your": {
+      "email": "Confirm your email"
+    }
+  },
+  "Confirmation": {
+    "email": {
+      "sent": {
+        "again": "Confirmation email sent again"
+      }
+    }
+  },
+  "Confirmed": "Confirmed",
+  "Confirming...": "Confirming...",
+  "Console": {
+    "(server)": "Console (server)"
+  },
+  "Container": "Container",
+  "Continue": {
+    "with": "Continue with"
+  },
+  "Could": {
+    "not": {
+      "reach": {
+        "the": {
+          "server.": {
+            "Check": {
+              "your": {
+                "connection": {
+                  "and": {
+                    "try": {
+                      "again.": "Could not reach the server. Check your connection and try again."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "refresh:": {
+        "these": {
+          "are": {
+            "the": {
+              "last": {
+                "numbers": {
+                  "read": "Could not refresh: these are the last numbers read"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Country": {
+    "of": {
+      "origin": "Country of origin"
+    }
+  },
+  "CPU": {
+    "and": {
+      "memory": {
+        "are": {
+          "the": {
+            "share": {
+              "of": {
+                "the": {
+                  "whole": {
+                    "machine.": "CPU and memory are the share of the whole machine."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "limit": "CPU limit",
+    "now": "CPU now"
+  },
+  "CPUs": "CPUs",
+  "Created": {
+    "in": {
+      "7": {
+        "days": "Created in 7 days"
+      }
+    },
+    "on": "Created on"
+  },
+  "Credits": "Credits",
+  "Damaged": {
+    "files": "Damaged files"
+  },
+  "Data": {
+    "received": "Data received",
+    "sent": "Data sent"
+  },
+  "Database": "Database",
+  "Dead": "Dead",
+  "Default": {
+    "of": {
+      "the": {
+        "configuration": "Default of the configuration"
+      }
+    }
+  },
+  "Defined": {
+    "in": {
+      "the": {
+        ".env": {
+          "files": {
+            "or": {
+              "in": {
+                "the": {
+                  "vault,": {
+                    "but": {
+                      "unknown": {
+                        "to": {
+                          "the": {
+                            "panel:": {
+                              "shown": {
+                                "for": {
+                                  "checking,": {
+                                    "read-only": {
+                                      "and": {
+                                        "with": {
+                                          "the": {
+                                            "value": {
+                                              "hidden,": {
+                                                "as": {
+                                                  "they": {
+                                                    "may": {
+                                                      "be": {
+                                                        "secrets.": "Defined in the .env files or in the vault, but unknown to the panel: shown for checking, read-only and with the value hidden, as they may be secrets."
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Delete": {
+    "{{email}}?": "Delete {{email}}?",
+    "the": {
+      "account": "Delete the account"
+    }
+  },
+  "Dependencies": "Dependencies",
+  "Detail": {
+    "of": {
+      "the": {
+        "logs": "Detail of the logs"
+      }
+    }
+  },
+  "Developer": "Developer",
+  "Didn't": {
+    "get": {
+      "the": {
+        "confirmation": {
+          "email?": "Didn't get the confirmation email?"
+        }
+      }
+    }
+  },
+  "Died": "Died",
+  "Dimensions": "Dimensions",
+  "Directed": {
+    "by": "Directed by"
+  },
+  "Disabled": "Disabled",
+  "Disks": "Disks",
+  "Doesn't": {
+    "have": {
+      "an": {
+        "account?": "Doesn't have an account?"
+      }
+    }
+  },
+  "Done": {
+    "by": "Done by"
+  },
+  "Done:": {
+    "the": {
+      "link": {
+        "no": {
+          "longer": {
+            "works.": {
+              "Your": {
+                "password": {
+                  "was": {
+                    "not": {
+                      "changed.": "Done: the link no longer works. Your password was not changed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Down": "Down",
+  "Download": {
+    "original": "Download original",
+    "this": {
+      "size": "Download this size"
+    }
+  },
+  "Each": {
+    "browser": {
+      "where": {
+        "the": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "Ending": {
+                    "a": {
+                      "session": {
+                        "logs": {
+                          "that": {
+                            "browser": {
+                              "out": {
+                                "at": {
+                                  "once.": "Each browser where the account is logged in. Ending a session logs that browser out at once."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Edited": {
+    "by": "Edited by"
+  },
+  "Email": {
+    "address": "Email address",
+    "confirmation": "Email confirmation",
+    "confirmed": "Email confirmed",
+    "confirmed!": {
+      "Your": {
+        "account": {
+          "is": {
+            "ready.": "Email confirmed! Your account is ready."
+          }
+        }
+      }
+    },
+    "is": {
+      "required.": "Email is required."
+    },
+    "or": {
+      "id": "Email or id"
+    },
+    "server": "Email server"
+  },
+  "Emails": {
+    "go": {
+      "through": "Emails go through"
+    }
+  },
+  "Enabled": "Enabled",
+  "End": {
+    "all": {
+      "sessions": "End all sessions"
+    },
+    "it": "End it"
+  },
+  "Environment": "Environment",
+  "episodes": "episodes",
+  "Error": {
+    "reports": {
+      "(Sentry)": "Error reports (Sentry)",
+      "of": {
+        "the": {
+          "front": {
+            "(Sentry)": "Error reports of the front (Sentry)"
+          }
+        }
+      }
+    }
+  },
+  "Every": {
+    "5": {
+      "s": {
+        "for": {
+          "the": {
+            "server": {
+              "and": {
+                "the": {
+                  "processes,": {
+                    "every": {
+                      "30": {
+                        "s": {
+                          "for": {
+                            "the": {
+                              "dependencies.": "Every 5 s for the server and the processes, every 30 s for the dependencies."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "character": {
+      "was": {
+        "removed.": "Every character was removed."
+      }
+    }
+  },
+  "Executed:": {
+    "{{executed}}": "Executed: {{executed}}"
+  },
+  "Expires": {
+    "at": "Expires at"
+  },
+  "Extension": "Extension",
+  "Extensions": {
+    "({{total}})": "Extensions ({{total}})"
+  },
+  "File": {
+    "of": {
+      "the": {
+        "private": {
+          "key": "File of the private key"
+        },
+        "public": {
+          "key": "File of the public key"
+        }
+      }
+    },
+    "size": "File size",
+    "type": "File type",
+    "with": {
+      "the": {
+        "images": {
+          "(.zip)": "File with the images (.zip)"
+        }
+      }
+    }
+  },
+  "Find": {
+    "a": {
+      "process": "Find a process"
+    }
+  },
+  "fingerprint": {
+    "{{fingerprint}}": "fingerprint {{fingerprint}}"
+  },
+  "Fingerprint": {
+    "of": {
+      "the": {
+        "public": {
+          "key": {
+            "(SHA-256)": "Fingerprint of the public key (SHA-256)"
+          }
+        }
+      }
+    }
+  },
+  "For": {
+    "your": {
+      "safety,": {
+        "every": {
+          "session": {
+            "of": {
+              "your": {
+                "account": {
+                  "was": {
+                    "closed;": {
+                      "log": {
+                        "in": {
+                          "again": {
+                            "on": {
+                              "each": {
+                                "device.": "For your safety, every session of your account was closed; log in again on each device."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Forgot": {
+    "your": {
+      "password?": "Forgot your password?"
+    }
+  },
+  "Former": {
+    "fingerprint": "Former fingerprint",
+    "reason": "Former reason",
+    "role": "Former role",
+    "value": "Former value"
+  },
+  "From:": {
+    "{{origin}}": "From: {{origin}}"
+  },
+  "Front": {
+    "configuration": "Front configuration"
+  },
+  "Frontend": {
+    "on": {
+      "GitHub": "Frontend on GitHub"
+    }
+  },
+  "Generate": {
+    "a": {
+      "new": {
+        "pair": "Generate a new pair"
+      }
+    },
+    "and": {
+      "use": "Generate and use"
+    }
+  },
+  "Go": {
+    "to": {
+      "slide": "Go to slide",
+      "the": {
+        "home": {
+          "page": "Go to the home page"
+        }
+      }
+    }
+  },
+  "Groups": {
+    "of": {
+      "settings": "Groups of settings"
+    }
+  },
+  "Hidden": "Hidden",
+  "Hide": {
+    "filters": "Hide filters",
+    "password": "Hide password"
+  },
+  "History": "History",
+  "Hit": {
+    "rate": "Hit rate"
+  },
+  "Home": "Home",
+  "Hostname": "Hostname",
+  "Hosts": {
+    "of": {
+      "the": {
+        "dev": {
+          "server": "Hosts of the dev server"
+        }
+      }
+    }
+  },
+  "How": {
+    "many": {
+      "lines": "How many lines"
+    },
+    "the": {
+      "API": {
+        "sends": {
+          "email.": "How the API sends email."
+        }
+      }
+    }
+  },
+  "HTTP": {
+    "status": "HTTP status"
+  },
+  "I": {
+    "agree": {
+      "to": {
+        "the": {
+          "terms": {
+            "of": {
+              "use": {
+                "and": {
+                  "the": {
+                    "privacy": {
+                      "policy.": "I agree to the terms of use and the privacy policy."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "already": {
+      "confirmed,": {
+        "log": {
+          "in": "I already confirmed, log in"
+        }
+      }
+    },
+    "did": {
+      "not": {
+        "ask": {
+          "for": {
+            "this:": {
+              "cancel": {
+                "the": {
+                  "link": "I did not ask for this: cancel the link"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Idle": "Idle",
   "If": {
+    "an": {
+      "account": {
+        "uses": {
+          "this": {
+            "email,": {
+              "a": {
+                "new": {
+                  "confirmation": {
+                    "link": {
+                      "is": {
+                        "on": {
+                          "its": {
+                            "way.": "If an account uses this email, a new confirmation link is on its way."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "there": {
       "is": {
         "an": {
@@ -1963,22 +1349,69 @@
           }
         }
       }
+    }
+  },
+  "Ignored": {
+    "files": "Ignored files"
+  },
+  "Illustration": "Illustration",
+  "Images": "Images",
+  "In": {
+    "effect": "In effect",
+    "use": "In use"
+  },
+  "Include": {
+    "adult": {
+      "titles": "Include adult titles"
+    }
+  },
+  "Integrations": "Integrations",
+  "Invalid": {
+    "email": {
+      "format.": "Invalid email format."
+    }
+  },
+  "IP": {
+    "address": "IP address"
+  },
+  "It": {
+    "was": {
+      "over": {
+        "already.": "It was over already."
+      }
     },
-    "an": {
-      "account": {
-        "uses": {
-          "this": {
-            "email,": {
-              "a": {
-                "new": {
-                  "confirmation": {
-                    "link": {
-                      "is": {
-                        "on": {
-                          "its": {
-                            "way.": "If an account uses this email, a new confirmation link is on its way."
-                          }
-                        }
+    "works": {
+      "until": {
+        "{{date}}.": "It works until {{date}}."
+      }
+    }
+  },
+  "Kernel": "Kernel",
+  "Key": {
+    "size": "Key size"
+  },
+  "Known": {
+    "for": "Known for"
+  },
+  "Language": "Language",
+  "Last": {
+    "login": "Last login",
+    "migration": "Last migration",
+    "use": "Last use"
+  },
+  "Latency": "Latency",
+  "Leave": {
+    "it": {
+      "empty": {
+        "if": {
+          "it": {
+            "is": {
+              "the": {
+                "same": {
+                  "as": {
+                    "in": {
+                      "the": {
+                        "environment.": "Leave it empty if it is the same as in the environment."
                       }
                     }
                   }
@@ -1990,16 +1423,159 @@
       }
     }
   },
+  "Lines": {
+    "shown:": {
+      "{{shown}}.": {
+        "Lines": {
+          "read:": {
+            "{{scanned}}.": "Lines shown: {{shown}}. Lines read: {{scanned}}."
+          }
+        }
+      }
+    }
+  },
+  "Load": {
+    "average": {
+      "(1,": {
+        "5": {
+          "and": {
+            "15": {
+              "min)": "Load average (1, 5 and 15 min)"
+            }
+          }
+        }
+      }
+    },
+    "more": "Load more"
+  },
+  "Loaded": {
+    "by": {
+      "Dotenv": "Loaded by Dotenv"
+    }
+  },
+  "Loading...": "Loading...",
+  "Locked": {
+    "out": {
+      "by": {
+        "an": {
+          "admin": "Locked out by an admin"
+        }
+      }
+    }
+  },
+  "Log": {
+    "file": "Log file",
+    "in": "Log in",
+    "In": "Log In",
+    "lines": "Log lines",
+    "out": "Log out"
+  },
+  "Logged": {
+    "in": {
+      "on": "Logged in on",
+      "within": {
+        "7": {
+          "days": "Logged in within 7 days"
+        }
+      }
+    }
+  },
+  "Login": {
+    "keys": "Login keys",
+    "session": {
+      "only": {
+        "over": {
+          "HTTPS": "Login session only over HTTPS"
+        }
+      }
+    },
+    "successful!": "Login successful!"
+  },
+  "Logos": "Logos",
+  "Logs": "Logs",
+  "Look": {
+    "up": "Look up"
+  },
+  "Machine": "Machine",
+  "Main": {
+    "key": {
+      "of": {
+        "the": {
+          "API": "Main key of the API"
+        }
+      }
+    }
+  },
+  "Manual": {
+    "email": {
+      "confirmation": "Manual email confirmation"
+    }
+  },
+  "Measuring…": "Measuring…",
+  "Medium": "Medium",
+  "Memory": {
+    "of": {
+      "the": {
+        "cache": "Memory of the cache",
+        "container": "Memory of the container",
+        "machine": "Memory of the machine"
+      }
+    }
+  },
+  "Menu": "Menu",
+  "Migrations": "Migrations",
+  "Minimum": {
+    "level": "Minimum level"
+  },
+  "More": {
+    "filters": "More filters",
+    "info": "More info"
+  },
+  "Most": {
+    "CPU": {
+      "time": "Most CPU time"
+    },
+    "memory": "Most memory"
+  },
+  "Movie": {
+    "title...": "Movie title..."
+  },
+  "Movies": {
+    "(acting)": "Movies (acting)",
+    "(crew)": "Movies (crew)"
+  },
+  "Music": {
+    "by": "Music by"
+  },
+  "My": {
+    "account": "My account"
+  },
+  "Name": {
+    "and": {
+      "command": "Name and command"
+    }
+  },
+  "Name,": {
+    "PID,": {
+      "user": {
+        "or": {
+          "command": "Name, PID, user or command"
+        }
+      }
+    }
+  },
+  "Network": "Network",
+  "Never": "Never",
   "New": {
-    "password": "New password",
-    "value": "New value",
+    "fingerprint": "New fingerprint",
     "login": {
       "keys": {
         "generated": "New login keys generated",
         "uploaded": "New login keys uploaded"
       }
     },
-    "fingerprint": "New fingerprint",
+    "password": "New password",
+    "value": "New value",
     "vault": {
       "keys": {
         "generated": "New vault keys generated",
@@ -2007,21 +1583,58 @@
       }
     }
   },
-  "Resetting...": "Resetting...",
-  "Reset": {
-    "password": "Reset password"
-  },
-  "Done:": {
-    "the": {
-      "link": {
-        "no": {
-          "longer": {
-            "works.": {
-              "Your": {
-                "password": {
-                  "was": {
-                    "not": {
-                      "changed.": "Done: the link no longer works. Your password was not changed."
+  "Next": "Next",
+  "No": {
+    "account": {
+      "matches": {
+        "these": {
+          "filters.": "No account matches these filters."
+        }
+      }
+    },
+    "active": {
+      "requests": {
+        "for": {
+          "account": {
+            "{{id}}.": "No active requests for account {{id}}."
+          }
+        }
+      }
+    },
+    "answer": {
+      "from": {
+        "this": {
+          "address": "No answer from this address"
+        }
+      }
+    },
+    "biography": {
+      "in": {
+        "this": {
+          "language.": "No biography in this language."
+        }
+      }
+    },
+    "cgroup": {
+      "to": {
+        "read:": {
+          "the": {
+            "API": {
+              "is": {
+                "not": {
+                  "in": {
+                    "a": {
+                      "container,": {
+                        "or": {
+                          "/sys/fs/cgroup": {
+                            "is": {
+                              "not": {
+                                "mounted.": "No cgroup to read: the API is not in a container, or /sys/fs/cgroup is not mounted."
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -2030,61 +1643,101 @@
           }
         }
       }
-    }
-  },
-  "Ask": {
-    "for": {
-      "a": {
-        "new": {
-          "link": "Ask for a new link"
+    },
+    "credits": {
+      "here.": "No credits here."
+    },
+    "disk": {
+      "to": {
+        "show.": "No disk to show."
+      }
+    },
+    "entry": {
+      "matches": {
+        "these": {
+          "filters.": "No entry matches these filters."
         }
       }
-    }
-  },
-  "Validating": {
-    "token…": "Validating token…"
-  },
-  "Back": {
-    "to": {
-      "login": "Back to login",
-      "the": {
-        "accounts": "Back to the accounts",
-        "environment": "Back to the environment"
+    },
+    "images.": "No images.",
+    "limit": "No limit",
+    "line": {
+      "matches": {
+        "these": {
+          "filters.": "No line matches these filters."
+        }
       }
-    }
-  },
-  "Invalid": {
-    "email": {
-      "format.": "Invalid email format."
-    }
-  },
-  "Resend": {
-    "the": {
-      "confirmation": {
-        "email": "Resend the confirmation email"
-      }
-    }
-  },
-  "Confirming...": "Confirming...",
-  "See": {
-    "all": "See all",
-    "it": {
-      "all": {
+    },
+    "log": {
+      "file": {
         "in": {
-          "the": {
-            "audit": {
-              "log": "See it all in the audit log"
-            }
-          }
+          "{{directory}}.": "No log file in {{directory}}."
         }
       }
     },
-    "previous": {
-      "movies": "See previous movies"
+    "longer": {
+      "supported": "No longer supported"
     },
-    "next": {
-      "movies": "See next movies"
+    "movies": {
+      "found.": "No movies found."
+    },
+    "network": {
+      "interface": {
+        "to": {
+          "show.": "No network interface to show."
+        }
+      }
+    },
+    "open": {
+      "session.": "No open session."
+    },
+    "process": {
+      "matches": {
+        "this": {
+          "search.": "No process matches this search."
+        }
+      }
+    },
+    "setting": {
+      "matches": {
+        "this": {
+          "search.": "No setting matches this search."
+        }
+      }
+    },
+    "swap.": "No swap.",
+    "videos": {
+      "in": {
+        "this": {
+          "language.": "No videos in this language."
+        }
+      }
     }
+  },
+  "None": {
+    "(default": {
+      "values)": "None (default values)"
+    },
+    "ran": {
+      "yet": "None ran yet"
+    }
+  },
+  "None.": "None.",
+  "Not": {
+    "blocked": "Not blocked",
+    "checked": "Not checked",
+    "confirmed": {
+      "yet": "Not confirmed yet"
+    },
+    "defined": {
+      "in": {
+        "the": {
+          "environment.": "Not defined in the environment."
+        }
+      }
+    },
+    "found.": "Not found.",
+    "installed": "Not installed"
   },
   "Nothing": {
     "here": {
@@ -2105,108 +1758,75 @@
       }
     }
   },
-  "Loading...": "Loading...",
-  "Load": {
-    "more": "Load more",
-    "average": {
-      "(1,": {
-        "5": {
-          "and": {
-            "15": {
-              "min)": "Load average (1, 5 and 15 min)"
+  "Now": {
+    "Playing": "Now Playing"
+  },
+  "NOW": {
+    "PLAYING": "NOW PLAYING"
+  },
+  "of": {
+    "{{pid}}": "of {{pid}}"
+  },
+  "Of": {
+    "the": {
+      "affected": {
+        "account,": {
+          "or": {
+            "of": {
+              "who": {
+                "did": {
+                  "it": "Of the affected account, or of who did it"
+                }
+              }
             }
           }
         }
       }
     }
   },
-  "View": {
-    "Details": "View Details"
+  "Off": {
+    "(false)": "Off (false)"
   },
-  "NOW": {
-    "PLAYING": "NOW PLAYING"
+  "Official": {
+    "site": "Official site",
+    "video": "Official video"
   },
-  "Turn": {
-    "sound": {
-      "on": "Turn sound on",
-      "off": "Turn sound off"
+  "On": {
+    "(true)": "On (true)",
+    "or": {
+      "off.": "On or off."
     }
   },
-  "Watch": {
-    "trailer": "Watch trailer"
-  },
-  "More": {
-    "info": "More info",
-    "filters": "More filters"
-  },
-  "Home": "Home",
-  "Trending": {
-    "Now": "Trending Now",
-    "period": "Trending period",
-    "movies": "Trending movies"
-  },
-  "Popular": "Popular",
-  "Top": {
-    "Rated": "Top Rated",
-    "10": {
-      "this": {
-        "week": "Top 10 this week"
-      }
-    }
-  },
-  "Now": {
-    "Playing": "Now Playing"
-  },
-  "Show": {
-    "more": {
-      "images": "Show more images"
-    },
-    "less": "Show less",
-    "password": "Show password",
-    "everything": "Show everything"
-  },
-  "Previous": "Previous",
-  "Next": "Next",
-  "Size": "Size",
-  "Re-encode": {
-    "JPEG": {
-      "quality": "Re-encode JPEG quality"
-    }
-  },
-  "Quality": "Quality",
-  "Only": {
-    "JPEG": {
-      "images": {
-        "are": {
-          "re-encoded.": "Only JPEG images are re-encoded."
+  "One": {
+    "address": {
+      "at": {
+        "a": {
+          "time,": {
+            "like": {
+              "https://example.com.": "One address at a time, like https://example.com."
+            }
+          }
         }
       }
     },
-    "images": {
-      "in": {
-        "my": {
-          "language": "Only images in my language"
-        }
-      }
-    },
-    "on": {
-      "the": {
-        "server": "Only on the server"
-      }
-    },
-    "what": {
-      "I": {
-        "changed": "Only what I changed"
-      }
-    },
-    "who": {
-      "can": {
-        "manage": {
-          "this": {
-            "account": {
-              "sees": {
-                "its": {
-                  "sessions.": "Only who can manage this account sees its sessions."
+    "host": {
+      "at": {
+        "a": {
+          "time:": {
+            ".example.com": {
+              "covers": {
+                "the": {
+                  "subdomains,": {
+                    "and": {
+                      "*": {
+                        "is": {
+                          "any": {
+                            "host.": "One host at a time: .example.com covers the subdomains, and * is any host."
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -2214,11 +1834,30 @@
         }
       }
     },
-    "those": {
-      "of": {
-        "the": {
-          "API": "Only those of the API"
+    "of": {
+      "the": {
+        "options.": "One of the options."
+      }
+    }
+  },
+  "Only": {
+    "images": {
+      "in": {
+        "my": {
+          "language": "Only images in my language"
         }
+      }
+    },
+    "JPEG": {
+      "images": {
+        "are": {
+          "re-encoded.": "Only JPEG images are re-encoded."
+        }
+      }
+    },
+    "on": {
+      "the": {
+        "server": "Only on the server"
       }
     },
     "the": {
@@ -2269,39 +1908,68 @@
           }
         }
       }
-    }
-  },
-  "Dimensions": "Dimensions",
-  "File": {
-    "type": "File type",
-    "size": "File size",
-    "of": {
-      "the": {
-        "private": {
-          "key": "File of the private key"
-        },
-        "public": {
-          "key": "File of the public key"
+    },
+    "those": {
+      "of": {
+        "the": {
+          "API": "Only those of the API"
         }
       }
     },
-    "with": {
-      "the": {
-        "images": {
-          "(.zip)": "File with the images (.zip)"
+    "what": {
+      "I": {
+        "changed": "Only what I changed"
+      }
+    },
+    "who": {
+      "can": {
+        "manage": {
+          "this": {
+            "account": {
+              "sees": {
+                "its": {
+                  "sessions.": "Only who can manage this account sees its sessions."
+                }
+              }
+            }
+          }
         }
       }
     }
   },
-  "Extension": "Extension",
-  "Language": "Language",
-  "Download": {
-    "this": {
-      "size": "Download this size"
-    },
-    "original": "Download original"
+  "OPcache": {
+    "is": {
+      "installed": {
+        "but": {
+          "off": {
+            "(opcache.enable,": {
+              "or": {
+                "opcache.enable_cli": {
+                  "in": {
+                    "a": {
+                      "server": {
+                        "that": {
+                          "runs": {
+                            "on": {
+                              "the": {
+                                "CLI).": "OPcache is installed but off (opcache.enable, or opcache.enable_cli in a server that runs on the CLI)."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "Open": {
+    "connections": "Open connections",
     "on": {
       "the": {
         "image": {
@@ -2309,41 +1977,74 @@
         }
       }
     },
-    "connections": "Open connections",
     "sessions": "Open sessions"
   },
-  "Directed": {
-    "by": "Directed by"
+  "Operating": {
+    "system": "Operating system"
   },
-  "Screenplay": "Screenplay",
-  "Written": {
-    "by": "Written by"
+  "Original": {
+    "language": "Original language"
   },
-  "Story": {
-    "by": "Story by"
-  },
-  "Based": {
-    "on": {
+  "Other": {
+    "admins": {
+      "read": {
+        "it;": {
+          "it": {
+            "stays": {
+              "in": {
+                "the": {
+                  "audit": {
+                    "log.": "Other admins read it; it stays in the audit log."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "origins": {
       "the": {
-        "novel": {
-          "by": "Based on the novel by"
+        "front": {
+          "can": {
+            "call,": {
+              "besides": {
+                "the": {
+                  "API.": "Other origins the front can call, besides the API."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "variables": {
+      "of": {
+        "the": {
+          "environment": "Other variables of the environment"
         }
       }
     }
   },
-  "Produced": {
-    "by": "Produced by"
+  "Override": {
+    "no": {
+      "longer": {
+        "opens": "Override no longer opens"
+      }
+    }
   },
-  "Music": {
-    "by": "Music by"
+  "Owner": "Owner",
+  "Page": {
+    "{{page}}": {
+      "of": {
+        "{{total}}": "Page {{page}} of {{total}}"
+      }
+    },
+    "not": {
+      "found": "Page not found"
+    }
   },
-  "Cinematography": "Cinematography",
-  "Edited": {
-    "by": "Edited by"
-  },
-  "Backdrops": "Backdrops",
-  "Posters": "Posters",
-  "Logos": "Logos",
+  "Pagination": "Pagination",
   "Part": {
     "of": {
       "the": {
@@ -2358,7 +2059,154 @@
       }
     }
   },
-  "Status": "Status",
+  "Passphrase": {
+    "of": {
+      "the": {
+        "login": {
+          "key": "Passphrase of the login key"
+        },
+        "private": {
+          "key": "Passphrase of the private key"
+        }
+      }
+    }
+  },
+  "Password": {
+    "cannot": {
+      "be": {
+        "longer": {
+          "than": {
+            "{{count}}": {
+              "characters._one": "Password cannot be longer than {{count}} character.",
+              "characters._other": "Password cannot be longer than {{count}} characters."
+            }
+          }
+        }
+      }
+    },
+    "is": {
+      "required.": "Password is required.",
+      "too": {
+        "weak:": {
+          "make": {
+            "it": {
+              "longer": {
+                "or": {
+                  "mix": {
+                    "upper": {
+                      "and": {
+                        "lower": {
+                          "case": {
+                            "letters,": {
+                              "numbers": {
+                                "and": {
+                                  "symbols.": "Password is too weak: make it longer or mix upper and lower case letters, numbers and symbols."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "must": {
+      "be": {
+        "at": {
+          "least": {
+            "{{count}}": {
+              "characters": {
+                "long._one": "Password must be at least {{count}} character long.",
+                "long._other": "Password must be at least {{count}} characters long."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Passwords": {
+    "do": {
+      "not": {
+        "match.": "Passwords do not match."
+      }
+    }
+  },
+  "Pending:": {
+    "{{pending}}": "Pending: {{pending}}"
+  },
+  "Photos": "Photos",
+  "PHP": {
+    "and": {
+      "Symfony": "PHP and Symfony"
+    }
+  },
+  "PID": {
+    "order": "PID order"
+  },
+  "Place": {
+    "of": {
+      "birth": "Place of birth"
+    }
+  },
+  "Please": {
+    "wait...": "Please wait..."
+  },
+  "Popular": "Popular",
+  "Posters": "Posters",
+  "Previous": "Previous",
+  "Private": {
+    "login": {
+      "key": "Private login key"
+    }
+  },
+  "Process": {
+    "count": "Process count"
+  },
+  "Processes": "Processes",
+  "Processor": "Processor",
+  "Produced": {
+    "by": "Produced by"
+  },
+  "Production": {
+    "countries": "Production countries"
+  },
+  "Public": {
+    "login": {
+      "key": "Public login key"
+    }
+  },
+  "Quality": "Quality",
+  "Re-encode": {
+    "JPEG": {
+      "quality": "Re-encode JPEG quality"
+    }
+  },
+  "Read": {
+    "at": {
+      "{{time}}": "Read at {{time}}"
+    },
+    "the": {
+      "full": {
+        "biography": "Read the full biography"
+      }
+    }
+  },
+  "Recommended": {
+    "for": {
+      "you": "Recommended for you"
+    }
+  },
+  "Refresh": {
+    "now": "Refresh now"
+  },
+  "Register": "Register",
   "Release": {
     "date": "Release date",
     "region": {
@@ -2367,100 +2215,1625 @@
       }
     }
   },
-  "Runtime": "Runtime",
-  "Original": {
-    "language": "Original language"
-  },
-  "Spoken": {
-    "languages": "Spoken languages"
-  },
-  "Production": {
-    "countries": "Production countries"
-  },
-  "Country": {
-    "of": {
-      "origin": "Country of origin"
-    }
-  },
-  "Budget": "Budget",
-  "Box": {
-    "office": "Box office"
-  },
-  "Votes": "Votes",
-  "{{count}}": {
-    "votes_one": "{{count}} vote",
-    "votes_other": "{{count}} votes",
-    "movies_one": "{{count}} movie",
-    "movies_other": "{{count}} movies",
-    "results": {
-      "for": {
-        "\"{{query}}\"_one": "{{count}} result for \"{{query}}\"",
-        "\"{{query}}\"_other": "{{count}} results for \"{{query}}\""
-      }
-    },
-    "accounts": {
-      "found_one": "{{count}} account found",
-      "found_other": "{{count}} accounts found"
-    },
-    "processes_one": "{{count}} process",
-    "processes_other": "{{count}} processes",
-    "in": {
-      "30": {
-        "days": "{{count}} in 30 days"
-      }
-    }
-  },
-  "Official": {
-    "site": "Official site",
-    "video": "Official video"
-  },
-  "Today": "Today",
-  "Trailers": "Trailers",
-  "Teasers": "Teasers",
-  "Clips": "Clips",
-  "All": {
-    "videos": "All videos",
-    "actions": "All actions",
-    "roles": "All roles",
-    "levels": "All levels"
-  },
-  "About": {
+  "Reload": {
     "the": {
-      "movie": "About the movie"
+      "page": "Reload the page"
     }
   },
-  "Cast": "Cast",
-  "Videos": "Videos",
-  "Images": "Images",
-  "Recommended": {
-    "for": {
-      "you": "Recommended for you"
+  "Reloading": {
+    "it": {
+      "usually": {
+        "solves": {
+          "the": {
+            "problem.": "Reloading it usually solves the problem."
+          }
+        }
+      }
     }
   },
-  "Similar": {
-    "movies": "Similar movies"
+  "Remove": {
+    "every": {
+      "image": "Remove every image"
+    }
   },
+  "Removed": {
+    "images": "Removed images",
+    "the": {
+      "characters": {
+        "of": {
+          "the": {
+            "screens": "Removed the characters of the screens"
+          }
+        }
+      }
+    }
+  },
+  "Repeated": {
+    "images": "Repeated images"
+  },
+  "Requested": {
+    "at": "Requested at",
+    "on": {
+      "{{requested}},": {
+        "valid": {
+          "until": {
+            "{{expires}}": "Requested on {{requested}}, valid until {{expires}}"
+          }
+        }
+      }
+    }
+  },
+  "Resend": {
+    "the": {
+      "confirmation": {
+        "email": "Resend the confirmation email"
+      }
+    }
+  },
+  "Reset": {
+    "password": "Reset password"
+  },
+  "Resetting...": "Resetting...",
+  "Resident": {
+    "memory": "Resident memory"
+  },
+  "Results": "Results",
+  "Role": {
+    "changed": "Role changed"
+  },
+  "Running": "Running",
+  "Runtime": "Runtime",
+  "Save": "Save",
+  "Saved": {
+    "images": "Saved images",
+    "in": {
+      "this": {
+        "panel": {
+          "on": {
+            "{{date}}": {
+              "by": {
+                "{{who}}.": "Saved in this panel on {{date}} by {{who}}."
+              }
+            }
+          }
+        }
+      }
+    },
+    "now:": {
+      "{{total}}.": {
+        "A": {
+          "new": {
+            "file": {
+              "adds": {
+                "to": {
+                  "them.": "Saved now: {{total}}. A new file adds to them."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "on": "Saved on"
+  },
+  "Screenplay": "Screenplay",
   "Search": {
-    "results": "Search results",
+    "a": {
+      "setting": "Search a setting"
+    },
+    "in": {
+      "the": {
+        "message": "Search in the message"
+      }
+    },
     "movies": "Search movies",
+    "movies...": "Search movies...",
     "now": "Search now",
+    "results": "Search results",
     "TMDB": {
       "movies": {
         "by": {
           "title.": "Search TMDB movies by title."
         }
       }
-    },
-    "movies...": "Search movies...",
-    "in": {
-      "the": {
-        "message": "Search in the message"
-      }
-    },
-    "a": {
-      "setting": "Search a setting"
     }
   },
+  "Secret": "Secret",
+  "Secret:": {
+    "the": {
+      "value": {
+        "is": {
+          "not": {
+            "recorded": "Secret: the value is not recorded"
+          }
+        }
+      }
+    }
+  },
+  "Secrets": {
+    "come": {
+      "as": {
+        "***,": {
+          "also": {
+            "in": {
+              "the": {
+                "search.": "Secrets come as ***, also in the search."
+              }
+            }
+          }
+        }
+      }
+    },
+    "kept": "Secrets kept"
+  },
+  "Security": {
+    "and": {
+      "sessions": "Security and sessions"
+    },
+    "fixes": {
+      "until": "Security fixes until"
+    }
+  },
+  "See": {
+    "all": "See all",
+    "it": {
+      "all": {
+        "in": {
+          "the": {
+            "audit": {
+              "log": "See it all in the audit log"
+            }
+          }
+        }
+      }
+    },
+    "next": {
+      "movies": "See next movies"
+    },
+    "previous": {
+      "movies": "See previous movies"
+    }
+  },
+  "Send": {
+    "again": {
+      "in": {
+        "{{seconds}}s": "Send again in {{seconds}}s"
+      }
+    },
+    "and": {
+      "use": "Send and use"
+    },
+    "me": {
+      "the": {
+        "link": "Send me the link"
+      }
+    },
+    "password": {
+      "reset": {
+        "email": "Send password reset email"
+      }
+    },
+    "the": {
+      "confirmation": {
+        "email": {
+          "again": "Send the confirmation email again"
+        }
+      },
+      "decrypt.private.php": {
+        "and": {
+          "encrypt.public.php": {
+            "files": {
+              "of": {
+                "the": {
+                  "vault.": {
+                    "The": {
+                      "current": {
+                        "ones": {
+                          "are": {
+                            "kept": {
+                              "in": {
+                                "a": {
+                                  "backup.": "Send the decrypt.private.php and encrypt.public.php files of the vault. The current ones are kept in a backup."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "two": {
+        "files": {
+          "of": {
+            "the": {
+              "pair": {
+                "(PEM,": {
+                  "RSA": {
+                    "of": {
+                      "2048": {
+                        "bits": {
+                          "or": {
+                            "more).": {
+                              "The": {
+                                "current": {
+                                  "one": {
+                                    "is": {
+                                      "kept": {
+                                        "in": {
+                                          "a": {
+                                            "backup.": "Send the two files of the pair (PEM, RSA of 2048 bits or more). The current one is kept in a backup."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Sending": {
+    "and": {
+      "unpacking…": {
+        "a": {
+          "large": {
+            "file": {
+              "takes": {
+                "a": {
+                  "while.": "Sending and unpacking… a large file takes a while."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": "Sending email"
+  },
+  "Sending...": "Sending...",
+  "Sent": {
+    "characters": {
+      "for": {
+        "the": {
+          "screens": "Sent characters for the screens"
+        }
+      }
+    }
+  },
+  "Server": "Server",
+  "Session": "Session",
+  "Sessions": {
+    "ended": "Sessions ended",
+    "ended:": {
+      "{{count}}._one": "Sessions ended: {{count}}.",
+      "{{count}}._other": "Sessions ended: {{count}}."
+    }
+  },
+  "Setting": {
+    "changed": {
+      "in": {
+        "the": {
+          "panel": "Setting changed in the panel"
+        }
+      }
+    },
+    "name": "Setting name",
+    "override": {
+      "removed": "Setting override removed"
+    }
+  },
+  "Settings": "Settings",
+  "Show": {
+    "everything": "Show everything",
+    "less": "Show less",
+    "more": {
+      "images": "Show more images"
+    },
+    "password": "Show password"
+  },
+  "Sign": {
+    "up": "Sign up"
+  },
+  "Similar": {
+    "movies": "Similar movies"
+  },
+  "Sites": {
+    "that": {
+      "can": {
+        "call": {
+          "the": {
+            "API": "Sites that can call the API"
+          }
+        }
+      }
+    }
+  },
+  "Size": "Size",
+  "Sleeping": "Sleeping",
+  "Something": {
+    "went": {
+      "wrong": {
+        "on": {
+          "this": {
+            "page.": "Something went wrong on this page."
+          }
+        }
+      }
+    }
+  },
+  "Sort": {
+    "by": "Sort by"
+  },
+  "Source": "Source",
+  "Sources": {
+    "of": {
+      "the": {
+        "environment": "Sources of the environment"
+      }
+    }
+  },
+  "Spoken": {
+    "languages": "Spoken languages"
+  },
+  "Started": "Started",
+  "State": "State",
+  "Status": "Status",
+  "Stopped": "Stopped",
+  "Story": {
+    "by": "Story by"
+  },
+  "StreamVibe": {
+    "Logo": "StreamVibe Logo"
+  },
+  "Strength": "Strength",
+  "Strong": "Strong",
+  "Summary": {
+    "of": {
+      "the": {
+        "accounts": "Summary of the accounts"
+      }
+    }
+  },
+  "Swap": "Swap",
+  "System": "System",
+  "Take": {
+    "{{item}}": {
+      "off": {
+        "the": {
+          "list": "Take {{item}} off the list"
+        }
+      }
+    }
+  },
+  "Teasers": "Teasers",
+  "Tell": {
+    "me": {
+      "your": {
+        "password": "Tell me your password"
+      }
+    }
+  },
+  "Testing": {
+    "the": {
+      "value…": "Testing the value…"
+    }
+  },
+  "Text": {
+    "in": {
+      "one": {
+        "line.": "Text in one line."
+      }
+    }
+  },
+  "the": {
+    "console": {
+      "(server)": "the console (server)"
+    }
+  },
+  "The": {
+    "access": {
+      "token": {
+        "lasts": {
+          "15": {
+            "minutes": {
+              "and": {
+                "is": {
+                  "renewed": {
+                    "automatically": {
+                      "while": {
+                        "your": {
+                          "session": {
+                            "is": {
+                              "open": {
+                                "(up": {
+                                  "to": {
+                                    "30": {
+                                      "days": {
+                                        "without": {
+                                          "use).": "The access token lasts 15 minutes and is renewed automatically while your session is open (up to 30 days without use)."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "account": {
+      "{{email}}": {
+        "was": {
+          "deleted.": "The account {{email}} was deleted."
+        }
+      },
+      "can": {
+        "log": {
+          "in": {
+            "again;": {
+              "the": {
+                "block": {
+                  "reason": {
+                    "stays": {
+                      "in": {
+                        "the": {
+                          "audit": {
+                            "log.": "The account can log in again; the block reason stays in the audit log."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cannot": {
+        "log": {
+          "in": {
+            "until": {
+              "the": {
+                "email": {
+                  "is": {
+                    "confirmed.": "The account cannot log in until the email is confirmed."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "is": {
+        "blocked;": {
+          "sessions": {
+            "ended:": {
+              "{{count}}._one": "The account is blocked; sessions ended: {{count}}.",
+              "{{count}}._other": "The account is blocked; sessions ended: {{count}}."
+            }
+          }
+        },
+        "unblocked.": "The account is unblocked."
+      }
+    },
+    "account,": {
+      "its": {
+        "password": {
+          "reset": {
+            "requests": {
+              "and": {
+                "its": {
+                  "sessions": {
+                    "are": {
+                      "deleted.": {
+                        "The": {
+                          "audit": {
+                            "log": {
+                              "keeps": {
+                                "its": {
+                                  "entries.": "The account, its password reset requests and its sessions are deleted. The audit log keeps its entries."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "address": {
+      "of": {
+        "the": {
+          "API": {
+            "for": {
+              "the": {
+                "front": {
+                  "(empty": {
+                    "=": {
+                      "the": {
+                        "one": {
+                          "of": {
+                            "its": {
+                              "build).": "The address of the API for the front (empty = the one of its build)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "database.": "The address of the database.",
+          "front": {
+            "in": {
+              "the": {
+                "links": {
+                  "of": {
+                    "the": {
+                      "emails.": "The address of the front in the links of the emails."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "email": {
+        "was": {
+          "sent": {
+            "again.": "The confirmation email was sent again."
+          }
+        }
+      }
+    },
+    "download": {
+      "failed.": {
+        "Please": {
+          "try": {
+            "again.": "The download failed. Please try again."
+          }
+        }
+      }
+    },
+    "DSN": {
+      "of": {
+        "a": {
+          "Sentry": {
+            "project,": {
+              "like": {
+                "https://key@host/123.": {
+                  "It": {
+                    "is": {
+                      "public:": {
+                        "the": {
+                          "browser": {
+                            "of": {
+                              "the": {
+                                "visitors": {
+                                  "receives": {
+                                    "it.": "The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": {
+      "of": {
+        "the": {
+          "account": {
+            "is": {
+              "confirmed.": "The email of the account is confirmed."
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "the": {
+        "API": {
+          "runs": {
+            "in.": "The environment the API runs in."
+          }
+        }
+      }
+    },
+    "front": {
+      "reads": {
+        "these": {
+          "when": {
+            "it": {
+              "opens:": {
+                "a": {
+                  "change": {
+                    "shows": {
+                      "after": {
+                        "the": {
+                          "page": {
+                            "is": {
+                              "reloaded.": {
+                                "The": {
+                                  "allowed": {
+                                    "hosts": {
+                                      "are": {
+                                        "for": {
+                                          "the": {
+                                            "dev": {
+                                              "server": {
+                                                "of": {
+                                                  "the": {
+                                                    "front,": {
+                                                      "which": {
+                                                        "restarts": {
+                                                          "by": {
+                                                            "itself.": "The front reads these when it opens: a change shows after the page is reloaded. The allowed hosts are for the dev server of the front, which restarts by itself."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "the": {
+        "dev": {
+          "server": {
+            "of": {
+              "the": {
+                "front": {
+                  "accepts.": "The hosts the dev server of the front accepts."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "key": {
+      "of": {
+        "the": {
+          "API:": {
+            "signatures,": {
+              "and": {
+                "the": {
+                  "encryption": {
+                    "of": {
+                      "the": {
+                        "secrets": {
+                          "saved": {
+                            "here.": "The key of the API: signatures, and the encryption of the secrets saved here."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "movie": {
+            "database": {
+              "(TMDB).": "The key of the movie database (TMDB)."
+            }
+          }
+        }
+      }
+    },
+    "lowest": {
+      "level": {
+        "written": {
+          "to": {
+            "the": {
+              "log": {
+                "file.": "The lowest level written to the log file."
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "keys": {
+        "are": {
+          "in": {
+            "use.": "The new keys are in use."
+          }
+        }
+      }
+    },
+    "OPcache": {
+      "extension": {
+        "is": {
+          "not": {
+            "in": {
+              "the": {
+                "PHP": {
+                  "of": {
+                    "this": {
+                      "container": {
+                        "(the": {
+                          "development": {
+                            "image,": {
+                              "docker/Dockerfile.minimal,": {
+                                "does": {
+                                  "not": {
+                                    "install": {
+                                      "it).": "The OPcache extension is not in the PHP of this container (the development image, docker/Dockerfile.minimal, does not install it)."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "origins": {
+      "of": {
+        "the": {
+          "frames": {
+            "of": {
+              "the": {
+                "front": {
+                  "(the": {
+                    "trailers).": "The origins of the frames of the front (the trailers)."
+                  }
+                }
+              }
+            }
+          },
+          "images": {
+            "of": {
+              "the": {
+                "front,": {
+                  "besides": {
+                    "the": {
+                      "API.": "The origins of the images of the front, besides the API."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "that": {
+        "can": {
+          "call": {
+            "the": {
+              "API": {
+                "from": {
+                  "a": {
+                    "browser.": "The origins that can call the API from a browser."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pair": {
+      "that": {
+        "protects": {
+          "the": {
+            "secrets": {
+              "of": {
+                "this": {
+                  "environment": {
+                    "(config/secrets).": {
+                      "Changing": {
+                        "it": {
+                          "keeps": {
+                            "their": {
+                              "values.": "The pair that protects the secrets of this environment (config/secrets). Changing it keeps their values."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "signs": {
+          "the": {
+            "login": {
+              "of": {
+                "every": {
+                  "account.": {
+                    "Changing": {
+                      "it": {
+                        "does": {
+                          "not": {
+                            "end": {
+                              "the": {
+                                "sessions.": "The pair that signs the login of every account. Changing it does not end the sessions."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "passphrase": {
+      "of": {
+        "the": {
+          "private": {
+            "key.": "The passphrase of the private key."
+          }
+        }
+      }
+    },
+    "private": {
+      "file": {
+        "does": {
+          "not": {
+            "open": {
+              "with": {
+                "the": {
+                  "passphrase": {
+                    "of": {
+                      "the": {
+                        "environment:": {
+                          "nobody": {
+                            "can": {
+                              "log": {
+                                "in.": "The private file does not open with the passphrase of the environment: nobody can log in."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "key": {
+        "that": {
+          "signs": {
+            "the": {
+              "login": {
+                "tokens.": "The private key that signs the login tokens."
+              }
+            }
+          }
+        }
+      }
+    },
+    "public": {
+      "file": {
+        "is": {
+          "not": {
+            "a": {
+              "valid": {
+                "key:": {
+                  "every": {
+                    "login": {
+                      "is": {
+                        "refused.": "The public file is not a valid key: every login is refused."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "key": {
+        "that": {
+          "checks": {
+            "the": {
+              "login": {
+                "tokens.": "The public key that checks the login tokens."
+              }
+            }
+          }
+        }
+      }
+    },
+    "role": {
+      "is": {
+        "now": {
+          "{{role}}.": "The role is now {{role}}."
+        }
+      }
+    },
+    "search": {
+      "can": {
+        "have": {
+          "up": {
+            "to": {
+              "255": {
+                "characters.": "The search can have up to 255 characters."
+              }
+            }
+          }
+        }
+      }
+    },
+    "server": {
+      "creates": {
+        "a": {
+          "new": {
+            "pair": {
+              "and": {
+                "starts": {
+                  "using": {
+                    "it.": {
+                      "The": {
+                        "current": {
+                          "one": {
+                            "is": {
+                              "kept": {
+                                "in": {
+                                  "a": {
+                                    "backup.": "The server creates a new pair and starts using it. The current one is kept in a backup."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "is": {
+        "not": {
+          "answering": {
+            "yet.": {
+              "Trying": {
+                "again…": "The server is not answering yet. Trying again…"
+              }
+            }
+          }
+        },
+        "unavailable": {
+          "right": {
+            "now.": {
+              "Please": {
+                "try": {
+                  "again": {
+                    "later.": "The server is unavailable right now. Please try again later."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "server,": {
+      "PHP,": {
+        "the": {
+          "dependencies,": {
+            "the": {
+              "processes": {
+                "and": {
+                  "the": {
+                    "logs": {
+                      "of": {
+                        "the": {
+                          "API,": {
+                            "read": {
+                              "on": {
+                                "the": {
+                                  "spot.": "The server, PHP, the dependencies, the processes and the logs of the API, read on the spot."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "cookie": {
+        "only": {
+          "over": {
+            "HTTPS.": "The session cookie only over HTTPS."
+          }
+        }
+      },
+      "is": {
+        "over.": "The session is over."
+      }
+    },
+    "two": {
+      "files": {
+        "are": {
+          "not": {
+            "a": {
+              "pair:": {
+                "every": {
+                  "login": {
+                    "is": {
+                      "refused.": "The two files are not a pair: every login is refused."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "keys": {
+        "of": {
+          "the": {
+            "vault": {
+              "are": {
+                "not": {
+                  "a": {
+                    "pair:": {
+                      "a": {
+                        "new": {
+                          "secret": {
+                            "could": {
+                              "not": {
+                                "be": {
+                                  "read.": "The two keys of the vault are not a pair: a new secret could not be read."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "value": {
+      "saved": {
+        "in": {
+          "this": {
+            "panel": {
+              "no": {
+                "longer": {
+                  "opens": {
+                    "(the": {
+                      "APP_SECRET": {
+                        "changed),": {
+                          "so": {
+                            "the": {
+                              "environment": {
+                                "counts.": {
+                                  "Save": {
+                                    "it": {
+                                      "again": {
+                                        "or": {
+                                          "remove": {
+                                            "it.": "The value saved in this panel no longer opens (the APP_SECRET changed), so the environment counts. Save it again or remove it."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "There": {
+    "are": {
+      "older": {
+        "lines": {
+          "that": {
+            "were": {
+              "not": {
+                "read:": {
+                  "show": {
+                    "more": {
+                      "lines": {
+                        "or": {
+                          "narrow": {
+                            "the": {
+                              "filter.": "There are older lines that were not read: show more lines or narrow the filter."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "These": {
+    "are": {
+      "all": {
+        "the": {
+          "processes": {
+            "of": {
+              "the": {
+                "machine": {
+                  "where": {
+                    "Docker": {
+                      "runs.": {
+                        "On": {
+                          "Windows": {
+                            "it": {
+                              "is": {
+                                "the": {
+                                  "Linux": {
+                                    "of": {
+                                      "WSL:": {
+                                        "the": {
+                                          "Windows": {
+                                            "programs": {
+                                              "do": {
+                                                "not": {
+                                                  "show": {
+                                                    "up.": "These are all the processes of the machine where Docker runs. On Windows it is the Linux of WSL: the Windows programs do not show up."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "This": {
+    "cannot": {
+      "be": {
+        "undone.": "This cannot be undone."
+      }
+    },
+    "confirmation": {
+      "link": {
+        "is": {
+          "incomplete.": {
+            "Ask": {
+              "for": {
+                "a": {
+                  "new": {
+                    "one": {
+                      "below.": "This confirmation link is incomplete. Ask for a new one below."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": {
+      "was": {
+        "already": {
+          "confirmed.": "This email was already confirmed."
+        }
+      }
+    },
+    "kind": {
+      "of": {
+        "MAILER_DSN": {
+          "can": {
+            "only": {
+              "be": {
+                "checked": {
+                  "by": {
+                    "sending": {
+                      "an": {
+                        "email.": "This kind of MAILER_DSN can only be checked by sending an email."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "has": {
+        "expired.": "This link has expired."
+      },
+      "is": {
+        "invalid": {
+          "or": {
+            "expired.": {
+              "Ask": {
+                "for": {
+                  "a": {
+                    "new": {
+                      "one": {
+                        "below.": "This link is invalid or expired. Ask for a new one below."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "was": {
+              "already": {
+                "used.": "This link is invalid or was already used."
+              }
+            }
+          }
+        }
+      },
+      "works": {
+        "until": {
+          "{{date}}.": "This link works until {{date}}."
+        }
+      }
+    },
+    "page": {
+      "does": {
+        "not": {
+          "exist.": "This page does not exist."
+        }
+      }
+    },
+    "server": {
+      "does": {
+        "not": {
+          "allow": {
+            "changing": {
+              "these": {
+                "keys": {
+                  "here:": {
+                    "change": {
+                      "them": {
+                        "on": {
+                          "the": {
+                            "server": {
+                              "and": {
+                                "deploy": {
+                                  "again.": "This server does not allow changing these keys here: change them on the server and deploy again."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "week": "This week"
+  },
+  "Time": {
+    "zone": "Time zone"
+  },
+  "TMDB": {
+    "key": "TMDB key"
+  },
+  "Today": "Today",
+  "Too": {
+    "many": {
+      "login": {
+        "attempts.": {
+          "Try": {
+            "again": {
+              "in": {
+                "{{count}}": {
+                  "minutes._one": "Too many login attempts. Try again in {{count}} minute.",
+                  "minutes._other": "Too many login attempts. Try again in {{count}} minutes."
+                }
+              }
+            }
+          }
+        }
+      },
+      "requests.": {
+        "Please": {
+          "wait": {
+            "a": {
+              "moment": {
+                "and": {
+                  "try": {
+                    "again.": "Too many requests. Please wait a moment and try again."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Top": {
+    "10": {
+      "this": {
+        "week": "Top 10 this week"
+      }
+    },
+    "Rated": "Top Rated"
+  },
+  "Total": {
+    "of": {
+      "accounts": "Total of accounts"
+    }
+  },
+  "Trailers": "Trailers",
+  "Trending": {
+    "movies": "Trending movies",
+    "Now": "Trending Now",
+    "period": "Trending period"
+  },
+  "Try": {
+    "again": "Try again"
+  },
+  "Turn": {
+    "sound": {
+      "off": "Turn sound off",
+      "on": "Turn sound on"
+    }
+  },
+  "TV": {
+    "(acting)": "TV (acting)",
+    "(crew)": "TV (crew)"
+  },
+  "Type": {
+    "a": {
+      "valid": {
+        "account": {
+          "id": {
+            "(a": {
+              "positive": {
+                "whole": {
+                  "number).": "Type a valid account id (a positive whole number)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "something": {
+      "to": {
+        "search.": "Type something to search."
+      }
+    },
+    "the": {
+      "email": {
+        "of": {
+          "your": {
+            "account": {
+              "and": {
+                "we": {
+                  "will": {
+                    "send": {
+                      "you": {
+                        "a": {
+                          "link": {
+                            "to": {
+                              "set": {
+                                "a": {
+                                  "new": {
+                                    "password.": "Type the email of your account and we will send you a link to set a new password."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "new": {
+        "value": "Type the new value"
+      },
+      "password": {
+        "you": {
+          "created": {
+            "to": {
+              "confirm": {
+                "your": {
+                  "email": {
+                    "and": {
+                      "log": {
+                        "in.": "Type the password you created to confirm your email and log in."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Unblock": {
+    "the": {
+      "account": "Unblock the account"
+    }
+  },
+  "Unexpected": {
+    "error.": {
+      "Please": {
+        "try": {
+          "again": {
+            "later.": "Unexpected error. Please try again later."
+          }
+        }
+      }
+    }
+  },
+  "Unknown": "Unknown",
+  "Unpacked": {
+    "and": {
+      "checked:": {
+        "{{added}}": {
+          "new,": {
+            "{{repeated}}": {
+              "repeated,": {
+                "{{damaged}}": {
+                  "damaged,": {
+                    "{{ignored}}": {
+                      "ignored.": "Unpacked and checked: {{added}} new, {{repeated}} repeated, {{damaged}} damaged, {{ignored}} ignored."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Unreadable": "Unreadable",
+  "Upload": {
+    "my": {
+      "pair": "Upload my pair"
+    }
+  },
+  "Uptime": "Uptime",
   "Use": {
     "a": {
       "year": {
@@ -2485,108 +3858,71 @@
       }
     }
   },
-  "Movie": {
-    "title...": "Movie title..."
-  },
-  "Hide": {
-    "filters": "Hide filters",
-    "password": "Hide password"
-  },
-  "Year": {
-    "(any": {
-      "release)": "Year (any release)"
-    },
-    "of": {
-      "the": {
-        "main": {
-          "release": "Year of the main release"
+  "User": "User",
+  "Using": {
+    "the": {
+      "CPU": {
+        "the": {
+          "most": {
+            "now": "Using the CPU the most now"
+          }
         }
       }
     }
   },
-  "Include": {
-    "adult": {
-      "titles": "Include adult titles"
-    }
+  "Valid": {
+    "until": "Valid until"
   },
-  "episodes": "episodes",
-  "Movies": {
-    "(acting)": "Movies (acting)",
-    "(crew)": "Movies (crew)"
+  "Validating": {
+    "token…": "Validating token…"
   },
-  "TV": {
-    "(acting)": "TV (acting)",
-    "(crew)": "TV (crew)"
-  },
-  "{{age}}": {
-    "years": {
-      "old": "{{age}} years old"
-    }
-  },
-  "aged": {
-    "{{age}}": "aged {{age}}"
-  },
-  "Known": {
-    "for": "Known for"
-  },
-  "Born": "Born",
-  "Place": {
+  "Value": "Value",
+  "Variable": {
     "of": {
-      "birth": "Place of birth"
-    }
-  },
-  "Died": "Died",
-  "Also": {
-    "known": {
-      "as": "Also known as"
-    },
-    "mounted": {
-      "on": {
-        "{{folders}}": "Also mounted on {{folders}}"
+      "the": {
+        "server": "Variable of the server"
       }
     }
   },
-  "Read": {
-    "the": {
-      "full": {
-        "biography": "Read the full biography"
+  "Vault": {
+    "keys": "Vault keys",
+    "of": {
+      "secrets": "Vault of secrets"
+    }
+  },
+  "Version": "Version",
+  "Very": {
+    "strong": "Very strong",
+    "weak": "Very weak"
+  },
+  "Videos": "Videos",
+  "View": {
+    "Details": "View Details"
+  },
+  "Votes": "Votes",
+  "Waiting": {
+    "for": {
+      "the": {
+        "disk": "Waiting for the disk"
       }
-    },
-    "at": {
-      "{{time}}": "Read at {{time}}"
     }
   },
-  "Credits": "Credits",
-  "Photos": "Photos",
-  "API": {
-    "online": "API online",
-    "offline": "API offline",
-    "documentation": "API documentation"
+  "Wasted": {
+    "memory": "Wasted memory"
   },
-  "Backend": {
-    "on": {
-      "GitHub": "Backend on GitHub"
-    }
+  "Watch": {
+    "trailer": "Watch trailer"
   },
-  "Frontend": {
-    "on": {
-      "GitHub": "Frontend on GitHub"
-    }
-  },
-  "StreamVibe": {
-    "Logo": "StreamVibe Logo"
-  },
-  "Menu": "Menu",
-  "Too": {
-    "many": {
-      "requests.": {
-        "Please": {
-          "wait": {
-            "a": {
-              "moment": {
-                "and": {
-                  "try": {
-                    "again.": "Too many requests. Please wait a moment and try again."
+  "We": {
+    "sent": {
+      "an": {
+        "email": {
+          "to": {
+            "{{email}}.": {
+              "Open": {
+                "it": {
+                  "to": {
+                    "continue.": "We sent an email to {{email}}. Open it to continue."
                   }
                 }
               }
@@ -2594,44 +3930,44 @@
           }
         }
       },
-      "login": {
-        "attempts.": {
-          "Try": {
-            "again": {
-              "in": {
-                "{{count}}": {
-                  "minutes._one": "Too many login attempts. Try again in {{count}} minute.",
-                  "minutes._other": "Too many login attempts. Try again in {{count}} minutes."
-                }
-              }
-            }
+      "the": {
+        "link": {
+          "to": {
+            "{{email}}.": "We sent the link to {{email}}."
           }
         }
       }
-    }
-  },
-  "Unexpected": {
-    "error.": {
-      "Please": {
-        "try": {
-          "again": {
-            "later.": "Unexpected error. Please try again later."
-          }
-        }
-      }
-    }
-  },
-  "Could": {
-    "not": {
-      "reach": {
-        "the": {
-          "server.": {
-            "Check": {
-              "your": {
-                "connection": {
-                  "and": {
-                    "try": {
-                      "again.": "Could not reach the server. Check your connection and try again."
+    },
+    "will": {
+      "email": {
+        "you": {
+          "a": {
+            "link": {
+              "to": {
+                "set": {
+                  "a": {
+                    "new": {
+                      "password.": {
+                        "After": {
+                          "the": {
+                            "change,": {
+                              "every": {
+                                "session": {
+                                  "of": {
+                                    "your": {
+                                      "account": {
+                                        "is": {
+                                          "closed.": "We will email you a link to set a new password. After the change, every session of your account is closed."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -2639,50 +3975,10 @@
             }
           }
         }
-      },
-      "refresh:": {
-        "these": {
-          "are": {
-            "the": {
-              "last": {
-                "numbers": {
-                  "read": "Could not refresh: these are the last numbers read"
-                }
-              }
-            }
-          }
-        }
       }
     }
   },
-  "Very": {
-    "weak": "Very weak",
-    "strong": "Very strong"
-  },
   "Weak": "Weak",
-  "Medium": "Medium",
-  "Strong": "Strong",
-  "Strength": "Strength",
-  "Try": {
-    "again": "Try again"
-  },
-  "Close": "Close",
-  "Pagination": "Pagination",
-  "Blocked": "Blocked",
-  "Administration": "Administration",
-  "Accounts": "Accounts",
-  "Audit": {
-    "log": "Audit log"
-  },
-  "Action": "Action",
-  "Apply": "Apply",
-  "When": "When",
-  "Done": {
-    "by": "Done by"
-  },
-  "Affected": {
-    "account": "Affected account"
-  },
   "What": {
     "changed": "What changed",
     "was": {
@@ -2761,774 +4057,7 @@
       }
     }
   },
-  "Console": {
-    "(server)": "Console (server)"
-  },
-  "Actions": "Actions",
-  "Block": {
-    "the": {
-      "account": "Block the account"
-    },
-    "reason": "Block reason",
-    "date": "Block date",
-    "status": "Block status"
-  },
-  "Other": {
-    "admins": {
-      "read": {
-        "it;": {
-          "it": {
-            "stays": {
-              "in": {
-                "the": {
-                  "audit": {
-                    "log.": "Other admins read it; it stays in the audit log."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "origins": {
-      "the": {
-        "front": {
-          "can": {
-            "call,": {
-              "besides": {
-                "the": {
-                  "API.": "Other origins the front can call, besides the API."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "variables": {
-      "of": {
-        "the": {
-          "environment": "Other variables of the environment"
-        }
-      }
-    }
-  },
-  "Unblock": {
-    "the": {
-      "account": "Unblock the account"
-    }
-  },
-  "End": {
-    "all": {
-      "sessions": "End all sessions"
-    },
-    "it": "End it"
-  },
-  "Every": {
-    "5": {
-      "s": {
-        "for": {
-          "the": {
-            "server": {
-              "and": {
-                "the": {
-                  "processes,": {
-                    "every": {
-                      "30": {
-                        "s": {
-                          "for": {
-                            "the": {
-                              "dependencies.": "Every 5 s for the server and the processes, every 30 s for the dependencies."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "character": {
-      "was": {
-        "removed.": "Every character was removed."
-      }
-    }
-  },
-  "Sessions": {
-    "ended:": {
-      "{{count}}._one": "Sessions ended: {{count}}.",
-      "{{count}}._other": "Sessions ended: {{count}}."
-    },
-    "ended": "Sessions ended"
-  },
-  "Delete": {
-    "the": {
-      "account": "Delete the account"
-    },
-    "{{email}}?": "Delete {{email}}?"
-  },
-  "Cancel": "Cancel",
-  "Created": {
-    "on": "Created on",
-    "in": {
-      "7": {
-        "days": "Created in 7 days"
-      }
-    }
-  },
-  "Last": {
-    "login": "Last login",
-    "migration": "Last migration",
-    "use": "Last use"
-  },
-  "Never": "Never",
-  "None.": "None.",
-  "Any": {
-    "email": {
-      "status": "Any email status"
-    },
-    "block": {
-      "status": "Any block status"
-    }
-  },
-  "History": "History",
-  "Manual": {
-    "email": {
-      "confirmation": "Manual email confirmation"
-    }
-  },
-  "Confirmation": {
-    "email": {
-      "sent": {
-        "again": "Confirmation email sent again"
-      }
-    }
-  },
-  "Role": {
-    "changed": "Role changed"
-  },
-  "Former": {
-    "role": "Former role",
-    "reason": "Former reason",
-    "value": "Former value",
-    "fingerprint": "Former fingerprint"
-  },
-  "User": "User",
-  "Developer": "Developer",
-  "Administrator": "Administrator",
-  "Owner": "Owner",
-  "System": "System",
-  "Checked": {
-    "on": {
-      "the": {
-        "spot:": {
-          "SELECT": {
-            "1": {
-              "on": {
-                "the": {
-                  "database,": {
-                    "GET": {
-                      "/3/authentication": {
-                        "on": {
-                          "TMDB": {
-                            "(up": {
-                              "to": {
-                                "5": {
-                                  "s)": {
-                                    "and": {
-                                      "the": {
-                                        "greeting": {
-                                          "and": {
-                                            "login": {
-                                              "of": {
-                                                "the": {
-                                                  "email": {
-                                                    "server,": {
-                                                      "without": {
-                                                        "sending": {
-                                                          "anything.": "Checked on the spot: SELECT 1 on the database, GET /3/authentication on TMDB (up to 5 s) and the greeting and login of the email server, without sending anything."
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Database": "Database",
-  "Answering": "Answering",
-  "Down": "Down",
-  "Latency": "Latency",
-  "Version": "Version",
-  "Migrations": "Migrations",
-  "Executed:": {
-    "{{executed}}": "Executed: {{executed}}"
-  },
-  "Pending:": {
-    "{{pending}}": "Pending: {{pending}}"
-  },
-  "None": {
-    "ran": {
-      "yet": "None ran yet"
-    },
-    "(default": {
-      "values)": "None (default values)"
-    }
-  },
-  "Answered": {
-    "HTTP": {
-      "{{status}}": "Answered HTTP {{status}}"
-    }
-  },
-  "HTTP": {
-    "status": "HTTP status"
-  },
-  "Minimum": {
-    "level": "Minimum level"
-  },
-  "How": {
-    "many": {
-      "lines": "How many lines"
-    },
-    "the": {
-      "API": {
-        "sends": {
-          "email.": "How the API sends email."
-        }
-      }
-    }
-  },
-  "Secrets": {
-    "come": {
-      "as": {
-        "***,": {
-          "also": {
-            "in": {
-              "the": {
-                "search.": "Secrets come as ***, also in the search."
-              }
-            }
-          }
-        }
-      }
-    },
-    "kept": "Secrets kept"
-  },
-  "Lines": {
-    "shown:": {
-      "{{shown}}.": {
-        "Lines": {
-          "read:": {
-            "{{scanned}}.": "Lines shown: {{shown}}. Lines read: {{scanned}}."
-          }
-        }
-      }
-    }
-  },
-  "There": {
-    "are": {
-      "older": {
-        "lines": {
-          "that": {
-            "were": {
-              "not": {
-                "read:": {
-                  "show": {
-                    "more": {
-                      "lines": {
-                        "or": {
-                          "narrow": {
-                            "the": {
-                              "filter.": "There are older lines that were not read: show more lines or narrow the filter."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "{{used}}": {
-    "of": {
-      "{{total}}": "{{used}} of {{total}}"
-    },
-    "in": {
-      "use,": {
-        "no": {
-          "limit": "{{used}} in use, no limit"
-        }
-      }
-    }
-  },
-  "Sort": {
-    "by": "Sort by"
-  },
-  "PID": {
-    "order": "PID order"
-  },
-  "Most": {
-    "memory": "Most memory",
-    "CPU": {
-      "time": "Most CPU time"
-    }
-  },
-  "In": {
-    "use": "In use",
-    "effect": "In effect"
-  },
-  "State": "State",
-  "CPU": {
-    "time": "CPU time",
-    "limit": "CPU limit",
-    "and": {
-      "memory": {
-        "are": {
-          "the": {
-            "share": {
-              "of": {
-                "the": {
-                  "whole": {
-                    "machine.": "CPU and memory are the share of the whole machine."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "now": "CPU now"
-  },
-  "Resident": {
-    "memory": "Resident memory"
-  },
-  "Started": "Started",
-  "Command": "Command",
-  "Time": {
-    "zone": "Time zone"
-  },
-  "Extensions": {
-    "({{total}})": "Extensions ({{total}})"
-  },
-  "Enabled": "Enabled",
-  "Disabled": "Disabled",
-  "OPcache": {
-    "is": {
-      "installed": {
-        "but": {
-          "off": {
-            "(opcache.enable,": {
-              "or": {
-                "opcache.enable_cli": {
-                  "in": {
-                    "a": {
-                      "server": {
-                        "that": {
-                          "runs": {
-                            "on": {
-                              "the": {
-                                "CLI).": "OPcache is installed but off (opcache.enable, or opcache.enable_cli in a server that runs on the CLI)."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Memory": {
-    "of": {
-      "the": {
-        "cache": "Memory of the cache",
-        "machine": "Memory of the machine",
-        "container": "Memory of the container"
-      }
-    }
-  },
-  "Hit": {
-    "rate": "Hit rate"
-  },
-  "Cached": {
-    "scripts": "Cached scripts"
-  },
-  "Wasted": {
-    "memory": "Wasted memory"
-  },
-  "Environment": "Environment",
-  "Bug": {
-    "fixes": {
-      "until": "Bug fixes until"
-    }
-  },
-  "Security": {
-    "fixes": {
-      "until": "Security fixes until"
-    },
-    "and": {
-      "sessions": "Security and sessions"
-    }
-  },
-  "Bundles": {
-    "({{total}})": "Bundles ({{total}})"
-  },
-  "Disks": "Disks",
-  "Machine": "Machine",
-  "Hostname": "Hostname",
-  "Operating": {
-    "system": "Operating system"
-  },
-  "Kernel": "Kernel",
-  "Architecture": "Architecture",
-  "CPUs": "CPUs",
-  "Uptime": "Uptime",
-  "Swap": "Swap",
-  "Container": "Container",
-  "Process": {
-    "count": "Process count"
-  },
-  "{{value}}": {
-    "CPUs": "{{value}} CPUs"
-  },
-  "Automatic": {
-    "refresh": "Automatic refresh"
-  },
-  "Refresh": {
-    "now": "Refresh now"
-  },
-  "Server": "Server",
-  "PHP": {
-    "and": {
-      "Symfony": "PHP and Symfony"
-    }
-  },
-  "Dependencies": "Dependencies",
-  "Processes": "Processes",
-  "Logs": "Logs",
-  "Running": "Running",
-  "Sleeping": "Sleeping",
-  "Stopped": "Stopped",
-  "Zombie": "Zombie",
-  "Idle": "Idle",
-  "Dead": "Dead",
-  "Unknown": "Unknown",
-  "Settings": "Settings",
-  "fingerprint": {
-    "{{fingerprint}}": "fingerprint {{fingerprint}}"
-  },
-  "(empty)": "(empty)",
-  "Hidden": "Hidden",
-  "Unreadable": "Unreadable",
-  "{{name}}": {
-    "was": {
-      "saved:": {
-        "it": {
-          "counts": {
-            "from": {
-              "the": {
-                "next": {
-                  "request.": "{{name}} was saved: it counts from the next request."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "no": {
-      "longer": {
-        "has": {
-          "an": {
-            "override:": {
-              "the": {
-                "environment": {
-                  "counts": {
-                    "again.": "{{name}} no longer has an override: the environment counts again."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "On": {
-    "(true)": "On (true)",
-    "or": {
-      "off.": "On or off."
-    }
-  },
-  "Off": {
-    "(false)": "Off (false)"
-  },
-  "Override": {
-    "no": {
-      "longer": {
-        "opens": "Override no longer opens"
-      }
-    }
-  },
-  "Save": "Save",
-  "Remove": {
-    "every": {
-      "image": "Remove every image"
-    }
-  },
-  "Saved": {
-    "in": {
-      "this": {
-        "panel": {
-          "on": {
-            "{{date}}": {
-              "by": {
-                "{{who}}.": "Saved in this panel on {{date}} by {{who}}."
-              }
-            }
-          }
-        }
-      }
-    },
-    "on": "Saved on",
-    "now:": {
-      "{{total}}.": {
-        "A": {
-          "new": {
-            "file": {
-              "adds": {
-                "to": {
-                  "them.": "Saved now: {{total}}. A new file adds to them."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "images": "Saved images"
-  },
-  "the": {
-    "console": {
-      "(server)": "the console (server)"
-    }
-  },
-  "From:": {
-    "{{origin}}": "From: {{origin}}"
-  },
-  "Secret": "Secret",
-  "Sources": {
-    "of": {
-      "the": {
-        "environment": "Sources of the environment"
-      }
-    }
-  },
-  "Changed": {
-    "only": {
-      "on": {
-        "the": {
-          "server:": {
-            "the": {
-              ".env": {
-                "files,": {
-                  "the": {
-                    "vault": {
-                      "or": {
-                        "the": {
-                          "variables": {
-                            "of": {
-                              "the": {
-                                "server.": "Changed only on the server: the .env files, the vault or the variables of the server."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "here": "Changed here"
-  },
-  "Source": "Source",
-  "Value": "Value",
-  "Application": "Application",
-  "Sending": {
-    "email": "Sending email",
-    "and": {
-      "unpacking…": {
-        "a": {
-          "large": {
-            "file": {
-              "takes": {
-                "a": {
-                  "while.": "Sending and unpacking… a large file takes a while."
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Integrations": "Integrations",
-  "Front": {
-    "configuration": "Front configuration"
-  },
-  "Applies": {
-    "to": {
-      "the": {
-        "requests": {
-          "of": {
-            "the": {
-              "API;": {
-                "the": {
-                  "console": {
-                    "commands": {
-                      "use": {
-                        "the": {
-                          "level": {
-                            "of": {
-                              "the": {
-                                "environment.": "Applies to the requests of the API; the console commands use the level of the environment."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Text": {
-    "in": {
-      "one": {
-        "line.": "Text in one line."
-      }
-    }
-  },
-  "One": {
-    "of": {
-      "the": {
-        "options.": "One of the options."
-      }
-    },
-    "host": {
-      "at": {
-        "a": {
-          "time:": {
-            ".example.com": {
-              "covers": {
-                "the": {
-                  "subdomains,": {
-                    "and": {
-                      "*": {
-                        "is": {
-                          "any": {
-                            "host.": "One host at a time: .example.com covers the subdomains, and * is any host."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "address": {
-      "at": {
-        "a": {
-          "time,": {
-            "like": {
-              "https://example.com.": "One address at a time, like https://example.com."
-            }
-          }
-        }
-      }
-    }
-  },
-  "An": {
-    "address": {
-      "with": {
-        "http://": {
-          "or": {
-            "https://": {
-              "—": {
-                "{hostname}": {
-                  "is": {
-                    "the": {
-                      "host": {
-                        "the": {
-                          "page": {
-                            "was": {
-                              "opened": {
-                                "on.": "An address with http:// or https:// — {hostname} is the host the page was opened on."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
+  "When": "When",
   "Where": {
     "the": {
       "errors": {
@@ -3558,497 +4087,6 @@
             }
           }
         }
-      }
-    }
-  },
-  "Variable": {
-    "of": {
-      "the": {
-        "server": "Variable of the server"
-      }
-    }
-  },
-  "Vault": {
-    "of": {
-      "secrets": "Vault of secrets"
-    },
-    "keys": "Vault keys"
-  },
-  "Default": {
-    "of": {
-      "the": {
-        "configuration": "Default of the configuration"
-      }
-    }
-  },
-  "Loaded": {
-    "by": {
-      "Dotenv": "Loaded by Dotenv"
-    }
-  },
-  "Setting": {
-    "changed": {
-      "in": {
-        "the": {
-          "panel": "Setting changed in the panel"
-        }
-      }
-    },
-    "override": {
-      "removed": "Setting override removed"
-    },
-    "name": "Setting name"
-  },
-  "Secret:": {
-    "the": {
-      "value": {
-        "is": {
-          "not": {
-            "recorded": "Secret: the value is not recorded"
-          }
-        }
-      }
-    }
-  },
-  "Defined": {
-    "in": {
-      "the": {
-        ".env": {
-          "files": {
-            "or": {
-              "in": {
-                "the": {
-                  "vault,": {
-                    "but": {
-                      "unknown": {
-                        "to": {
-                          "the": {
-                            "panel:": {
-                              "shown": {
-                                "for": {
-                                  "checking,": {
-                                    "read-only": {
-                                      "and": {
-                                        "with": {
-                                          "the": {
-                                            "value": {
-                                              "hidden,": {
-                                                "as": {
-                                                  "they": {
-                                                    "may": {
-                                                      "be": {
-                                                        "secrets.": "Defined in the .env files or in the vault, but unknown to the panel: shown for checking, read-only and with the value hidden, as they may be secrets."
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Groups": {
-    "of": {
-      "settings": "Groups of settings"
-    }
-  },
-  "Take": {
-    "{{item}}": {
-      "off": {
-        "the": {
-          "list": "Take {{item}} off the list"
-        }
-      }
-    }
-  },
-  "Add": "Add",
-  "(not": {
-    "defined)": "(not defined)"
-  },
-  "{{amount}}": {
-    "in": {
-      "the": {
-        "list": "{{amount}} in the list"
-      }
-    }
-  },
-  "Results": "Results",
-  "Address": {
-    "of": {
-      "the": {
-        "site": "Address of the site",
-        "database": "Address of the database",
-        "API": "Address of the API"
-      }
-    }
-  },
-  "Main": {
-    "key": {
-      "of": {
-        "the": {
-          "API": "Main key of the API"
-        }
-      }
-    }
-  },
-  "Sites": {
-    "that": {
-      "can": {
-        "call": {
-          "the": {
-            "API": "Sites that can call the API"
-          }
-        }
-      }
-    }
-  },
-  "Private": {
-    "login": {
-      "key": "Private login key"
-    }
-  },
-  "Public": {
-    "login": {
-      "key": "Public login key"
-    }
-  },
-  "Passphrase": {
-    "of": {
-      "the": {
-        "login": {
-          "key": "Passphrase of the login key"
-        },
-        "private": {
-          "key": "Passphrase of the private key"
-        }
-      }
-    }
-  },
-  "TMDB": {
-    "key": "TMDB key"
-  },
-  "Error": {
-    "reports": {
-      "(Sentry)": "Error reports (Sentry)",
-      "of": {
-        "the": {
-          "front": {
-            "(Sentry)": "Error reports of the front (Sentry)"
-          }
-        }
-      }
-    }
-  },
-  "Detail": {
-    "of": {
-      "the": {
-        "logs": "Detail of the logs"
-      }
-    }
-  },
-  "Hosts": {
-    "of": {
-      "the": {
-        "dev": {
-          "server": "Hosts of the dev server"
-        }
-      }
-    }
-  },
-  "Allowed": {
-    "connections": "Allowed connections",
-    "images": "Allowed images",
-    "players": {
-      "and": {
-        "frames": "Allowed players and frames"
-      }
-    }
-  },
-  "Leave": {
-    "it": {
-      "empty": {
-        "if": {
-          "it": {
-            "is": {
-              "the": {
-                "same": {
-                  "as": {
-                    "in": {
-                      "the": {
-                        "environment.": "Leave it empty if it is the same as in the environment."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Generate": {
-    "and": {
-      "use": "Generate and use"
-    },
-    "a": {
-      "new": {
-        "pair": "Generate a new pair"
-      }
-    }
-  },
-  "Key": {
-    "size": "Key size"
-  },
-  "Fingerprint": {
-    "of": {
-      "the": {
-        "public": {
-          "key": {
-            "(SHA-256)": "Fingerprint of the public key (SHA-256)"
-          }
-        }
-      }
-    }
-  },
-  "Upload": {
-    "my": {
-      "pair": "Upload my pair"
-    }
-  },
-  "Anime": {
-    "characters": "Anime characters"
-  },
-  "Characters": {
-    "of": {
-      "the": {
-        "screens": "Characters of the screens"
-      }
-    }
-  },
-  "Choose": {
-    "a": {
-      ".zip": {
-        "with": {
-          "images:": {
-            "it": {
-              "is": {
-                "unpacked": {
-                  "on": {
-                    "the": {
-                      "machine": {
-                        "that": {
-                          "runs": {
-                            "the": {
-                              "API,": {
-                                "and": {
-                                  "they": {
-                                    "show": {
-                                      "up": {
-                                        "at": {
-                                          "random": {
-                                            "on": {
-                                              "the": {
-                                                "pages": {
-                                                  "without": {
-                                                    "movies": {
-                                                      "(account,": {
-                                                        "administration,": {
-                                                          "settings,": {
-                                                            "login).": "Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on the pages without movies (account, administration, settings, login)."
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Yes,": {
-    "remove": {
-      "every": {
-        "image": "Yes, remove every image"
-      }
-    }
-  },
-  "Sent": {
-    "characters": {
-      "for": {
-        "the": {
-          "screens": "Sent characters for the screens"
-        }
-      }
-    }
-  },
-  "Removed": {
-    "the": {
-      "characters": {
-        "of": {
-          "the": {
-            "screens": "Removed the characters of the screens"
-          }
-        }
-      }
-    },
-    "images": "Removed images"
-  },
-  "Added": {
-    "images": "Added images"
-  },
-  "Repeated": {
-    "images": "Repeated images"
-  },
-  "Ignored": {
-    "files": "Ignored files"
-  },
-  "Unpacked": {
-    "and": {
-      "checked:": {
-        "{{added}}": {
-          "new,": {
-            "{{repeated}}": {
-              "repeated,": {
-                "{{damaged}}": {
-                  "damaged,": {
-                    "{{ignored}}": {
-                      "ignored.": "Unpacked and checked: {{added}} new, {{repeated}} repeated, {{damaged}} damaged, {{ignored}} ignored."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Damaged": {
-    "files": "Damaged files"
-  },
-  "Click": {
-    "anywhere": {
-      "to": {
-        "hear": {
-          "it": "Click anywhere to hear it"
-        }
-      }
-    }
-  },
-  "Of": {
-    "the": {
-      "affected": {
-        "account,": {
-          "or": {
-            "of": {
-              "who": {
-                "did": {
-                  "it": "Of the affected account, or of who did it"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Each": {
-    "browser": {
-      "where": {
-        "the": {
-          "account": {
-            "is": {
-              "logged": {
-                "in.": {
-                  "Ending": {
-                    "a": {
-                      "session": {
-                        "logs": {
-                          "that": {
-                            "browser": {
-                              "out": {
-                                "at": {
-                                  "once.": "Each browser where the account is logged in. Ending a session logs that browser out at once."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Browser": "Browser",
-  "IP": {
-    "address": "IP address"
-  },
-  "Logged": {
-    "in": {
-      "on": "Logged in on",
-      "within": {
-        "7": {
-          "days": "Logged in within 7 days"
-        }
-      }
-    }
-  },
-  "Valid": {
-    "until": "Valid until"
-  },
-  "Total": {
-    "of": {
-      "accounts": "Total of accounts"
-    }
-  },
-  "Summary": {
-    "of": {
-      "the": {
-        "accounts": "Summary of the accounts"
       }
     }
   },
@@ -4091,77 +4129,76 @@
       }
     }
   },
-  "Locked": {
-    "out": {
-      "by": {
-        "an": {
-          "admin": "Locked out by an admin"
+  "Written": {
+    "by": "Written by"
+  },
+  "Year": {
+    "(any": {
+      "release)": "Year (any release)"
+    },
+    "of": {
+      "the": {
+        "main": {
+          "release": "Year of the main release"
         }
       }
     }
   },
-  "Emails": {
-    "go": {
-      "through": "Emails go through"
-    }
-  },
-  "Find": {
-    "a": {
-      "process": "Find a process"
-    }
-  },
-  "Name,": {
-    "PID,": {
-      "user": {
-        "or": {
-          "command": "Name, PID, user or command"
-        }
+  "Yes,": {
+    "remove": {
+      "every": {
+        "image": "Yes, remove every image"
       }
     }
   },
-  "Using": {
-    "the": {
-      "CPU": {
-        "the": {
-          "most": {
-            "now": "Using the CPU the most now"
+  "You": {
+    "can": {
+      "look": {
+        "up": {
+          "the": {
+            "requests": {
+              "of": {
+                "your": {
+                  "own": {
+                    "account.": "You can look up the requests of your own account."
+                  }
+                }
+              }
+            }
           }
         }
-      }
-    }
-  },
-  "These": {
-    "are": {
-      "all": {
-        "the": {
-          "processes": {
-            "of": {
-              "the": {
-                "machine": {
-                  "where": {
-                    "Docker": {
-                      "runs.": {
-                        "On": {
-                          "Windows": {
-                            "it": {
-                              "is": {
-                                "the": {
-                                  "Linux": {
-                                    "of": {
-                                      "WSL:": {
-                                        "the": {
-                                          "Windows": {
-                                            "programs": {
-                                              "do": {
-                                                "not": {
-                                                  "show": {
-                                                    "up.": "These are all the processes of the machine where Docker runs. On Windows it is the Linux of WSL: the Windows programs do not show up."
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
+      },
+      "now": {
+        "log": {
+          "in": {
+            "with": {
+              "your": {
+                "new": {
+                  "password.": "You can now log in with your new password."
+                }
+              }
+            }
+          }
+        }
+      },
+      "see": {
+        "this": {
+          "account,": {
+            "but": {
+              "not": {
+                "change": {
+                  "it:": {
+                    "it": {
+                      "is": {
+                        "your": {
+                          "own,": {
+                            "or": {
+                              "its": {
+                                "role": {
+                                  "is": {
+                                    "not": {
+                                      "below": {
+                                        "yours.": "You can see this account, but not change it: it is your own, or its role is not below yours."
                                       }
                                     }
                                   }
@@ -4179,83 +4216,71 @@
           }
         }
       }
-    }
-  },
-  "9p": {
-    "is": {
-      "a": {
-        "Windows": {
-          "folder": {
-            "mounted": {
-              "by": {
-                "WSL:": {
-                  "it": {
-                    "is": {
-                      "much": {
-                        "slower.": "9p is a Windows folder mounted by WSL: it is much slower."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Network": "Network",
-  "Measuring…": "Measuring…",
-  "Processor": "Processor",
-  "{{speed}}/s": {
-    "({{total}}": {
-      "in": {
-        "all)": "{{speed}}/s ({{total}} in all)"
-      }
-    }
-  },
-  "Data": {
-    "received": "Data received",
-    "sent": "Data sent"
-  },
-  "Name": {
-    "and": {
-      "command": "Name and command"
-    }
-  },
-  "{{time}}": {
-    "in": {
-      "all": "{{time}} in all"
-    }
-  },
-  "of": {
-    "{{pid}}": "of {{pid}}"
-  },
-  "Testing": {
-    "the": {
-      "value…": "Testing the value…"
-    }
-  },
-  "{{address}}": {
-    "did": {
+    },
+    "have": {
       "not": {
-        "answer": {
-          "when": {
-            "this": {
-              "page": {
-                "opened,": {
-                  "so": {
-                    "the": {
-                      "front": {
-                        "stays": {
-                          "on": {
-                            "{{current}}.": "{{address}} did not answer when this page opened, so the front stays on {{current}}."
-                          }
-                        }
-                      }
-                    }
-                  }
+        "changed": {
+          "anything": {
+            "yet.": "You have not changed anything yet."
+          }
+        }
+      }
+    },
+    "must": {
+      "agree": {
+        "to": {
+          "the": {
+            "terms": {
+              "of": {
+                "use.": "You must agree to the terms of use."
+              }
+            }
+          }
+        }
+      }
+    },
+    "will": {
+      "be": {
+        "redirected": {
+          "shortly...": "You will be redirected shortly..."
+        }
+      }
+    }
+  },
+  "Your": {
+    "account": {
+      "does": {
+        "not": {
+          "have": {
+            "access": {
+              "to": {
+                "this": {
+                  "page.": "Your account does not have access to this page."
                 }
+              }
+            }
+          }
+        }
+      },
+      "password": "Your account password"
+    },
+    "email": "Your email",
+    "password": {
+      "has": {
+        "been": {
+          "successfully": {
+            "changed!": "Your password has been successfully changed!"
+          }
+        }
+      }
+    },
+    "session": {
+      "has": {
+        "expired.": {
+          "Please": {
+            "log": {
+              "in": {
+                "again.": "Your session has expired. Please log in again."
               }
             }
           }
@@ -4263,31 +4288,5 @@
       }
     }
   },
-  "Something": {
-    "went": {
-      "wrong": {
-        "on": {
-          "this": {
-            "page.": "Something went wrong on this page."
-          }
-        }
-      }
-    }
-  },
-  "Reloading": {
-    "it": {
-      "usually": {
-        "solves": {
-          "the": {
-            "problem.": "Reloading it usually solves the problem."
-          }
-        }
-      }
-    }
-  },
-  "Reload": {
-    "the": {
-      "page": "Reload the page"
-    }
-  }
+  "Zombie": "Zombie"
 }
