@@ -1,3 +1,4 @@
+import OpenSessionsCard from '@auth/account/components/OpenSessionsCard.tsx';
 import PasswordResetCard from '@auth/account/components/PasswordResetCard.tsx';
 import ResetRequestsCard from '@auth/account/components/ResetRequestsCard.tsx';
 import SessionCard from '@auth/account/components/SessionCard.tsx';
@@ -18,11 +19,10 @@ import type {Translation} from '@i18n/translation.ts';
  * NOTA (nov/2026): os dados da conta (id e email confirmado) vêm do
  * GET /me, a rota nova da API. Antes o id só era conhecido se o cadastro
  * tivesse sido feito neste navegador (o front o guardava no localStorage).
- * O cartão dos pedidos de troca de senha remonta quando o id chega (key),
- * para já abrir com ele preenchido.
  *
  * NOTA (dez/2026): saiu o cartão que dizia ao admin se uma conta confirmou o
- * email, pela rota pública que acabou: está na administração de contas.
+ * email, pela rota pública que acabou: está na administração de contas. Entrou o
+ * das sessões abertas (OpenSessionsCard).
  */
 export default function Account(): ReactElement {
     const {t}: Translation = useTranslation();
@@ -37,8 +37,9 @@ export default function Account(): ReactElement {
         <div className={accountClasses.page}>
             <h1 className={accountClasses.title}>{t('My account')}</h1>
             <SessionCard account={currentUser.data}/>
+            <OpenSessionsCard/>
             <PasswordResetCard/>
-            <ResetRequestsCard key={currentUser.data?.id ?? 'loading'} accountId={currentUser.data?.id ?? null}/>
+            <ResetRequestsCard accountId={currentUser.data?.id ?? null}/>
         </div>
     );
 }

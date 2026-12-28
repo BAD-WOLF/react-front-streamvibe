@@ -1,6 +1,6 @@
 import type {Role} from '@shared/auth/roles.ts';
 import type {Pagination} from '@shared/types/api/envelope.ts';
-import type {ResetRequestSummary} from '@shared/types/auth/index.ts';
+import type {ResetRequestSummary, UserSession} from '@shared/types/auth/index.ts';
 
 // NOTA (nov/2026): a administração de contas (Admin, 🔒 ROLE_ADMIN). Datas em
 // ISO 8601; null quando não há (a conta nunca entrou, não está bloqueada, ou
@@ -41,18 +41,6 @@ export type UsersOverviewResponse = {
     logged_in: RecentAccounts;
     /** Todos os papéis, na ordem da hierarquia. */
     roles: { role: Role; total: number }[];
-};
-
-/** Uma sessão aberta: um navegador em que a pessoa entrou. */
-export type UserSession = {
-    id: number;
-    created_at: string;
-    /** A última renovação (a cada 15 minutos de uso, no máximo) ou o login. */
-    last_used_at: string;
-    expires_at: string;
-    /** O IP e o navegador do último uso; null quando não vieram. */
-    ip: string | null;
-    user_agent: string | null;
 };
 
 // data of GET /{locale}/api/admin/users/{userId}

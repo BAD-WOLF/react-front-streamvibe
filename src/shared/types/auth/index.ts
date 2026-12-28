@@ -10,3 +10,5 @@ export * from "@shared/types/auth/responses/verify-email/verifyEmail.ts";
 
 export * from "@shared/types/auth/payloads/repassword/repassword.ts";
 export * from "@shared/types/auth/responses/repassword/repassword.ts";
+
+export * from "@shared/types/auth/responses/session/session.ts";

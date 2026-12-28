@@ -454,35 +454,6 @@
   },
   "Apply": "Aplicar",
   "Architecture": "Arquitectura",
-  "As": {
-    "an": {
-      "administrator,": {
-        "you": {
-          "can": {
-            "look": {
-              "up": {
-                "the": {
-                  "requests": {
-                    "of": {
-                      "any": {
-                        "account": {
-                          "by": {
-                            "its": {
-                              "id.": "Como administrador, puedes consultar las solicitudes de cualquier cuenta por su id."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
   "Ask": {
     "for": {
       "a": {
@@ -1019,6 +990,39 @@
               }
             }
           }
+        },
+        "your": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "If": {
+                    "you": {
+                      "do": {
+                        "not": {
+                          "recognize": {
+                            "one,": {
+                              "end": {
+                                "it": {
+                                  "and": {
+                                    "change": {
+                                      "your": {
+                                        "password.": "Cada navegador en el que tu cuenta está abierta. Si no reconoces alguno, cierra su sesión y cambia la contraseña."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -1528,6 +1532,11 @@
           }
         }
       }
+    },
+    "the": {
+      "other": {
+        "browsers": "Salir de los otros navegadores"
+      }
     }
   },
   "Lines": {
@@ -1600,9 +1609,6 @@
   },
   "Logos": "Logos",
   "Logs": "Logs",
-  "Look": {
-    "up": "Consultar"
-  },
   "Machine": "Máquina",
   "Main": {
     "key": {
@@ -1700,13 +1706,7 @@
       }
     },
     "active": {
-      "requests": {
-        "for": {
-          "account": {
-            "{{id}}.": "No hay solicitudes activas para la cuenta {{id}}."
-          }
-        }
-      }
+      "request.": "Ninguna solicitud activa."
     },
     "answer": {
       "from": {
@@ -3182,6 +3182,53 @@
         }
       }
     },
+    "links": {
+      "to": {
+        "change": {
+          "your": {
+            "password": {
+              "that": {
+                "still": {
+                  "work.": {
+                    "If": {
+                      "you": {
+                        "did": {
+                          "not": {
+                            "ask": {
+                              "for": {
+                                "one,": {
+                                  "someone": {
+                                    "typed": {
+                                      "your": {
+                                        "email:": {
+                                          "without": {
+                                            "the": {
+                                              "link,": {
+                                                "nothing": {
+                                                  "changes.": "Los enlaces para cambiar tu contraseña que todavía valen. Si no pediste ninguno, alguien escribió tu correo: sin el enlace, nada cambia."
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "lowest": {
       "level": {
         "written": {
@@ -3737,6 +3784,7 @@
     }
   },
   "This": {
+    "browser": "Este navegador",
     "cannot": {
       "be": {
         "undone.": "Esto no se puede deshacer."
@@ -3937,21 +3985,6 @@
     "(crew)": "Series (equipo)"
   },
   "Type": {
-    "a": {
-      "valid": {
-        "account": {
-          "id": {
-            "(a": {
-              "positive": {
-                "whole": {
-                  "number).": "Escribe un id de cuenta válido (un número entero positivo)."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "something": {
       "to": {
         "search.": "Escribe algo para buscar."
@@ -4377,21 +4410,6 @@
   },
   "You": {
     "can": {
-      "look": {
-        "up": {
-          "the": {
-            "requests": {
-              "of": {
-                "your": {
-                  "own": {
-                    "account.": "Puedes consultar las solicitudes de tu propia cuenta."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "now": {
         "log": {
           "in": {

@@ -454,35 +454,6 @@
   },
   "Apply": "Aplicar",
   "Architecture": "Arquitetura",
-  "As": {
-    "an": {
-      "administrator,": {
-        "you": {
-          "can": {
-            "look": {
-              "up": {
-                "the": {
-                  "requests": {
-                    "of": {
-                      "any": {
-                        "account": {
-                          "by": {
-                            "its": {
-                              "id.": "Como administrador, você pode consultar os pedidos de qualquer conta pelo id."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
   "Ask": {
     "for": {
       "a": {
@@ -1019,6 +990,39 @@
               }
             }
           }
+        },
+        "your": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "If": {
+                    "you": {
+                      "do": {
+                        "not": {
+                          "recognize": {
+                            "one,": {
+                              "end": {
+                                "it": {
+                                  "and": {
+                                    "change": {
+                                      "your": {
+                                        "password.": "Cada navegador em que a sua conta está logada. Se não reconhecer algum, encerre a sessão dele e troque a senha."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -1528,6 +1532,11 @@
           }
         }
       }
+    },
+    "the": {
+      "other": {
+        "browsers": "Sair dos outros navegadores"
+      }
     }
   },
   "Lines": {
@@ -1600,9 +1609,6 @@
   },
   "Logos": "Logos",
   "Logs": "Logs",
-  "Look": {
-    "up": "Consultar"
-  },
   "Machine": "Máquina",
   "Main": {
     "key": {
@@ -1700,13 +1706,7 @@
       }
     },
     "active": {
-      "requests": {
-        "for": {
-          "account": {
-            "{{id}}.": "Nenhum pedido ativo para a conta {{id}}."
-          }
-        }
-      }
+      "request.": "Nenhum pedido ativo."
     },
     "answer": {
       "from": {
@@ -3182,6 +3182,53 @@
         }
       }
     },
+    "links": {
+      "to": {
+        "change": {
+          "your": {
+            "password": {
+              "that": {
+                "still": {
+                  "work.": {
+                    "If": {
+                      "you": {
+                        "did": {
+                          "not": {
+                            "ask": {
+                              "for": {
+                                "one,": {
+                                  "someone": {
+                                    "typed": {
+                                      "your": {
+                                        "email:": {
+                                          "without": {
+                                            "the": {
+                                              "link,": {
+                                                "nothing": {
+                                                  "changes.": "Os links para trocar a sua senha que ainda valem. Se você não pediu nenhum, alguém digitou o seu email: sem o link, nada muda."
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "lowest": {
       "level": {
         "written": {
@@ -3737,6 +3784,7 @@
     }
   },
   "This": {
+    "browser": "Este navegador",
     "cannot": {
       "be": {
         "undone.": "Isso não pode ser desfeito."
@@ -3937,21 +3985,6 @@
     "(crew)": "Séries (equipe)"
   },
   "Type": {
-    "a": {
-      "valid": {
-        "account": {
-          "id": {
-            "(a": {
-              "positive": {
-                "whole": {
-                  "number).": "Digite um id de conta válido (um número inteiro positivo)."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "something": {
       "to": {
         "search.": "Digite algo para buscar."
@@ -4377,21 +4410,6 @@
   },
   "You": {
     "can": {
-      "look": {
-        "up": {
-          "the": {
-            "requests": {
-              "of": {
-                "your": {
-                  "own": {
-                    "account.": "Você pode consultar os pedidos da sua própria conta."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "now": {
         "log": {
           "in": {

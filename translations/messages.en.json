@@ -448,35 +448,6 @@
   },
   "Apply": "Apply",
   "Architecture": "Architecture",
-  "As": {
-    "an": {
-      "administrator,": {
-        "you": {
-          "can": {
-            "look": {
-              "up": {
-                "the": {
-                  "requests": {
-                    "of": {
-                      "any": {
-                        "account": {
-                          "by": {
-                            "its": {
-                              "id.": "As an administrator, you can look up the requests of any account by its id."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
   "Ask": {
     "for": {
       "a": {
@@ -1013,6 +984,39 @@
               }
             }
           }
+        },
+        "your": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "If": {
+                    "you": {
+                      "do": {
+                        "not": {
+                          "recognize": {
+                            "one,": {
+                              "end": {
+                                "it": {
+                                  "and": {
+                                    "change": {
+                                      "your": {
+                                        "password.": "Each browser where your account is logged in. If you do not recognize one, end it and change your password."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -1522,6 +1526,11 @@
           }
         }
       }
+    },
+    "the": {
+      "other": {
+        "browsers": "Leave the other browsers"
+      }
     }
   },
   "Lines": {
@@ -1594,9 +1603,6 @@
   },
   "Logos": "Logos",
   "Logs": "Logs",
-  "Look": {
-    "up": "Look up"
-  },
   "Machine": "Machine",
   "Main": {
     "key": {
@@ -1694,13 +1700,7 @@
       }
     },
     "active": {
-      "requests": {
-        "for": {
-          "account": {
-            "{{id}}.": "No active requests for account {{id}}."
-          }
-        }
-      }
+      "request.": "No active request."
     },
     "answer": {
       "from": {
@@ -3172,6 +3172,53 @@
         }
       }
     },
+    "links": {
+      "to": {
+        "change": {
+          "your": {
+            "password": {
+              "that": {
+                "still": {
+                  "work.": {
+                    "If": {
+                      "you": {
+                        "did": {
+                          "not": {
+                            "ask": {
+                              "for": {
+                                "one,": {
+                                  "someone": {
+                                    "typed": {
+                                      "your": {
+                                        "email:": {
+                                          "without": {
+                                            "the": {
+                                              "link,": {
+                                                "nothing": {
+                                                  "changes.": "The links to change your password that still work. If you did not ask for one, someone typed your email: without the link, nothing changes."
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "lowest": {
       "level": {
         "written": {
@@ -3727,6 +3774,7 @@
     }
   },
   "This": {
+    "browser": "This browser",
     "cannot": {
       "be": {
         "undone.": "This cannot be undone."
@@ -3926,21 +3974,6 @@
     "(crew)": "TV (crew)"
   },
   "Type": {
-    "a": {
-      "valid": {
-        "account": {
-          "id": {
-            "(a": {
-              "positive": {
-                "whole": {
-                  "number).": "Type a valid account id (a positive whole number)."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "something": {
       "to": {
         "search.": "Type something to search."
@@ -4366,21 +4399,6 @@
   },
   "You": {
     "can": {
-      "look": {
-        "up": {
-          "the": {
-            "requests": {
-              "of": {
-                "your": {
-                  "own": {
-                    "account.": "You can look up the requests of your own account."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "now": {
         "log": {
           "in": {
