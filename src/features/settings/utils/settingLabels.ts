@@ -1,9 +1,11 @@
+import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
 import {type KeyPairKind, KeyPairProblem, SettingGroup, SettingType} from '@shared/types/settings/index.ts';
+import {formatDuration} from '@shared/utils/format.ts';
 
 // NOTA (dez/2026): os textos do painel de configurações: o nome de cada
-// grupo, a dica de cada formato, o que cada variável faz e o nome de cada
-// fonte (a API manda os nomes técnicos).
+// grupo, a dica de cada formato, o que cada variável faz, o nome de cada
+// opção e o de cada fonte (a API manda os nomes técnicos).
 
 export function settingGroupLabel(t: Translation['t'], group: SettingGroup): string {
     switch (group) {
@@ -89,6 +91,10 @@ export function settingTitle(t: Translation['t'], name: string): string {
             return t('Email server');
         case 'TMDB_TOKEN':
             return t('TMDB key');
+        case 'MOVIE_CACHE_SECONDS':
+            return t('How long the movies are kept (Redis)');
+        case 'REDIS_URL':
+            return t('Address of Redis');
         case 'SENTRY_DSN':
             return t('Error reports (Sentry)');
         case 'LOG_LEVEL':
@@ -135,6 +141,10 @@ export function settingDescription(t: Translation['t'], name: string): string {
             return t('How the API sends email.');
         case 'TMDB_TOKEN':
             return t('The key of the movie database (TMDB).');
+        case 'MOVIE_CACHE_SECONDS':
+            return t('Redis keeps each answer of TMDB for this long, for everybody: the lists open faster, and a change in TMDB takes at most this long to show. Disabled, every request goes to TMDB.');
+        case 'REDIS_URL':
+            return t('The address of Redis, which keeps the answers of TMDB for a few minutes.');
         case 'SENTRY_DSN':
             return t('Where the errors of the API are reported (empty = off).');
         case 'LOG_LEVEL':
@@ -154,6 +164,14 @@ export function settingDescription(t: Translation['t'], name: string): string {
         default:
             return '';
     }
+}
+
+/** O nome de uma opção para gente; a própria opção, quando ela já se explica (o nível dos logs). */
+export function settingChoiceLabel(t: Translation['t'], locale: Locale, name: string, choice: string): string {
+    const seconds: number = Number(choice);
+
+    if (name !== 'MOVIE_CACHE_SECONDS' || Number.isNaN(seconds)) return choice;
+    return seconds > 0 ? formatDuration(seconds, locale) : t('Disabled');
 }
 
 /** De onde vem um valor: "server", um arquivo .env, "vault", "default" ou "dotenv". */

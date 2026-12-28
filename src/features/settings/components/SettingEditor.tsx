@@ -1,7 +1,7 @@
 import type {Locale} from '@i18n/locales.ts';
 import type {Translation} from '@i18n/translation.ts';
 import {resetSetting, updateSetting} from '@settings/services/settings.service.ts';
-import {settingTypeHint} from '@settings/utils/settingLabels.ts';
+import {settingChoiceLabel, settingTypeHint} from '@settings/utils/settingLabels.ts';
 import {joinList, splitList} from '@settings/utils/settingLists.ts';
 import {isOn} from '@settings/utils/settingSwitch.ts';
 import {ErrorMessage} from '@shared/components/feedback/ErrorMessage.tsx';
@@ -118,7 +118,7 @@ export function SettingEditor({setting, onChanged}: { setting: Setting; onChange
                                 className={`${settingsClasses.option} ${choice === value ? settingsClasses.optionOn : settingsClasses.optionOff}`}
                                 onClick={(): void => setValue(choice)}
                             >
-                                {choice}
+                                {settingChoiceLabel(t, locale, setting.name, choice)}
                             </button>
                         ))}
                     </div>

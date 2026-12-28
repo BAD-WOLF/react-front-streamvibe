@@ -43,9 +43,29 @@ export type MailServerStatus = {
     error: string | null;
 };
 
+// data.redis of GET /{locale}/api/system/dependencies
+export type CacheServerStatus = {
+    /** null: desligado (seconds 0), ou um REDIS_URL com mais de um servidor. */
+    reachable: boolean | null;
+    latency_ms: number | null;
+    error: string | null;
+    version: string | null;
+    used_bytes: number | null;
+    /** Até onde a memória dele vai; null = sem limite. */
+    max_bytes: number | null;
+    /** Quantas respostas do TMDB estão guardadas agora. */
+    answers: number | null;
+    /** Desde que o Redis ligou: as perguntas que ele respondeu e as que foram ao TMDB. */
+    hits: number | null;
+    misses: number | null;
+    /** Por quanto tempo cada resposta fica guardada (MOVIE_CACHE_SECONDS); 0 = desligado. */
+    seconds: number;
+};
+
 // data of GET /{locale}/api/system/dependencies
 export type DependenciesStatus = {
     database: DatabaseStatus;
     tmdb: ExternalServiceStatus;
     mailer: MailServerStatus;
+    redis: CacheServerStatus;
 };

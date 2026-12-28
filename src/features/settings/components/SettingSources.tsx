@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
  *
  * NOTA (dez/2026): criado com as configurações do owner.
  */
-export function SettingSources({type, sources}: { type: SettingType; sources: SettingSource[] }): ReactElement {
+export function SettingSources({name, type, sources}: { name: string; type: SettingType; sources: SettingSource[] }): ReactElement {
     const {t}: Translation = useTranslation();
 
     if (sources.length === 0) return <p className={settingsClasses.muted}>{t('Not defined in the environment.')}</p>;
@@ -31,7 +31,7 @@ export function SettingSources({type, sources}: { type: SettingType; sources: Se
                 {sources.map((source: SettingSource): ReactElement => (
                     <tr key={source.origin}>
                         <td className={`${settingsClasses.sourceCell} whitespace-nowrap`}>{sourceOriginLabel(t, source.origin)}</td>
-                        <td className={settingsClasses.sourceCell}><SettingValue type={type} value={source.value} fingerprint={source.fingerprint}/></td>
+                        <td className={settingsClasses.sourceCell}><SettingValue name={name} type={type} value={source.value} fingerprint={source.fingerprint}/></td>
                         <td className={`${settingsClasses.sourceCell} ${settingsClasses.sourceActive}`}>{source.active ? t('In use') : ''}</td>
                     </tr>
                 ))}
