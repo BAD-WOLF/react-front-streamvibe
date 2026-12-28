@@ -42,7 +42,10 @@ WORKDIR /app
 # NOTA (nov/2026): o serve entra na imagem, numa versão fixa. Com o `npx serve`,
 # cada container novo baixava a versão mais recente do npm ao subir: sem acesso
 # ao npm naquele momento, o front não subia.
-RUN npm install -g serve@14.2.4
+#
+# NOTA (dez/2026): 14.2.8, era a 14.2.4, com quatro falhas graves conhecidas. O
+# .github/workflows/audit.yml confere esta versão todo dia.
+RUN npm install -g serve@14.2.8
 
 # copy only dist from build stage (no source, minimal)
 COPY --from=build /app/dist /app/dist
@@ -54,5 +57,11 @@ COPY --from=build /app/dist /app/dist
 # conferido, para um deploy novo valer na hora.
 COPY docker/serve.json /app/serve.json
 
+# NOTA (dez/2026): sem root, como a API em produção: ele só lê estes arquivos.
+USER node
+
 # Lightweight static server; -s: unknown routes get index.html (React Router)
-CMD ["serve", "-s", "dist", "-l", "5173", "-c", "/app/serve.json"]
+#
+# NOTA (dez/2026): -L: sem escrever cada endereço no log. O do link de troca de
+# senha leva o código dele, e com o código se troca a senha da conta.
+CMD ["serve", "-s", "dist", "-l", "5173", "-L", "-c", "/app/serve.json"]

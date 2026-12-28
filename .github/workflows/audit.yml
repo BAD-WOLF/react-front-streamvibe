@@ -5,7 +5,7 @@ name: Audit
 
 on:
   pull_request:
-    paths: ['package.json', 'yarn.lock', '.github/workflows/audit.yml']
+    paths: ['package.json', 'yarn.lock', 'docker/Dockerfile', '.github/workflows/audit.yml']
   schedule:
     - cron: '41 9 * * *'
 
@@ -31,3 +31,12 @@ jobs:
       # aberto na rede de quem desenvolve.
       - name: Every package (critical)
         run: yarn audit --level critical || (( ($? & 16) == 0 ))
+
+      # O que serve as páginas em produção vem do Dockerfile, fora do yarn.lock.
+      - name: Server of the pages (high or critical)
+        run: |
+          server="$(grep -oE 'serve@[0-9.]+' docker/Dockerfile)"
+          cd "$(mktemp -d)"
+          npm init -y > /dev/null
+          npm install --package-lock-only "$server"
+          npm audit --audit-level=high
