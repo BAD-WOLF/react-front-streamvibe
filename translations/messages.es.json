@@ -1487,6 +1487,39 @@
           }
         }
       }
+    },
+    "DSN": {
+      "of": {
+        "a": {
+          "Sentry": {
+            "project,": {
+              "like": {
+                "https://key@host/123.": {
+                  "It": {
+                    "is": {
+                      "public:": {
+                        "the": {
+                          "browser": {
+                            "of": {
+                              "the": {
+                                "visitors": {
+                                  "receives": {
+                                    "it.": "El DSN de un proyecto de Sentry, como https://clave@host/123. Es público: el navegador de quien visita el sitio lo recibe."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Log": {

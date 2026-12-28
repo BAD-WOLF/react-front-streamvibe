@@ -1486,6 +1486,39 @@
           }
         }
       }
+    },
+    "DSN": {
+      "of": {
+        "a": {
+          "Sentry": {
+            "project,": {
+              "like": {
+                "https://key@host/123.": {
+                  "It": {
+                    "is": {
+                      "public:": {
+                        "the": {
+                          "browser": {
+                            "of": {
+                              "the": {
+                                "visitors": {
+                                  "receives": {
+                                    "it.": "The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Log": {

@@ -10,4 +10,5 @@ export enum SettingType {
     HostList = 'host_list',
     OriginList = 'origin_list',
     Dsn = 'dsn',
+    SentryDsn = 'sentry_dsn',
 }

@@ -59,6 +59,8 @@ export function settingTypeHint(t: Translation['t'], type: SettingType): string 
             return t('One address at a time, like https://example.com.');
         case SettingType.Dsn:
             return t('A DSN like scheme://user:password@host:port.');
+        case SettingType.SentryDsn:
+            return t('The DSN of a Sentry project, like https://key@host/123. It is public: the browser of the visitors receives it.');
     }
 }
 

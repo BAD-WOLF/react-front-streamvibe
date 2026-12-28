@@ -34,6 +34,7 @@ function initialValue(setting: Setting): string {
         case SettingType.HostList:
         case SettingType.OriginList:
         case SettingType.Dsn:
+        case SettingType.SentryDsn:
             return current;
     }
 }
@@ -137,6 +138,7 @@ export function SettingEditor({setting, onChanged}: { setting: Setting; onChange
             case SettingType.Url:
             case SettingType.Regex:
             case SettingType.Dsn:
+            case SettingType.SentryDsn:
                 return (
                     <input
                         id={fieldId}
