@@ -87,7 +87,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
     return (
         <div ref={bannerRef} className={netflixHeroBannerClasses.container} style={{marginBottom: netflixHeroBannerStyles.marginBottom}}>
             {/* Background - Poster/Video */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                     key={currentMovie.id}
                     className={netflixHeroBannerClasses.backgroundContainer}
@@ -162,7 +162,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
             {/* Conteúdo */}
             <div className={netflixHeroBannerClasses.contentContainer}>
                 <div className={netflixHeroBannerClasses.contentInner}>
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                             key={currentMovie.id}
                             initial={netflixHeroBannerAnimations.contentInitial}
@@ -270,7 +270,7 @@ export function NetflixHeroBanner({movies, onPlay}: {
 
             {/* Loading Progress Bar */}
             <div className={netflixHeroBannerClasses.progressBarContainer}>
-                <div key={currentMovie.id} className={netflixHeroBannerClasses.progressBar} style={{width: `${Math.min(100, watched / BANNER_DURATION * 100)}%`}}/>
+                <div key={currentMovie.id} className={netflixHeroBannerClasses.progressBar} style={{transform: `scaleX(${Math.min(1, watched / BANNER_DURATION)})`}}/>
             </div>
 
             {/* Fade to content transition - Gradiente mais suave */}
