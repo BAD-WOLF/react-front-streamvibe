@@ -42,7 +42,10 @@ WORKDIR /app
 # NOTA (nov/2026): o serve entra na imagem, numa versão fixa. Com o `npx serve`,
 # cada container novo baixava a versão mais recente do npm ao subir: sem acesso
 # ao npm naquele momento, o front não subia.
-RUN npm install -g serve@14.2.4
+#
+# NOTA (dez/2026): 14.2.8, era a 14.2.4, com quatro falhas graves conhecidas. O
+# .github/workflows/audit.yml confere esta versão todo dia.
+RUN npm install -g serve@14.2.8
 
 # copy only dist from build stage (no source, minimal)
 COPY --from=build /app/dist /app/dist
