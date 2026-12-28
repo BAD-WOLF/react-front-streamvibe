@@ -59,7 +59,9 @@ const MEASURE_MS: number = 1_500;
  *
  * NOTA (dez/2026): guarda a leitura anterior, para medir o uso de CPU, e
  * uma leitura que falha não apaga mais a última que deu certo (a aba
- * piscava entre o erro e a espera a cada 5 s com a API fora do ar).
+ * piscava entre o erro e a espera a cada 5 s com a API fora do ar). E a
+ * atualização automática espera a leitura que ainda não chegou: antes a
+ * cancelava, e com a API lenta (mais de 5 s) a aba nunca saía da espera.
  */
 export function usePanelData<T>(task: AsyncTask<T>, key: string, {intervalMs, measures = false}: PanelRefresh, {auto, tick}: PanelTabProps): PanelData<T> {
     const {data: attempt, loading, reload}: AsyncState<Attempt<T>> = useAsync<Attempt<T>>(
@@ -74,6 +76,7 @@ export function usePanelData<T>(task: AsyncTask<T>, key: string, {intervalMs, me
     );
     const [history, setHistory]: [History<T> | null, Dispatch<SetStateAction<History<T> | null>>] = useState<History<T> | null>(null);
     const mountedTick: RefObject<number> = useRef<number>(tick);
+    const loadingRef: RefObject<boolean> = useRef<boolean>(loading);
     const readings: History<T> | null = history !== null && history.key === key ? history : null;
     const needsSecondReading: boolean = measures && readings !== null && readings.previous === null;
 
@@ -87,6 +90,10 @@ export function usePanelData<T>(task: AsyncTask<T>, key: string, {intervalMs, me
             previous: last !== null && last.key === readKey ? last.current : null,
         }));
     }, [attempt]);
+
+    useEffect((): void => {
+        loadingRef.current = loading;
+    }, [loading]);
 
     useEffect((): void => {
         if (tick !== mountedTick.current) reload();
@@ -104,7 +111,7 @@ export function usePanelData<T>(task: AsyncTask<T>, key: string, {intervalMs, me
         if (!auto || intervalMs === null) return undefined;
 
         const timer: number = window.setInterval((): void => {
-            if (document.visibilityState === 'visible') reload();
+            if (document.visibilityState === 'visible' && !loadingRef.current) reload();
         }, intervalMs);
 
         return (): void => window.clearInterval(timer);

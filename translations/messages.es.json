@@ -3251,41 +3251,6 @@
         }
       }
     },
-    "OPcache": {
-      "extension": {
-        "is": {
-          "not": {
-            "in": {
-              "the": {
-                "PHP": {
-                  "of": {
-                    "this": {
-                      "container": {
-                        "(the": {
-                          "development": {
-                            "image,": {
-                              "docker/Dockerfile.minimal,": {
-                                "does": {
-                                  "not": {
-                                    "install": {
-                                      "it).": "La extensión OPcache no está en el PHP de este contenedor (la imagen de desarrollo, docker/Dockerfile.minimal, no la instala)."
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "origins": {
       "of": {
         "the": {
@@ -3875,6 +3840,35 @@
       "does": {
         "not": {
           "exist.": "Esta página no existe."
+        }
+      }
+    },
+    "PHP": {
+      "does": {
+        "not": {
+          "have": {
+            "the": {
+              "OPcache": {
+                "extension:": {
+                  "it": {
+                    "compiles": {
+                      "the": {
+                        "code": {
+                          "again": {
+                            "on": {
+                              "every": {
+                                "request.": "Este PHP no tiene la extensión OPcache: compila el código de nuevo en cada petición."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

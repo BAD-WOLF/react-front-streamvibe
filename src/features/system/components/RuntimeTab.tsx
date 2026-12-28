@@ -85,7 +85,7 @@ function OpcacheCard({opcache}: { opcache: OpcacheInfo | null }): ReactElement {
             </div>
             {opcache === null && (
                 <p className={systemClasses.cardText}>
-                    {t('The OPcache extension is not in the PHP of this container (the development image, docker/Dockerfile.minimal, does not install it).')}
+                    {t('This PHP does not have the OPcache extension: it compiles the code again on every request.')}
                 </p>
             )}
             {opcache !== null && !opcache.enabled && (
