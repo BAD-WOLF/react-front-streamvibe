@@ -57,6 +57,9 @@ COPY --from=build /app/dist /app/dist
 # conferido, para um deploy novo valer na hora.
 COPY docker/serve.json /app/serve.json
 
+# NOTA (dez/2026): sem root, como a API em produção: ele só lê estes arquivos.
+USER node
+
 # Lightweight static server; -s: unknown routes get index.html (React Router)
 #
 # NOTA (dez/2026): -L: sem escrever cada endereço no log. O do link de troca de
