@@ -1,1795 +1,22 @@
 {
-  "Page": {
-    "not": {
-      "found": "Página não encontrada"
-    },
-    "{{page}}": {
-      "of": {
-        "{{total}}": "Página {{page}} de {{total}}"
-      }
-    }
+  "(empty)": "(vazio)",
+  "(not": {
+    "defined)": "(não definida)"
   },
-  "This": {
-    "page": {
-      "does": {
-        "not": {
-          "exist.": "Esta página não existe."
-        }
-      }
-    },
-    "link": {
-      "works": {
-        "until": {
-          "{{date}}.": "Este link vale até {{date}}."
-        }
-      },
-      "is": {
-        "invalid": {
-          "or": {
-            "was": {
-              "already": {
-                "used.": "Este link é inválido ou já foi usado."
-              }
-            },
-            "expired.": {
-              "Ask": {
-                "for": {
-                  "a": {
-                    "new": {
-                      "one": {
-                        "below.": "Este link é inválido ou venceu. Peça outro abaixo."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "has": {
-        "expired.": "Este link venceu."
-      }
-    },
-    "confirmation": {
-      "link": {
-        "is": {
-          "incomplete.": {
-            "Ask": {
-              "for": {
-                "a": {
-                  "new": {
-                    "one": {
-                      "below.": "Este link de confirmação está incompleto. Peça outro abaixo."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "email": {
-      "was": {
-        "already": {
-          "confirmed.": "Este email já tinha sido confirmado."
-        }
-      }
-    },
-    "week": "Na semana",
-    "cannot": {
-      "be": {
-        "undone.": "Isso não pode ser desfeito."
-      }
-    },
-    "server": {
-      "does": {
-        "not": {
-          "allow": {
-            "changing": {
-              "these": {
-                "keys": {
-                  "here:": {
-                    "change": {
-                      "them": {
-                        "on": {
-                          "the": {
-                            "server": {
-                              "and": {
-                                "deploy": {
-                                  "again.": "Este servidor não deixa trocar estas chaves por aqui: troque no servidor e faça o deploy de novo."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "kind": {
-      "of": {
-        "MAILER_DSN": {
-          "can": {
-            "only": {
-              "be": {
-                "checked": {
-                  "by": {
-                    "sending": {
-                      "an": {
-                        "email.": "Este tipo de MAILER_DSN só dá para conferir enviando um email."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Go": {
-    "to": {
-      "the": {
-        "home": {
-          "page": "Ir para o início"
-        }
-      },
-      "slide": "Ir para o destaque"
-    }
-  },
-  "Checking": {
-    "your": {
-      "session…": "Verificando sua sessão…"
-    },
-    "the": {
-      "link...": "Conferindo o link...",
-      "API...": "Verificando a API..."
-    }
-  },
-  "Change": {
-    "password": "Trocar a senha",
-    "role": "Mudar o papel",
-    "it": {
-      "here": "Mudar aqui"
-    }
-  },
-  "We": {
-    "will": {
-      "email": {
-        "you": {
-          "a": {
-            "link": {
-              "to": {
-                "set": {
-                  "a": {
-                    "new": {
-                      "password.": {
-                        "After": {
-                          "the": {
-                            "change,": {
-                              "every": {
-                                "session": {
-                                  "of": {
-                                    "your": {
-                                      "account": {
-                                        "is": {
-                                          "closed.": "Vamos enviar por email um link para você definir uma senha nova. Depois da troca, todas as sessões da sua conta são encerradas."
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "sent": {
-      "the": {
-        "link": {
-          "to": {
-            "{{email}}.": "Enviamos o link para {{email}}."
-          }
-        }
-      },
-      "an": {
-        "email": {
-          "to": {
-            "{{email}}.": {
-              "Open": {
-                "it": {
-                  "to": {
-                    "continue.": "Enviamos um email para {{email}}. Abra-o para continuar."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Sending...": "Enviando...",
-  "Send": {
-    "me": {
-      "the": {
-        "link": "Me envie o link"
-      }
-    },
-    "password": {
-      "reset": {
-        "email": "Enviar o email de troca de senha"
-      }
-    },
-    "again": {
-      "in": {
-        "{{seconds}}s": "Enviar de novo em {{seconds}}s"
-      }
-    },
-    "the": {
-      "confirmation": {
-        "email": {
-          "again": "Enviar o email de confirmação de novo"
-        }
-      },
-      "two": {
-        "files": {
-          "of": {
-            "the": {
-              "pair": {
-                "(PEM,": {
-                  "RSA": {
-                    "of": {
-                      "2048": {
-                        "bits": {
-                          "or": {
-                            "more).": {
-                              "The": {
-                                "current": {
-                                  "one": {
-                                    "is": {
-                                      "kept": {
-                                        "in": {
-                                          "a": {
-                                            "backup.": "Envie os dois arquivos do par (PEM, RSA de 2048 bits ou mais). O atual fica guardado em um backup."
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "decrypt.private.php": {
-        "and": {
-          "encrypt.public.php": {
-            "files": {
-              "of": {
-                "the": {
-                  "vault.": {
-                    "The": {
-                      "current": {
-                        "ones": {
-                          "are": {
-                            "kept": {
-                              "in": {
-                                "a": {
-                                  "backup.": "Envie os arquivos decrypt.private.php e encrypt.public.php do cofre. Os atuais ficam guardados numa cópia."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "and": {
-      "use": "Enviar e usar"
-    }
-  },
-  "Type": {
-    "a": {
-      "valid": {
-        "account": {
-          "id": {
-            "(a": {
-              "positive": {
-                "whole": {
-                  "number).": "Digite um id de conta válido (um número inteiro positivo)."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "the": {
-      "email": {
-        "of": {
-          "your": {
-            "account": {
-              "and": {
-                "we": {
-                  "will": {
-                    "send": {
-                      "you": {
-                        "a": {
-                          "link": {
-                            "to": {
-                              "set": {
-                                "a": {
-                                  "new": {
-                                    "password.": "Digite o email da sua conta e enviaremos um link para você definir uma senha nova."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "new": {
-        "value": "Digite o valor novo"
-      },
-      "password": {
-        "you": {
-          "created": {
-            "to": {
-              "confirm": {
-                "your": {
-                  "email": {
-                    "and": {
-                      "log": {
-                        "in.": "Digite a senha que você criou para confirmar o seu email e entrar."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "something": {
-      "to": {
-        "search.": "Digite algo para buscar."
-      }
-    }
-  },
-  "Active": {
-    "password": {
-      "reset": {
-        "requests": "Pedidos de troca de senha ativos"
-      }
-    }
-  },
-  "As": {
-    "an": {
-      "administrator,": {
-        "you": {
-          "can": {
-            "look": {
-              "up": {
-                "the": {
-                  "requests": {
-                    "of": {
-                      "any": {
-                        "account": {
-                          "by": {
-                            "its": {
-                              "id.": "Como administrador, você pode consultar os pedidos de qualquer conta pelo id."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "You": {
-    "can": {
-      "look": {
-        "up": {
-          "the": {
-            "requests": {
-              "of": {
-                "your": {
-                  "own": {
-                    "account.": "Você pode consultar os pedidos da sua própria conta."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "now": {
-        "log": {
-          "in": {
-            "with": {
-              "your": {
-                "new": {
-                  "password.": "Agora você já pode entrar com a senha nova."
-                }
-              }
-            }
-          }
-        }
-      },
-      "see": {
-        "this": {
-          "account,": {
-            "but": {
-              "not": {
-                "change": {
-                  "it:": {
-                    "it": {
-                      "is": {
-                        "your": {
-                          "own,": {
-                            "or": {
-                              "its": {
-                                "role": {
-                                  "is": {
-                                    "not": {
-                                      "below": {
-                                        "yours.": "Você pode ver esta conta, mas não alterá-la: ela é a sua, ou o papel dela não está abaixo do seu."
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "will": {
-      "be": {
-        "redirected": {
-          "shortly...": "Você será redirecionado em instantes..."
-        }
-      }
-    },
-    "must": {
-      "agree": {
-        "to": {
-          "the": {
-            "terms": {
-              "of": {
-                "use.": "Você precisa aceitar os termos de uso."
-              }
-            }
-          }
-        }
-      }
-    },
-    "have": {
-      "not": {
-        "changed": {
-          "anything": {
-            "yet.": "Você ainda não mudou nada."
-          }
-        }
-      }
-    }
-  },
-  "Account": {
-    "id": "Id da conta",
-    "role": "Papel da conta",
-    "details": "Dados da conta",
-    "blocked": "Conta bloqueada",
-    "unblocked": "Conta desbloqueada",
-    "deleted": "Conta excluída"
-  },
-  "Look": {
-    "up": "Consultar"
-  },
-  "No": {
-    "active": {
-      "requests": {
-        "for": {
-          "account": {
-            "{{id}}.": "Nenhum pedido ativo para a conta {{id}}."
-          }
-        }
-      }
-    },
-    "images.": "Nenhuma imagem.",
-    "videos": {
-      "in": {
-        "this": {
-          "language.": "Nenhum vídeo neste idioma."
-        }
-      }
-    },
-    "movies": {
-      "found.": "Nenhum filme encontrado."
-    },
-    "credits": {
-      "here.": "Nenhum crédito aqui."
-    },
-    "biography": {
-      "in": {
-        "this": {
-          "language.": "Sem biografia neste idioma."
-        }
-      }
-    },
-    "account": {
-      "matches": {
-        "these": {
-          "filters.": "Nenhuma conta com esses filtros."
-        }
-      }
-    },
-    "entry": {
-      "matches": {
-        "these": {
-          "filters.": "Nenhuma entrada com esses filtros."
-        }
-      }
-    },
-    "log": {
-      "file": {
-        "in": {
-          "{{directory}}.": "Nenhum arquivo de log em {{directory}}."
-        }
-      }
-    },
-    "line": {
-      "matches": {
-        "these": {
-          "filters.": "Nenhuma linha com esses filtros."
-        }
-      }
-    },
-    "limit": "Sem limite",
-    "longer": {
-      "supported": "Sem suporte"
-    },
-    "disk": {
-      "to": {
-        "show.": "Nenhum disco para mostrar."
-      }
-    },
-    "swap.": "Sem swap.",
-    "cgroup": {
-      "to": {
-        "read:": {
-          "the": {
-            "API": {
-              "is": {
-                "not": {
-                  "in": {
-                    "a": {
-                      "container,": {
-                        "or": {
-                          "/sys/fs/cgroup": {
-                            "is": {
-                              "not": {
-                                "mounted.": "Sem cgroup para ler: a API não está num contêiner, ou o /sys/fs/cgroup não está montado."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "setting": {
-      "matches": {
-        "this": {
-          "search.": "Nenhuma configuração bate com essa busca."
-        }
-      }
-    },
-    "open": {
-      "session.": "Nenhuma sessão aberta."
-    },
-    "process": {
-      "matches": {
-        "this": {
-          "search.": "Nenhum processo com essa busca."
-        }
-      }
-    },
-    "network": {
-      "interface": {
-        "to": {
-          "show.": "Nenhuma placa de rede para mostrar."
-        }
-      }
-    },
-    "answer": {
-      "from": {
-        "this": {
-          "address": "Este endereço não respondeu"
-        }
-      }
-    }
-  },
-  "Requested": {
-    "at": "Pedido em",
-    "on": {
-      "{{requested}},": {
-        "valid": {
-          "until": {
-            "{{expires}}": "Pedido em {{requested}}, vale até {{expires}}"
-          }
-        }
-      }
-    }
-  },
-  "Expires": {
-    "at": "Vence em"
-  },
-  "Session": "Sessão",
-  "Email": {
-    "address": "Endereço de email",
-    "confirmed": "Email confirmado",
-    "confirmed!": {
-      "Your": {
-        "account": {
-          "is": {
-            "ready.": "Email confirmado! Sua conta está pronta."
-          }
-        }
-      }
-    },
-    "is": {
-      "required.": "O email é obrigatório."
-    },
-    "confirmation": "Confirmação do email",
-    "or": {
-      "id": "Email ou id"
-    },
-    "server": "Servidor de email"
-  },
-  "Confirmed": "Confirmado",
-  "Not": {
-    "confirmed": {
-      "yet": "Ainda não confirmado"
-    },
-    "found.": "Não encontrado.",
-    "blocked": "Não bloqueada",
-    "installed": "Não instalado",
-    "defined": {
-      "in": {
-        "the": {
-          "environment.": "Não definida no ambiente."
-        }
-      }
-    },
-    "checked": "Não conferido"
-  },
-  "Access": {
-    "token": {
-      "valid": {
-        "until": "Token de acesso vale até"
-      }
-    },
-    "denied": "Acesso negado"
-  },
-  "The": {
-    "access": {
-      "token": {
-        "lasts": {
-          "15": {
-            "minutes": {
-              "and": {
-                "is": {
-                  "renewed": {
-                    "automatically": {
-                      "while": {
-                        "your": {
-                          "session": {
-                            "is": {
-                              "open": {
-                                "(up": {
-                                  "to": {
-                                    "30": {
-                                      "days": {
-                                        "without": {
-                                          "use).": "O token de acesso dura 15 minutos e é renovado sozinho enquanto a sessão estiver aberta (até 30 dias sem uso)."
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "download": {
-      "failed.": {
-        "Please": {
-          "try": {
-            "again.": "O download falhou. Tente de novo."
-          }
-        }
-      }
-    },
-    "search": {
-      "can": {
-        "have": {
-          "up": {
-            "to": {
-              "255": {
-                "characters.": "A busca pode ter até 255 caracteres."
-              }
-            }
-          }
-        }
-      }
-    },
-    "server": {
-      "is": {
-        "unavailable": {
-          "right": {
-            "now.": {
-              "Please": {
-                "try": {
-                  "again": {
-                    "later.": "O servidor está indisponível agora. Tente de novo mais tarde."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "not": {
-          "answering": {
-            "yet.": {
-              "Trying": {
-                "again…": "O servidor ainda não respondeu. Tentando de novo…"
-              }
-            }
-          }
-        }
-      },
-      "creates": {
-        "a": {
-          "new": {
-            "pair": {
-              "and": {
-                "starts": {
-                  "using": {
-                    "it.": {
-                      "The": {
-                        "current": {
-                          "one": {
-                            "is": {
-                              "kept": {
-                                "in": {
-                                  "a": {
-                                    "backup.": "O servidor cria um par novo e já passa a usá-lo. O atual fica guardado em um backup."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "account": {
-      "is": {
-        "blocked;": {
-          "sessions": {
-            "ended:": {
-              "{{count}}._one": "A conta foi bloqueada; sessões encerradas: {{count}}.",
-              "{{count}}._many": "A conta foi bloqueada; sessões encerradas: {{count}}.",
-              "{{count}}._other": "A conta foi bloqueada; sessões encerradas: {{count}}."
-            }
-          }
-        },
-        "unblocked.": "A conta foi desbloqueada."
-      },
-      "cannot": {
-        "log": {
-          "in": {
-            "until": {
-              "the": {
-                "email": {
-                  "is": {
-                    "confirmed.": "A conta não consegue entrar enquanto o email não for confirmado."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "can": {
-        "log": {
-          "in": {
-            "again;": {
-              "the": {
-                "block": {
-                  "reason": {
-                    "stays": {
-                      "in": {
-                        "the": {
-                          "audit": {
-                            "log.": "A conta volta a poder entrar; o motivo do bloqueio fica no log de auditoria."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "{{email}}": {
-        "was": {
-          "deleted.": "A conta {{email}} foi excluída."
-        }
-      }
-    },
-    "role": {
-      "is": {
-        "now": {
-          "{{role}}.": "O papel agora é {{role}}."
-        }
-      }
-    },
-    "email": {
-      "of": {
-        "the": {
-          "account": {
-            "is": {
-              "confirmed.": "O email da conta foi confirmado."
-            }
-          }
-        }
-      }
-    },
-    "confirmation": {
-      "email": {
-        "was": {
-          "sent": {
-            "again.": "O email de confirmação foi enviado de novo."
-          }
-        }
-      }
-    },
-    "account,": {
-      "its": {
-        "password": {
-          "reset": {
-            "requests": {
-              "and": {
-                "its": {
-                  "sessions": {
-                    "are": {
-                      "deleted.": {
-                        "The": {
-                          "audit": {
-                            "log": {
-                              "keeps": {
-                                "its": {
-                                  "entries.": "A conta, os pedidos de troca de senha e as sessões dela são excluídos. O log de auditoria mantém as entradas."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "OPcache": {
-      "extension": {
-        "is": {
-          "not": {
-            "in": {
-              "the": {
-                "PHP": {
-                  "of": {
-                    "this": {
-                      "container": {
-                        "(the": {
-                          "development": {
-                            "image,": {
-                              "docker/Dockerfile.minimal,": {
-                                "does": {
-                                  "not": {
-                                    "install": {
-                                      "it).": "A extensão do OPcache não está no PHP deste contêiner (a imagem de desenvolvimento, docker/Dockerfile.minimal, não a instala)."
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "server,": {
-      "PHP,": {
-        "the": {
-          "dependencies,": {
-            "the": {
-              "processes": {
-                "and": {
-                  "the": {
-                    "logs": {
-                      "of": {
-                        "the": {
-                          "API,": {
-                            "read": {
-                              "on": {
-                                "the": {
-                                  "spot.": "O servidor, o PHP, as dependências, os processos e os logs da API, lidos na hora."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "environment": {
-      "the": {
-        "API": {
-          "runs": {
-            "in.": "O ambiente em que a API roda."
-          }
-        }
-      }
-    },
-    "value": {
-      "saved": {
-        "in": {
-          "this": {
-            "panel": {
-              "no": {
-                "longer": {
-                  "opens": {
-                    "(the": {
-                      "APP_SECRET": {
-                        "changed),": {
-                          "so": {
-                            "the": {
-                              "environment": {
-                                "counts.": {
-                                  "Save": {
-                                    "it": {
-                                      "again": {
-                                        "or": {
-                                          "remove": {
-                                            "it.": "O valor gravado neste painel não abre mais (o APP_SECRET mudou), então vale o do ambiente. Grave de novo ou remova."
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "front": {
-      "reads": {
-        "these": {
-          "when": {
-            "it": {
-              "opens:": {
-                "a": {
-                  "change": {
-                    "shows": {
-                      "after": {
-                        "the": {
-                          "page": {
-                            "is": {
-                              "reloaded.": {
-                                "The": {
-                                  "allowed": {
-                                    "hosts": {
-                                      "are": {
-                                        "for": {
-                                          "the": {
-                                            "dev": {
-                                              "server": {
-                                                "of": {
-                                                  "the": {
-                                                    "front,": {
-                                                      "which": {
-                                                        "restarts": {
-                                                          "by": {
-                                                            "itself.": "O front lê estas quando abre: uma mudança aparece depois de recarregar a página. Os hosts aceitos são do servidor de dev do front, que reinicia sozinho."
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "address": {
-      "of": {
-        "the": {
-          "front": {
-            "in": {
-              "the": {
-                "links": {
-                  "of": {
-                    "the": {
-                      "emails.": "O endereço do front nos links dos emails."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "database.": "O endereço do banco de dados.",
-          "API": {
-            "for": {
-              "the": {
-                "front": {
-                  "(empty": {
-                    "=": {
-                      "the": {
-                        "one": {
-                          "of": {
-                            "its": {
-                              "build).": "O endereço da API para o front (vazio = o do build dele)."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "key": {
-      "of": {
-        "the": {
-          "API:": {
-            "signatures,": {
-              "and": {
-                "the": {
-                  "encryption": {
-                    "of": {
-                      "the": {
-                        "secrets": {
-                          "saved": {
-                            "here.": "A chave da API: assinaturas, e a criptografia dos segredos gravados aqui."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "movie": {
-            "database": {
-              "(TMDB).": "A chave da base de filmes (TMDB)."
-            }
-          }
-        }
-      }
-    },
-    "origins": {
-      "that": {
-        "can": {
-          "call": {
-            "the": {
-              "API": {
-                "from": {
-                  "a": {
-                    "browser.": "As origens que podem chamar a API de um navegador."
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "of": {
-        "the": {
-          "images": {
-            "of": {
-              "the": {
-                "front,": {
-                  "besides": {
-                    "the": {
-                      "API.": "As origens das imagens do front, além da API."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "frames": {
-            "of": {
-              "the": {
-                "front": {
-                  "(the": {
-                    "trailers).": "As origens dos frames do front (os trailers)."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "session": {
-      "cookie": {
-        "only": {
-          "over": {
-            "HTTPS.": "O cookie da sessão só por HTTPS."
-          }
-        }
-      },
-      "is": {
-        "over.": "A sessão foi encerrada."
-      }
-    },
-    "private": {
-      "key": {
-        "that": {
-          "signs": {
-            "the": {
-              "login": {
-                "tokens.": "A chave privada que assina os tokens de login."
-              }
-            }
-          }
-        }
-      },
-      "file": {
-        "does": {
-          "not": {
-            "open": {
-              "with": {
-                "the": {
-                  "passphrase": {
-                    "of": {
-                      "the": {
-                        "environment:": {
-                          "nobody": {
-                            "can": {
-                              "log": {
-                                "in.": "O arquivo privado não abre com a senha do ambiente: ninguém consegue entrar."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "public": {
-      "key": {
-        "that": {
-          "checks": {
-            "the": {
-              "login": {
-                "tokens.": "A chave pública que confere os tokens de login."
-              }
-            }
-          }
-        }
-      },
-      "file": {
-        "is": {
-          "not": {
-            "a": {
-              "valid": {
-                "key:": {
-                  "every": {
-                    "login": {
-                      "is": {
-                        "refused.": "O arquivo público não é uma chave válida: todo login é recusado."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "passphrase": {
-      "of": {
-        "the": {
-          "private": {
-            "key.": "A senha da chave privada."
-          }
-        }
-      }
-    },
-    "lowest": {
-      "level": {
-        "written": {
-          "to": {
-            "the": {
-              "log": {
-                "file.": "O nível mais baixo gravado no arquivo de log."
-              }
-            }
-          }
-        }
-      }
-    },
-    "hosts": {
-      "the": {
-        "dev": {
-          "server": {
-            "of": {
-              "the": {
-                "front": {
-                  "accepts.": "Os hosts que o servidor de dev do front aceita."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "new": {
-      "keys": {
-        "are": {
-          "in": {
-            "use.": "As chaves novas já estão em uso."
-          }
-        }
-      }
-    },
-    "pair": {
-      "that": {
-        "signs": {
-          "the": {
-            "login": {
-              "of": {
-                "every": {
-                  "account.": {
-                    "Changing": {
-                      "it": {
-                        "does": {
-                          "not": {
-                            "end": {
-                              "the": {
-                                "sessions.": "O par que assina o login de todas as contas. Trocar não encerra as sessões."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "protects": {
-          "the": {
-            "secrets": {
-              "of": {
-                "this": {
-                  "environment": {
-                    "(config/secrets).": {
-                      "Changing": {
-                        "it": {
-                          "keeps": {
-                            "their": {
-                              "values.": "O par que protege os segredos deste ambiente (config/secrets). Trocar não muda o valor deles."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "two": {
-      "files": {
-        "are": {
-          "not": {
-            "a": {
-              "pair:": {
-                "every": {
-                  "login": {
-                    "is": {
-                      "refused.": "Os dois arquivos não formam um par: todo login é recusado."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "keys": {
-        "of": {
-          "the": {
-            "vault": {
-              "are": {
-                "not": {
-                  "a": {
-                    "pair:": {
-                      "a": {
-                        "new": {
-                          "secret": {
-                            "could": {
-                              "not": {
-                                "be": {
-                                  "read.": "As duas chaves do cofre não são um par: um segredo novo não poderia ser lido."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "DSN": {
-      "of": {
-        "a": {
-          "Sentry": {
-            "project,": {
-              "like": {
-                "https://key@host/123.": {
-                  "It": {
-                    "is": {
-                      "public:": {
-                        "the": {
-                          "browser": {
-                            "of": {
-                              "the": {
-                                "visitors": {
-                                  "receives": {
-                                    "it.": "O DSN de um projeto do Sentry, como https://chave@host/123. É público: o navegador de quem visita o site o recebe."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Log": {
-    "out": "Sair",
-    "In": "Entrar",
-    "in": "Entrar",
-    "file": "Arquivo de log",
-    "lines": "Linhas do log"
-  },
-  "Check": {
-    "your": {
-      "email": "Confira seu email"
-    }
-  },
-  "My": {
-    "account": "Minha conta"
-  },
-  "Illustration": "Ilustração",
-  "Tell": {
-    "me": {
-      "your": {
-        "password": "Sua senha"
-      }
-    }
-  },
-  "Confirm": {
-    "Password": "Confirme a senha",
-    "new": {
-      "password": "Confirme a senha nova"
-    },
-    "your": {
-      "email": "Confirme seu email"
-    },
-    "my": {
-      "email": "Confirmar meu email"
-    },
-    "the": {
-      "email": "Confirmar o email"
-    }
-  },
-  "I": {
-    "agree": {
-      "to": {
-        "the": {
-          "terms": {
-            "of": {
-              "use": {
-                "and": {
-                  "the": {
-                    "privacy": {
-                      "policy.": "Aceito os termos de uso e a política de privacidade."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "already": {
-      "confirmed,": {
-        "log": {
-          "in": "Já confirmei, entrar"
-        }
-      }
-    },
+  "{{address}}": {
     "did": {
       "not": {
-        "ask": {
-          "for": {
-            "this:": {
-              "cancel": {
-                "the": {
-                  "link": "Não pedi isso: cancelar o link"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Please": {
-    "wait...": "Aguarde..."
-  },
-  "Register": "Cadastrar",
-  "Forgot": {
-    "your": {
-      "password?": "Esqueceu a senha?"
-    }
-  },
-  "Didn't": {
-    "get": {
-      "the": {
-        "confirmation": {
-          "email?": "Não recebeu o email de confirmação?"
-        }
-      }
-    }
-  },
-  "Login": {
-    "successful!": "Login feito!",
-    "session": {
-      "only": {
-        "over": {
-          "HTTPS": "Sessão de login só por HTTPS"
-        }
-      }
-    },
-    "keys": "Chaves do login"
-  },
-  "Your": {
-    "account": {
-      "does": {
-        "not": {
-          "have": {
-            "access": {
-              "to": {
-                "this": {
-                  "page.": "Sua conta não tem acesso a esta página."
-                }
-              }
-            }
-          }
-        }
-      },
-      "password": "A senha da sua conta"
-    },
-    "email": "Seu email",
-    "password": {
-      "has": {
-        "been": {
-          "successfully": {
-            "changed!": "Sua senha foi trocada!"
-          }
-        }
-      }
-    },
-    "session": {
-      "has": {
-        "expired.": {
-          "Please": {
-            "log": {
-              "in": {
-                "again.": "Sua sessão venceu. Entre de novo."
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Waiting": {
-    "for": {
-      "the": {
-        "disk": "Esperando o disco"
-      }
-    }
-  },
-  "Coming": {
-    "soon": "Em breve"
-  },
-  "Continue": {
-    "with": "Continuar com"
-  },
-  "Doesn't": {
-    "have": {
-      "an": {
-        "account?": "Não tem conta?"
-      }
-    }
-  },
-  "Already": {
-    "have": {
-      "an": {
-        "account?": "Já tem conta?"
-      }
-    }
-  },
-  "Sign": {
-    "up": "Cadastre-se"
-  },
-  "Password": {
-    "is": {
-      "required.": "A senha é obrigatória.",
-      "too": {
-        "weak:": {
-          "make": {
-            "it": {
-              "longer": {
-                "or": {
-                  "mix": {
-                    "upper": {
-                      "and": {
-                        "lower": {
-                          "case": {
-                            "letters,": {
-                              "numbers": {
-                                "and": {
-                                  "symbols.": "Senha fraca demais: use uma senha maior ou misture letras maiúsculas e minúsculas, números e símbolos."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "must": {
-      "be": {
-        "at": {
-          "least": {
-            "{{count}}": {
-              "characters": {
-                "long._one": "A senha precisa ter pelo menos {{count}} caractere.",
-                "long._many": "A senha precisa ter pelo menos {{count}} caracteres.",
-                "long._other": "A senha precisa ter pelo menos {{count}} caracteres."
-              }
-            }
-          }
-        }
-      }
-    },
-    "cannot": {
-      "be": {
-        "longer": {
-          "than": {
-            "{{count}}": {
-              "characters._one": "A senha pode ter no máximo {{count}} caractere.",
-              "characters._many": "A senha pode ter no máximo {{count}} caracteres.",
-              "characters._other": "A senha pode ter no máximo {{count}} caracteres."
-            }
-          }
-        }
-      }
-    }
-  },
-  "Passwords": {
-    "do": {
-      "not": {
-        "match.": "As senhas não conferem."
-      }
-    }
-  },
-  "For": {
-    "your": {
-      "safety,": {
-        "every": {
-          "session": {
-            "of": {
-              "your": {
-                "account": {
-                  "was": {
-                    "closed;": {
-                      "log": {
-                        "in": {
-                          "again": {
-                            "on": {
-                              "each": {
-                                "device.": "Por segurança, todas as sessões da sua conta foram encerradas; entre de novo em cada aparelho."
-                              }
-                            }
+        "answer": {
+          "when": {
+            "this": {
+              "page": {
+                "opened,": {
+                  "so": {
+                    "the": {
+                      "front": {
+                        "stays": {
+                          "on": {
+                            "{{current}}.": "{{address}} não respondeu quando esta página abriu, então o front continua em {{current}}."
                           }
                         }
                       }
@@ -1803,52 +30,133 @@
       }
     }
   },
-  "It": {
-    "works": {
-      "until": {
-        "{{date}}.": "Ele vale até {{date}}."
+  "{{age}}": {
+    "years": {
+      "old": "{{age}} anos"
+    }
+  },
+  "{{amount}}": {
+    "in": {
+      "the": {
+        "list": "{{amount}} na lista"
+      }
+    }
+  },
+  "{{count}}": {
+    "accounts": {
+      "found_one": "{{count}} conta encontrada",
+      "found_many": "{{count}} contas encontradas",
+      "found_other": "{{count}} contas encontradas"
+    },
+    "in": {
+      "30": {
+        "days_one": "{{count}} em 30 dias",
+        "days_many": "{{count}} em 30 dias",
+        "days_other": "{{count}} em 30 dias"
+      }
+    },
+    "movies_one": "{{count}} filme",
+    "movies_many": "{{count}} filmes",
+    "movies_other": "{{count}} filmes",
+    "processes_one": "{{count}} processo",
+    "processes_many": "{{count}} processos",
+    "processes_other": "{{count}} processos",
+    "results": {
+      "for": {
+        "\"{{query}}\"_one": "{{count}} resultado para \"{{query}}\"",
+        "\"{{query}}\"_many": "{{count}} resultados para \"{{query}}\"",
+        "\"{{query}}\"_other": "{{count}} resultados para \"{{query}}\""
+      }
+    },
+    "votes_one": "{{count}} voto",
+    "votes_many": "{{count}} votos",
+    "votes_other": "{{count}} votos"
+  },
+  "{{name}}": {
+    "no": {
+      "longer": {
+        "has": {
+          "an": {
+            "override:": {
+              "the": {
+                "environment": {
+                  "counts": {
+                    "again.": "{{name}} não tem mais valor no painel: vale de novo o do ambiente."
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "was": {
-      "over": {
-        "already.": "Ela já tinha acabado."
+      "saved:": {
+        "it": {
+          "counts": {
+            "from": {
+              "the": {
+                "next": {
+                  "request.": "{{name}} foi gravada: vale a partir da próxima requisição."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "{{speed}}/s": {
+    "({{total}}": {
+      "in": {
+        "all)": "{{speed}}/s ({{total}} no total)"
+      }
+    }
+  },
+  "{{time}}": {
+    "in": {
+      "all": "{{time}} no total"
+    }
+  },
+  "{{used}}": {
+    "in": {
+      "use,": {
+        "no": {
+          "limit": "{{used}} em uso, sem limite"
+        }
+      }
+    },
+    "of": {
+      "{{total}}": "{{used}} de {{total}}"
+    }
+  },
+  "{{value}}": {
+    "CPUs": "{{value}} CPUs"
+  },
+  "9p": {
+    "is": {
+      "a": {
+        "Windows": {
+          "folder": {
+            "mounted": {
+              "by": {
+                "WSL:": {
+                  "it": {
+                    "is": {
+                      "much": {
+                        "slower.": "9p é uma pasta do Windows montada pelo WSL: é bem mais lenta."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
   "A": {
-    "regular": {
-      "expression": {
-        "that": {
-          "starts": {
-            "with": {
-              "^": {
-                "and": {
-                  "ends": {
-                    "with": {
-                      "$": {
-                        "(without": {
-                          "delimiters),": {
-                            "or": {
-                              "*": {
-                                "for": {
-                                  "any": {
-                                    "origin.": "Uma expressão regular que começa com ^ e termina com $ (sem delimitadores), ou * para qualquer origem."
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "DSN": {
       "like": {
         "scheme://user:password@host:port.": "Um DSN como esquema://usuário:senha@host:porta."
@@ -1913,6 +221,39 @@
         }
       }
     },
+    "regular": {
+      "expression": {
+        "that": {
+          "starts": {
+            "with": {
+              "^": {
+                "and": {
+                  "ends": {
+                    "with": {
+                      "$": {
+                        "(without": {
+                          "delimiters),": {
+                            "or": {
+                              "*": {
+                                "for": {
+                                  "any": {
+                                    "origin.": "Uma expressão regular que começa com ^ e termina com $ (sem delimitadores), ou * para qualquer origem."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "secret": {
       "of": {
         "the": {
@@ -1933,7 +274,1055 @@
       }
     }
   },
+  "About": {
+    "the": {
+      "movie": "Sobre o filme"
+    }
+  },
+  "Access": {
+    "denied": "Acesso negado",
+    "token": {
+      "valid": {
+        "until": "Token de acesso vale até"
+      }
+    }
+  },
+  "Account": {
+    "blocked": "Conta bloqueada",
+    "deleted": "Conta excluída",
+    "details": "Dados da conta",
+    "id": "Id da conta",
+    "role": "Papel da conta",
+    "unblocked": "Conta desbloqueada"
+  },
+  "Accounts": "Contas",
+  "Action": "Ação",
+  "Actions": "Ações",
+  "Active": {
+    "password": {
+      "reset": {
+        "requests": "Pedidos de troca de senha ativos"
+      }
+    }
+  },
+  "Add": "Adicionar",
+  "Added": {
+    "images": "Imagens novas"
+  },
+  "Address": {
+    "of": {
+      "the": {
+        "API": "Endereço da API",
+        "database": "Endereço do banco de dados",
+        "site": "Endereço do site"
+      }
+    }
+  },
+  "Administration": "Administração",
+  "Administrator": "Administrador",
+  "Affected": {
+    "account": "Conta afetada"
+  },
+  "aged": {
+    "{{age}}": "aos {{age}} anos"
+  },
+  "All": {
+    "actions": "Todas as ações",
+    "levels": "Todos os níveis",
+    "roles": "Todos os papéis",
+    "videos": "Todos os vídeos"
+  },
+  "Allowed": {
+    "connections": "Conexões permitidas",
+    "images": "Imagens permitidas",
+    "players": {
+      "and": {
+        "frames": "Players e frames permitidos"
+      }
+    }
+  },
+  "Already": {
+    "have": {
+      "an": {
+        "account?": "Já tem conta?"
+      }
+    }
+  },
+  "Also": {
+    "known": {
+      "as": "Também conhecido como"
+    },
+    "mounted": {
+      "on": {
+        "{{folders}}": "Montado também em {{folders}}"
+      }
+    }
+  },
+  "An": {
+    "address": {
+      "with": {
+        "http://": {
+          "or": {
+            "https://": {
+              "—": {
+                "{hostname}": {
+                  "is": {
+                    "the": {
+                      "host": {
+                        "the": {
+                          "page": {
+                            "was": {
+                              "opened": {
+                                "on.": "Um endereço com http:// ou https:// — {hostname} é o host em que a página foi aberta."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Anime": {
+    "characters": "Personagens de anime"
+  },
+  "Answered": {
+    "HTTP": {
+      "{{status}}": "Respondeu HTTP {{status}}"
+    }
+  },
+  "Answering": "Respondendo",
+  "Any": {
+    "block": {
+      "status": "Bloqueadas ou não"
+    },
+    "email": {
+      "status": "Confirmadas ou não"
+    }
+  },
+  "API": {
+    "documentation": "Documentação da API",
+    "offline": "API fora do ar",
+    "online": "API no ar"
+  },
+  "Application": "Aplicação",
+  "Applies": {
+    "to": {
+      "the": {
+        "requests": {
+          "of": {
+            "the": {
+              "API;": {
+                "the": {
+                  "console": {
+                    "commands": {
+                      "use": {
+                        "the": {
+                          "level": {
+                            "of": {
+                              "the": {
+                                "environment.": "Vale para as requisições da API; os comandos do console usam o nível do ambiente."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Apply": "Aplicar",
+  "Architecture": "Arquitetura",
+  "As": {
+    "an": {
+      "administrator,": {
+        "you": {
+          "can": {
+            "look": {
+              "up": {
+                "the": {
+                  "requests": {
+                    "of": {
+                      "any": {
+                        "account": {
+                          "by": {
+                            "its": {
+                              "id.": "Como administrador, você pode consultar os pedidos de qualquer conta pelo id."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Ask": {
+    "for": {
+      "a": {
+        "new": {
+          "link": "Pedir um link novo"
+        }
+      }
+    }
+  },
+  "Audit": {
+    "log": "Log de auditoria"
+  },
+  "Automatic": {
+    "refresh": "Atualização automática"
+  },
+  "Back": {
+    "to": {
+      "login": "Voltar para o login",
+      "the": {
+        "accounts": "Voltar para as contas",
+        "environment": "Voltar ao valor do ambiente"
+      }
+    }
+  },
+  "Backdrops": "Fundos",
+  "Backend": {
+    "on": {
+      "GitHub": "Backend no GitHub"
+    }
+  },
+  "Based": {
+    "on": {
+      "the": {
+        "novel": {
+          "by": "Baseado no livro de"
+        }
+      }
+    }
+  },
+  "Block": {
+    "date": "Data do bloqueio",
+    "reason": "Motivo do bloqueio",
+    "status": "Bloqueio",
+    "the": {
+      "account": "Bloquear a conta"
+    }
+  },
+  "Blocked": "Bloqueada",
+  "Born": "Nascimento",
+  "Box": {
+    "office": "Bilheteria"
+  },
+  "Browser": "Navegador",
+  "Budget": "Orçamento",
+  "Bug": {
+    "fixes": {
+      "until": "Correções de bugs até"
+    }
+  },
+  "Bundles": {
+    "({{total}})": "Bundles ({{total}})"
+  },
+  "Cached": {
+    "scripts": "Scripts em cache"
+  },
+  "Cancel": "Cancelar",
+  "Cast": "Elenco",
+  "Change": {
+    "it": {
+      "here": "Mudar aqui"
+    },
+    "password": "Trocar a senha",
+    "role": "Mudar o papel"
+  },
+  "Changed": {
+    "here": "Mudado aqui",
+    "only": {
+      "on": {
+        "the": {
+          "server:": {
+            "the": {
+              ".env": {
+                "files,": {
+                  "the": {
+                    "vault": {
+                      "or": {
+                        "the": {
+                          "variables": {
+                            "of": {
+                              "the": {
+                                "server.": "Muda só no servidor: nos arquivos .env, no cofre ou nas variáveis do servidor."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Characters": {
+    "of": {
+      "the": {
+        "screens": "Personagens das telas"
+      }
+    }
+  },
+  "Check": {
+    "your": {
+      "email": "Confira seu email"
+    }
+  },
+  "Checked": {
+    "on": {
+      "the": {
+        "spot:": {
+          "SELECT": {
+            "1": {
+              "on": {
+                "the": {
+                  "database,": {
+                    "GET": {
+                      "/3/authentication": {
+                        "on": {
+                          "TMDB": {
+                            "(up": {
+                              "to": {
+                                "5": {
+                                  "s)": {
+                                    "and": {
+                                      "the": {
+                                        "greeting": {
+                                          "and": {
+                                            "login": {
+                                              "of": {
+                                                "the": {
+                                                  "email": {
+                                                    "server,": {
+                                                      "without": {
+                                                        "sending": {
+                                                          "anything.": "Conferidos na hora: SELECT 1 no banco, GET /3/authentication no TMDB (até 5 s) e a saudação e o login do servidor de email, sem enviar nada."
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Checking": {
+    "the": {
+      "API...": "Verificando a API...",
+      "link...": "Conferindo o link..."
+    },
+    "your": {
+      "session…": "Verificando sua sessão…"
+    }
+  },
+  "Choose": {
+    "a": {
+      ".zip": {
+        "with": {
+          "images:": {
+            "it": {
+              "is": {
+                "unpacked": {
+                  "on": {
+                    "the": {
+                      "machine": {
+                        "that": {
+                          "runs": {
+                            "the": {
+                              "API,": {
+                                "and": {
+                                  "they": {
+                                    "show": {
+                                      "up": {
+                                        "at": {
+                                          "random": {
+                                            "on": {
+                                              "the": {
+                                                "pages": {
+                                                  "without": {
+                                                    "movies": {
+                                                      "(account,": {
+                                                        "administration,": {
+                                                          "settings,": {
+                                                            "login).": "Escolha um .zip com imagens: ele é descompactado na máquina que roda a API, e elas aparecem sorteadas nas páginas sem filmes (conta, administração, configurações, login)."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Cinematography": "Fotografia",
+  "Click": {
+    "anywhere": {
+      "to": {
+        "hear": {
+          "it": "Clique em qualquer lugar para ouvir"
+        }
+      }
+    }
+  },
+  "Clips": "Clipes",
+  "Close": "Fechar",
+  "Coming": {
+    "soon": "Em breve"
+  },
+  "Confirm": {
+    "my": {
+      "email": "Confirmar meu email"
+    },
+    "new": {
+      "password": "Confirme a senha nova"
+    },
+    "Password": "Confirme a senha",
+    "the": {
+      "email": "Confirmar o email"
+    },
+    "your": {
+      "email": "Confirme seu email"
+    }
+  },
+  "Confirmation": {
+    "email": {
+      "sent": {
+        "again": "Email de confirmação reenviado"
+      }
+    }
+  },
+  "Confirmed": "Confirmado",
+  "Confirming...": "Confirmando...",
+  "Console": {
+    "(server)": "Console (servidor)"
+  },
+  "Container": "Contêiner",
+  "Continue": {
+    "with": "Continuar com"
+  },
+  "Could": {
+    "not": {
+      "reach": {
+        "the": {
+          "server.": {
+            "Check": {
+              "your": {
+                "connection": {
+                  "and": {
+                    "try": {
+                      "again.": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "refresh:": {
+        "these": {
+          "are": {
+            "the": {
+              "last": {
+                "numbers": {
+                  "read": "Não deu para atualizar: estes são os últimos números lidos"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Country": {
+    "of": {
+      "origin": "País de origem"
+    }
+  },
+  "CPU": {
+    "and": {
+      "memory": {
+        "are": {
+          "the": {
+            "share": {
+              "of": {
+                "the": {
+                  "whole": {
+                    "machine.": "CPU e memória são a parte da máquina inteira."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "limit": "Limite de CPU",
+    "now": "CPU agora"
+  },
+  "CPUs": "CPUs",
+  "Created": {
+    "in": {
+      "7": {
+        "days": "Novas em 7 dias"
+      }
+    },
+    "on": "Criada em"
+  },
+  "Credits": "Créditos",
+  "Damaged": {
+    "files": "Arquivos danificados"
+  },
+  "Data": {
+    "received": "Dados recebidos",
+    "sent": "Dados enviados"
+  },
+  "Database": "Banco de dados",
+  "Dead": "Encerrado",
+  "Default": {
+    "of": {
+      "the": {
+        "configuration": "Padrão da configuração"
+      }
+    }
+  },
+  "Defined": {
+    "in": {
+      "the": {
+        ".env": {
+          "files": {
+            "or": {
+              "in": {
+                "the": {
+                  "vault,": {
+                    "but": {
+                      "unknown": {
+                        "to": {
+                          "the": {
+                            "panel:": {
+                              "shown": {
+                                "for": {
+                                  "checking,": {
+                                    "read-only": {
+                                      "and": {
+                                        "with": {
+                                          "the": {
+                                            "value": {
+                                              "hidden,": {
+                                                "as": {
+                                                  "they": {
+                                                    "may": {
+                                                      "be": {
+                                                        "secrets.": "Definidas nos arquivos .env ou no cofre, mas que o painel não conhece: aparecem para conferência, só leitura e com o valor escondido, porque podem ser segredos."
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Delete": {
+    "{{email}}?": "Excluir {{email}}?",
+    "the": {
+      "account": "Excluir a conta"
+    }
+  },
+  "Dependencies": "Dependências",
+  "Detail": {
+    "of": {
+      "the": {
+        "logs": "Detalhe dos logs"
+      }
+    }
+  },
+  "Developer": "Desenvolvedor",
+  "Didn't": {
+    "get": {
+      "the": {
+        "confirmation": {
+          "email?": "Não recebeu o email de confirmação?"
+        }
+      }
+    }
+  },
+  "Died": "Falecimento",
+  "Dimensions": "Dimensões",
+  "Directed": {
+    "by": "Direção"
+  },
+  "Disabled": "Desligado",
+  "Disks": "Discos",
+  "Doesn't": {
+    "have": {
+      "an": {
+        "account?": "Não tem conta?"
+      }
+    }
+  },
+  "Done": {
+    "by": "Feito por"
+  },
+  "Done:": {
+    "the": {
+      "link": {
+        "no": {
+          "longer": {
+            "works.": {
+              "Your": {
+                "password": {
+                  "was": {
+                    "not": {
+                      "changed.": "Pronto: o link não funciona mais. Sua senha não foi trocada."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Down": "Fora do ar",
+  "Download": {
+    "original": "Baixar o original",
+    "this": {
+      "size": "Baixar neste tamanho"
+    }
+  },
+  "Each": {
+    "browser": {
+      "where": {
+        "the": {
+          "account": {
+            "is": {
+              "logged": {
+                "in.": {
+                  "Ending": {
+                    "a": {
+                      "session": {
+                        "logs": {
+                          "that": {
+                            "browser": {
+                              "out": {
+                                "at": {
+                                  "once.": "Cada navegador em que a conta está logada. Encerrar uma sessão tira aquele navegador na hora."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Edited": {
+    "by": "Montagem"
+  },
+  "Email": {
+    "address": "Endereço de email",
+    "confirmation": "Confirmação do email",
+    "confirmed": "Email confirmado",
+    "confirmed!": {
+      "Your": {
+        "account": {
+          "is": {
+            "ready.": "Email confirmado! Sua conta está pronta."
+          }
+        }
+      }
+    },
+    "is": {
+      "required.": "O email é obrigatório."
+    },
+    "or": {
+      "id": "Email ou id"
+    },
+    "server": "Servidor de email"
+  },
+  "Emails": {
+    "go": {
+      "through": "Os emails saem por"
+    }
+  },
+  "Enabled": "Ligado",
+  "End": {
+    "all": {
+      "sessions": "Encerrar todas as sessões"
+    },
+    "it": "Encerrar"
+  },
+  "Environment": "Ambiente",
+  "episodes": "episódios",
+  "Error": {
+    "reports": {
+      "(Sentry)": "Relatos de erro (Sentry)",
+      "of": {
+        "the": {
+          "front": {
+            "(Sentry)": "Relatórios de erro do front (Sentry)"
+          }
+        }
+      }
+    }
+  },
+  "Every": {
+    "5": {
+      "s": {
+        "for": {
+          "the": {
+            "server": {
+              "and": {
+                "the": {
+                  "processes,": {
+                    "every": {
+                      "30": {
+                        "s": {
+                          "for": {
+                            "the": {
+                              "dependencies.": "A cada 5 s o servidor e os processos; a cada 30 s as dependências."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "character": {
+      "was": {
+        "removed.": "Todas as personagens foram apagadas."
+      }
+    }
+  },
+  "Executed:": {
+    "{{executed}}": "Executadas: {{executed}}"
+  },
+  "Expires": {
+    "at": "Vence em"
+  },
+  "Extension": "Extensão",
+  "Extensions": {
+    "({{total}})": "Extensões ({{total}})"
+  },
+  "File": {
+    "of": {
+      "the": {
+        "private": {
+          "key": "Arquivo da chave privada"
+        },
+        "public": {
+          "key": "Arquivo da chave pública"
+        }
+      }
+    },
+    "size": "Tamanho do arquivo",
+    "type": "Tipo do arquivo",
+    "with": {
+      "the": {
+        "images": {
+          "(.zip)": "Arquivo com as imagens (.zip)"
+        }
+      }
+    }
+  },
+  "Find": {
+    "a": {
+      "process": "Procurar um processo"
+    }
+  },
+  "fingerprint": {
+    "{{fingerprint}}": "impressão digital {{fingerprint}}"
+  },
+  "Fingerprint": {
+    "of": {
+      "the": {
+        "public": {
+          "key": {
+            "(SHA-256)": "Impressão digital da chave pública (SHA-256)"
+          }
+        }
+      }
+    }
+  },
+  "For": {
+    "your": {
+      "safety,": {
+        "every": {
+          "session": {
+            "of": {
+              "your": {
+                "account": {
+                  "was": {
+                    "closed;": {
+                      "log": {
+                        "in": {
+                          "again": {
+                            "on": {
+                              "each": {
+                                "device.": "Por segurança, todas as sessões da sua conta foram encerradas; entre de novo em cada aparelho."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Forgot": {
+    "your": {
+      "password?": "Esqueceu a senha?"
+    }
+  },
+  "Former": {
+    "fingerprint": "Impressão digital anterior",
+    "reason": "Motivo anterior",
+    "role": "Papel anterior",
+    "value": "Valor anterior"
+  },
+  "From:": {
+    "{{origin}}": "Vem de: {{origin}}"
+  },
+  "Front": {
+    "configuration": "Configuração do front"
+  },
+  "Frontend": {
+    "on": {
+      "GitHub": "Frontend no GitHub"
+    }
+  },
+  "Generate": {
+    "a": {
+      "new": {
+        "pair": "Gerar um par novo"
+      }
+    },
+    "and": {
+      "use": "Gerar e usar"
+    }
+  },
+  "Go": {
+    "to": {
+      "slide": "Ir para o destaque",
+      "the": {
+        "home": {
+          "page": "Ir para o início"
+        }
+      }
+    }
+  },
+  "Groups": {
+    "of": {
+      "settings": "Assuntos das configurações"
+    }
+  },
+  "Hidden": "Oculto",
+  "Hide": {
+    "filters": "Esconder filtros",
+    "password": "Esconder a senha"
+  },
+  "History": "Histórico",
+  "Hit": {
+    "rate": "Taxa de acerto"
+  },
+  "Home": "Início",
+  "Hostname": "Hostname",
+  "Hosts": {
+    "of": {
+      "the": {
+        "dev": {
+          "server": "Hosts do servidor de dev"
+        }
+      }
+    }
+  },
+  "How": {
+    "many": {
+      "lines": "Quantas linhas"
+    },
+    "the": {
+      "API": {
+        "sends": {
+          "email.": "Como a API envia email."
+        }
+      }
+    }
+  },
+  "HTTP": {
+    "status": "Status HTTP"
+  },
+  "I": {
+    "agree": {
+      "to": {
+        "the": {
+          "terms": {
+            "of": {
+              "use": {
+                "and": {
+                  "the": {
+                    "privacy": {
+                      "policy.": "Aceito os termos de uso e a política de privacidade."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "already": {
+      "confirmed,": {
+        "log": {
+          "in": "Já confirmei, entrar"
+        }
+      }
+    },
+    "did": {
+      "not": {
+        "ask": {
+          "for": {
+            "this:": {
+              "cancel": {
+                "the": {
+                  "link": "Não pedi isso: cancelar o link"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Idle": "Ocioso",
   "If": {
+    "an": {
+      "account": {
+        "uses": {
+          "this": {
+            "email,": {
+              "a": {
+                "new": {
+                  "confirmation": {
+                    "link": {
+                      "is": {
+                        "on": {
+                          "its": {
+                            "way.": "Se alguma conta usa este email, um novo link de confirmação está a caminho."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "there": {
       "is": {
         "an": {
@@ -1966,22 +1355,69 @@
           }
         }
       }
+    }
+  },
+  "Ignored": {
+    "files": "Arquivos ignorados"
+  },
+  "Illustration": "Ilustração",
+  "Images": "Imagens",
+  "In": {
+    "effect": "Em vigor",
+    "use": "Em uso"
+  },
+  "Include": {
+    "adult": {
+      "titles": "Incluir títulos adultos"
+    }
+  },
+  "Integrations": "Integrações",
+  "Invalid": {
+    "email": {
+      "format.": "Formato de email inválido."
+    }
+  },
+  "IP": {
+    "address": "Endereço IP"
+  },
+  "It": {
+    "was": {
+      "over": {
+        "already.": "Ela já tinha acabado."
+      }
     },
-    "an": {
-      "account": {
-        "uses": {
-          "this": {
-            "email,": {
-              "a": {
-                "new": {
-                  "confirmation": {
-                    "link": {
-                      "is": {
-                        "on": {
-                          "its": {
-                            "way.": "Se alguma conta usa este email, um novo link de confirmação está a caminho."
-                          }
-                        }
+    "works": {
+      "until": {
+        "{{date}}.": "Ele vale até {{date}}."
+      }
+    }
+  },
+  "Kernel": "Kernel",
+  "Key": {
+    "size": "Tamanho da chave"
+  },
+  "Known": {
+    "for": "Conhecido por"
+  },
+  "Language": "Idioma",
+  "Last": {
+    "login": "Último login",
+    "migration": "Última migration",
+    "use": "Último uso"
+  },
+  "Latency": "Latência",
+  "Leave": {
+    "it": {
+      "empty": {
+        "if": {
+          "it": {
+            "is": {
+              "the": {
+                "same": {
+                  "as": {
+                    "in": {
+                      "the": {
+                        "environment.": "Deixe vazio se for a mesma do ambiente."
                       }
                     }
                   }
@@ -1993,16 +1429,159 @@
       }
     }
   },
+  "Lines": {
+    "shown:": {
+      "{{shown}}.": {
+        "Lines": {
+          "read:": {
+            "{{scanned}}.": "Linhas mostradas: {{shown}}. Linhas lidas: {{scanned}}."
+          }
+        }
+      }
+    }
+  },
+  "Load": {
+    "average": {
+      "(1,": {
+        "5": {
+          "and": {
+            "15": {
+              "min)": "Carga média (1, 5 e 15 min)"
+            }
+          }
+        }
+      }
+    },
+    "more": "Carregar mais"
+  },
+  "Loaded": {
+    "by": {
+      "Dotenv": "Carregada pelo Dotenv"
+    }
+  },
+  "Loading...": "Carregando...",
+  "Locked": {
+    "out": {
+      "by": {
+        "an": {
+          "admin": "Bloqueadas"
+        }
+      }
+    }
+  },
+  "Log": {
+    "file": "Arquivo de log",
+    "in": "Entrar",
+    "In": "Entrar",
+    "lines": "Linhas do log",
+    "out": "Sair"
+  },
+  "Logged": {
+    "in": {
+      "on": "Entrou em",
+      "within": {
+        "7": {
+          "days": "Entraram em 7 dias"
+        }
+      }
+    }
+  },
+  "Login": {
+    "keys": "Chaves do login",
+    "session": {
+      "only": {
+        "over": {
+          "HTTPS": "Sessão de login só por HTTPS"
+        }
+      }
+    },
+    "successful!": "Login feito!"
+  },
+  "Logos": "Logos",
+  "Logs": "Logs",
+  "Look": {
+    "up": "Consultar"
+  },
+  "Machine": "Máquina",
+  "Main": {
+    "key": {
+      "of": {
+        "the": {
+          "API": "Chave principal da API"
+        }
+      }
+    }
+  },
+  "Manual": {
+    "email": {
+      "confirmation": "Email confirmado por um admin"
+    }
+  },
+  "Measuring…": "Medindo…",
+  "Medium": "Média",
+  "Memory": {
+    "of": {
+      "the": {
+        "cache": "Memória do cache",
+        "container": "Memória do contêiner",
+        "machine": "Memória da máquina"
+      }
+    }
+  },
+  "Menu": "Menu",
+  "Migrations": "Migrations",
+  "Minimum": {
+    "level": "Nível mínimo"
+  },
+  "More": {
+    "filters": "Mais filtros",
+    "info": "Mais informações"
+  },
+  "Most": {
+    "CPU": {
+      "time": "Mais tempo de CPU"
+    },
+    "memory": "Mais memória"
+  },
+  "Movie": {
+    "title...": "Título do filme..."
+  },
+  "Movies": {
+    "(acting)": "Filmes (atuação)",
+    "(crew)": "Filmes (equipe)"
+  },
+  "Music": {
+    "by": "Música"
+  },
+  "My": {
+    "account": "Minha conta"
+  },
+  "Name": {
+    "and": {
+      "command": "Nome e comando"
+    }
+  },
+  "Name,": {
+    "PID,": {
+      "user": {
+        "or": {
+          "command": "Nome, PID, usuário ou comando"
+        }
+      }
+    }
+  },
+  "Network": "Rede",
+  "Never": "Nunca",
   "New": {
-    "password": "Senha nova",
-    "value": "Valor novo",
+    "fingerprint": "Impressão digital nova",
     "login": {
       "keys": {
         "generated": "Chaves novas do login geradas",
         "uploaded": "Chaves novas do login enviadas"
       }
     },
-    "fingerprint": "Impressão digital nova",
+    "password": "Senha nova",
+    "value": "Valor novo",
     "vault": {
       "keys": {
         "generated": "Chaves novas do cofre geradas",
@@ -2010,21 +1589,58 @@
       }
     }
   },
-  "Resetting...": "Trocando...",
-  "Reset": {
-    "password": "Trocar a senha"
-  },
-  "Done:": {
-    "the": {
-      "link": {
-        "no": {
-          "longer": {
-            "works.": {
-              "Your": {
-                "password": {
-                  "was": {
-                    "not": {
-                      "changed.": "Pronto: o link não funciona mais. Sua senha não foi trocada."
+  "Next": "Próxima",
+  "No": {
+    "account": {
+      "matches": {
+        "these": {
+          "filters.": "Nenhuma conta com esses filtros."
+        }
+      }
+    },
+    "active": {
+      "requests": {
+        "for": {
+          "account": {
+            "{{id}}.": "Nenhum pedido ativo para a conta {{id}}."
+          }
+        }
+      }
+    },
+    "answer": {
+      "from": {
+        "this": {
+          "address": "Este endereço não respondeu"
+        }
+      }
+    },
+    "biography": {
+      "in": {
+        "this": {
+          "language.": "Sem biografia neste idioma."
+        }
+      }
+    },
+    "cgroup": {
+      "to": {
+        "read:": {
+          "the": {
+            "API": {
+              "is": {
+                "not": {
+                  "in": {
+                    "a": {
+                      "container,": {
+                        "or": {
+                          "/sys/fs/cgroup": {
+                            "is": {
+                              "not": {
+                                "mounted.": "Sem cgroup para ler: a API não está num contêiner, ou o /sys/fs/cgroup não está montado."
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -2033,61 +1649,101 @@
           }
         }
       }
-    }
-  },
-  "Ask": {
-    "for": {
-      "a": {
-        "new": {
-          "link": "Pedir um link novo"
+    },
+    "credits": {
+      "here.": "Nenhum crédito aqui."
+    },
+    "disk": {
+      "to": {
+        "show.": "Nenhum disco para mostrar."
+      }
+    },
+    "entry": {
+      "matches": {
+        "these": {
+          "filters.": "Nenhuma entrada com esses filtros."
         }
       }
-    }
-  },
-  "Validating": {
-    "token…": "Conferindo o link…"
-  },
-  "Back": {
-    "to": {
-      "login": "Voltar para o login",
-      "the": {
-        "accounts": "Voltar para as contas",
-        "environment": "Voltar ao valor do ambiente"
+    },
+    "images.": "Nenhuma imagem.",
+    "limit": "Sem limite",
+    "line": {
+      "matches": {
+        "these": {
+          "filters.": "Nenhuma linha com esses filtros."
+        }
       }
-    }
-  },
-  "Invalid": {
-    "email": {
-      "format.": "Formato de email inválido."
-    }
-  },
-  "Resend": {
-    "the": {
-      "confirmation": {
-        "email": "Reenviar o email de confirmação"
-      }
-    }
-  },
-  "Confirming...": "Confirmando...",
-  "See": {
-    "all": "Ver todos",
-    "it": {
-      "all": {
+    },
+    "log": {
+      "file": {
         "in": {
-          "the": {
-            "audit": {
-              "log": "Ver tudo no log de auditoria"
-            }
-          }
+          "{{directory}}.": "Nenhum arquivo de log em {{directory}}."
         }
       }
     },
-    "previous": {
-      "movies": "Ver filmes anteriores"
+    "longer": {
+      "supported": "Sem suporte"
     },
-    "next": {
-      "movies": "Ver próximos filmes"
+    "movies": {
+      "found.": "Nenhum filme encontrado."
+    },
+    "network": {
+      "interface": {
+        "to": {
+          "show.": "Nenhuma placa de rede para mostrar."
+        }
+      }
+    },
+    "open": {
+      "session.": "Nenhuma sessão aberta."
+    },
+    "process": {
+      "matches": {
+        "this": {
+          "search.": "Nenhum processo com essa busca."
+        }
+      }
+    },
+    "setting": {
+      "matches": {
+        "this": {
+          "search.": "Nenhuma configuração bate com essa busca."
+        }
+      }
+    },
+    "swap.": "Sem swap.",
+    "videos": {
+      "in": {
+        "this": {
+          "language.": "Nenhum vídeo neste idioma."
+        }
+      }
     }
+  },
+  "None": {
+    "(default": {
+      "values)": "Nenhum (valores padrão)"
+    },
+    "ran": {
+      "yet": "Nenhuma rodou ainda"
+    }
+  },
+  "None.": "Nenhum.",
+  "Not": {
+    "blocked": "Não bloqueada",
+    "checked": "Não conferido",
+    "confirmed": {
+      "yet": "Ainda não confirmado"
+    },
+    "defined": {
+      "in": {
+        "the": {
+          "environment.": "Não definida no ambiente."
+        }
+      }
+    },
+    "found.": "Não encontrado.",
+    "installed": "Não instalado"
   },
   "Nothing": {
     "here": {
@@ -2108,108 +1764,75 @@
       }
     }
   },
-  "Loading...": "Carregando...",
-  "Load": {
-    "more": "Carregar mais",
-    "average": {
-      "(1,": {
-        "5": {
-          "and": {
-            "15": {
-              "min)": "Carga média (1, 5 e 15 min)"
+  "Now": {
+    "Playing": "Em cartaz"
+  },
+  "NOW": {
+    "PLAYING": "TOCANDO AGORA"
+  },
+  "of": {
+    "{{pid}}": "de {{pid}}"
+  },
+  "Of": {
+    "the": {
+      "affected": {
+        "account,": {
+          "or": {
+            "of": {
+              "who": {
+                "did": {
+                  "it": "Da conta afetada ou de quem fez"
+                }
+              }
             }
           }
         }
       }
     }
   },
-  "View": {
-    "Details": "Ver detalhes"
+  "Off": {
+    "(false)": "Desligado (false)"
   },
-  "NOW": {
-    "PLAYING": "TOCANDO AGORA"
+  "Official": {
+    "site": "Site oficial",
+    "video": "Oficial"
   },
-  "Turn": {
-    "sound": {
-      "on": "Ligar o som",
-      "off": "Desligar o som"
+  "On": {
+    "(true)": "Ligado (true)",
+    "or": {
+      "off.": "Ligado ou desligado."
     }
   },
-  "Watch": {
-    "trailer": "Ver o trailer"
-  },
-  "More": {
-    "info": "Mais informações",
-    "filters": "Mais filtros"
-  },
-  "Home": "Início",
-  "Trending": {
-    "Now": "Em alta agora",
-    "period": "Período das tendências",
-    "movies": "Em alta"
-  },
-  "Popular": "Populares",
-  "Top": {
-    "Rated": "Mais bem avaliados",
-    "10": {
-      "this": {
-        "week": "Top 10 da semana"
-      }
-    }
-  },
-  "Now": {
-    "Playing": "Em cartaz"
-  },
-  "Show": {
-    "more": {
-      "images": "Mostrar mais imagens"
-    },
-    "less": "Mostrar menos",
-    "password": "Mostrar a senha",
-    "everything": "Mostrar tudo"
-  },
-  "Previous": "Anterior",
-  "Next": "Próxima",
-  "Size": "Tamanho",
-  "Re-encode": {
-    "JPEG": {
-      "quality": "Recomprimir o JPEG (qualidade)"
-    }
-  },
-  "Quality": "Qualidade",
-  "Only": {
-    "JPEG": {
-      "images": {
-        "are": {
-          "re-encoded.": "Só imagens JPEG são recomprimidas."
+  "One": {
+    "address": {
+      "at": {
+        "a": {
+          "time,": {
+            "like": {
+              "https://example.com.": "Um endereço por vez, como https://example.com."
+            }
+          }
         }
       }
     },
-    "images": {
-      "in": {
-        "my": {
-          "language": "Só imagens no meu idioma"
-        }
-      }
-    },
-    "on": {
-      "the": {
-        "server": "Só no servidor"
-      }
-    },
-    "what": {
-      "I": {
-        "changed": "Só o que mudei"
-      }
-    },
-    "who": {
-      "can": {
-        "manage": {
-          "this": {
-            "account": {
-              "sees": {
-                "its": {
-                  "sessions.": "Só quem pode administrar esta conta vê as sessões dela."
+    "host": {
+      "at": {
+        "a": {
+          "time:": {
+            ".example.com": {
+              "covers": {
+                "the": {
+                  "subdomains,": {
+                    "and": {
+                      "*": {
+                        "is": {
+                          "any": {
+                            "host.": "Um host por vez: .example.com vale para os subdomínios, e * é qualquer host."
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -2217,11 +1840,30 @@
         }
       }
     },
-    "those": {
-      "of": {
-        "the": {
-          "API": "Só os da API"
+    "of": {
+      "the": {
+        "options.": "Uma das opções."
+      }
+    }
+  },
+  "Only": {
+    "images": {
+      "in": {
+        "my": {
+          "language": "Só imagens no meu idioma"
         }
+      }
+    },
+    "JPEG": {
+      "images": {
+        "are": {
+          "re-encoded.": "Só imagens JPEG são recomprimidas."
+        }
+      }
+    },
+    "on": {
+      "the": {
+        "server": "Só no servidor"
       }
     },
     "the": {
@@ -2272,39 +1914,68 @@
           }
         }
       }
-    }
-  },
-  "Dimensions": "Dimensões",
-  "File": {
-    "type": "Tipo do arquivo",
-    "size": "Tamanho do arquivo",
-    "of": {
-      "the": {
-        "private": {
-          "key": "Arquivo da chave privada"
-        },
-        "public": {
-          "key": "Arquivo da chave pública"
+    },
+    "those": {
+      "of": {
+        "the": {
+          "API": "Só os da API"
         }
       }
     },
-    "with": {
-      "the": {
-        "images": {
-          "(.zip)": "Arquivo com as imagens (.zip)"
+    "what": {
+      "I": {
+        "changed": "Só o que mudei"
+      }
+    },
+    "who": {
+      "can": {
+        "manage": {
+          "this": {
+            "account": {
+              "sees": {
+                "its": {
+                  "sessions.": "Só quem pode administrar esta conta vê as sessões dela."
+                }
+              }
+            }
+          }
         }
       }
     }
   },
-  "Extension": "Extensão",
-  "Language": "Idioma",
-  "Download": {
-    "this": {
-      "size": "Baixar neste tamanho"
-    },
-    "original": "Baixar o original"
+  "OPcache": {
+    "is": {
+      "installed": {
+        "but": {
+          "off": {
+            "(opcache.enable,": {
+              "or": {
+                "opcache.enable_cli": {
+                  "in": {
+                    "a": {
+                      "server": {
+                        "that": {
+                          "runs": {
+                            "on": {
+                              "the": {
+                                "CLI).": "O OPcache está instalado, mas desligado (opcache.enable, ou opcache.enable_cli num servidor que roda pela CLI)."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "Open": {
+    "connections": "Conexões abertas",
     "on": {
       "the": {
         "image": {
@@ -2312,41 +1983,74 @@
         }
       }
     },
-    "connections": "Conexões abertas",
     "sessions": "Sessões abertas"
   },
-  "Directed": {
-    "by": "Direção"
+  "Operating": {
+    "system": "Sistema operacional"
   },
-  "Screenplay": "Roteiro",
-  "Written": {
-    "by": "Escrito por"
+  "Original": {
+    "language": "Idioma original"
   },
-  "Story": {
-    "by": "Argumento"
-  },
-  "Based": {
-    "on": {
+  "Other": {
+    "admins": {
+      "read": {
+        "it;": {
+          "it": {
+            "stays": {
+              "in": {
+                "the": {
+                  "audit": {
+                    "log.": "Outros admins vão ler; fica no log de auditoria."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "origins": {
       "the": {
-        "novel": {
-          "by": "Baseado no livro de"
+        "front": {
+          "can": {
+            "call,": {
+              "besides": {
+                "the": {
+                  "API.": "Outras origens que o front pode chamar, além da API."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "variables": {
+      "of": {
+        "the": {
+          "environment": "Outras variáveis do ambiente"
         }
       }
     }
   },
-  "Produced": {
-    "by": "Produção"
+  "Override": {
+    "no": {
+      "longer": {
+        "opens": "Valor do painel ilegível"
+      }
+    }
   },
-  "Music": {
-    "by": "Música"
+  "Owner": "Dono",
+  "Page": {
+    "{{page}}": {
+      "of": {
+        "{{total}}": "Página {{page}} de {{total}}"
+      }
+    },
+    "not": {
+      "found": "Página não encontrada"
+    }
   },
-  "Cinematography": "Fotografia",
-  "Edited": {
-    "by": "Montagem"
-  },
-  "Backdrops": "Fundos",
-  "Posters": "Pôsteres",
-  "Logos": "Logos",
+  "Pagination": "Paginação",
   "Part": {
     "of": {
       "the": {
@@ -2361,7 +2065,156 @@
       }
     }
   },
-  "Status": "Situação",
+  "Passphrase": {
+    "of": {
+      "the": {
+        "login": {
+          "key": "Senha da chave do login"
+        },
+        "private": {
+          "key": "Senha da chave privada"
+        }
+      }
+    }
+  },
+  "Password": {
+    "cannot": {
+      "be": {
+        "longer": {
+          "than": {
+            "{{count}}": {
+              "characters._one": "A senha pode ter no máximo {{count}} caractere.",
+              "characters._many": "A senha pode ter no máximo {{count}} caracteres.",
+              "characters._other": "A senha pode ter no máximo {{count}} caracteres."
+            }
+          }
+        }
+      }
+    },
+    "is": {
+      "required.": "A senha é obrigatória.",
+      "too": {
+        "weak:": {
+          "make": {
+            "it": {
+              "longer": {
+                "or": {
+                  "mix": {
+                    "upper": {
+                      "and": {
+                        "lower": {
+                          "case": {
+                            "letters,": {
+                              "numbers": {
+                                "and": {
+                                  "symbols.": "Senha fraca demais: use uma senha maior ou misture letras maiúsculas e minúsculas, números e símbolos."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "must": {
+      "be": {
+        "at": {
+          "least": {
+            "{{count}}": {
+              "characters": {
+                "long._one": "A senha precisa ter pelo menos {{count}} caractere.",
+                "long._many": "A senha precisa ter pelo menos {{count}} caracteres.",
+                "long._other": "A senha precisa ter pelo menos {{count}} caracteres."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Passwords": {
+    "do": {
+      "not": {
+        "match.": "As senhas não conferem."
+      }
+    }
+  },
+  "Pending:": {
+    "{{pending}}": "Pendentes: {{pending}}"
+  },
+  "Photos": "Fotos",
+  "PHP": {
+    "and": {
+      "Symfony": "PHP e Symfony"
+    }
+  },
+  "PID": {
+    "order": "Ordem de PID"
+  },
+  "Place": {
+    "of": {
+      "birth": "Local de nascimento"
+    }
+  },
+  "Please": {
+    "wait...": "Aguarde..."
+  },
+  "Popular": "Populares",
+  "Posters": "Pôsteres",
+  "Previous": "Anterior",
+  "Private": {
+    "login": {
+      "key": "Chave privada do login"
+    }
+  },
+  "Process": {
+    "count": "Quantidade de processos"
+  },
+  "Processes": "Processos",
+  "Processor": "Processador",
+  "Produced": {
+    "by": "Produção"
+  },
+  "Production": {
+    "countries": "Países de produção"
+  },
+  "Public": {
+    "login": {
+      "key": "Chave pública do login"
+    }
+  },
+  "Quality": "Qualidade",
+  "Re-encode": {
+    "JPEG": {
+      "quality": "Recomprimir o JPEG (qualidade)"
+    }
+  },
+  "Read": {
+    "at": {
+      "{{time}}": "Lido às {{time}}"
+    },
+    "the": {
+      "full": {
+        "biography": "Ler a biografia completa"
+      }
+    }
+  },
+  "Recommended": {
+    "for": {
+      "you": "Recomendados para você"
+    }
+  },
+  "Refresh": {
+    "now": "Atualizar agora"
+  },
+  "Register": "Cadastrar",
   "Release": {
     "date": "Lançamento",
     "region": {
@@ -2370,105 +2223,1628 @@
       }
     }
   },
-  "Runtime": "Duração",
-  "Original": {
-    "language": "Idioma original"
-  },
-  "Spoken": {
-    "languages": "Idiomas falados"
-  },
-  "Production": {
-    "countries": "Países de produção"
-  },
-  "Country": {
-    "of": {
-      "origin": "País de origem"
-    }
-  },
-  "Budget": "Orçamento",
-  "Box": {
-    "office": "Bilheteria"
-  },
-  "Votes": "Votos",
-  "{{count}}": {
-    "votes_one": "{{count}} voto",
-    "votes_many": "{{count}} votos",
-    "votes_other": "{{count}} votos",
-    "movies_one": "{{count}} filme",
-    "movies_many": "{{count}} filmes",
-    "movies_other": "{{count}} filmes",
-    "results": {
-      "for": {
-        "\"{{query}}\"_one": "{{count}} resultado para \"{{query}}\"",
-        "\"{{query}}\"_many": "{{count}} resultados para \"{{query}}\"",
-        "\"{{query}}\"_other": "{{count}} resultados para \"{{query}}\""
-      }
-    },
-    "accounts": {
-      "found_one": "{{count}} conta encontrada",
-      "found_many": "{{count}} contas encontradas",
-      "found_other": "{{count}} contas encontradas"
-    },
-    "processes_one": "{{count}} processo",
-    "processes_many": "{{count}} processos",
-    "processes_other": "{{count}} processos",
-    "in": {
-      "30": {
-        "days": "{{count}} em 30 dias"
-      }
-    }
-  },
-  "Official": {
-    "site": "Site oficial",
-    "video": "Oficial"
-  },
-  "Today": "Hoje",
-  "Trailers": "Trailers",
-  "Teasers": "Teasers",
-  "Clips": "Clipes",
-  "All": {
-    "videos": "Todos os vídeos",
-    "actions": "Todas as ações",
-    "roles": "Todos os papéis",
-    "levels": "Todos os níveis"
-  },
-  "About": {
+  "Reload": {
     "the": {
-      "movie": "Sobre o filme"
+      "page": "Recarregar a página"
     }
   },
-  "Cast": "Elenco",
-  "Videos": "Vídeos",
-  "Images": "Imagens",
-  "Recommended": {
-    "for": {
-      "you": "Recomendados para você"
+  "Reloading": {
+    "it": {
+      "usually": {
+        "solves": {
+          "the": {
+            "problem.": "Recarregar costuma resolver."
+          }
+        }
+      }
     }
   },
-  "Similar": {
-    "movies": "Filmes parecidos"
+  "Remove": {
+    "every": {
+      "image": "Apagar todas as imagens"
+    }
   },
+  "Removed": {
+    "images": "Imagens apagadas",
+    "the": {
+      "characters": {
+        "of": {
+          "the": {
+            "screens": "Apagou as personagens das telas"
+          }
+        }
+      }
+    }
+  },
+  "Repeated": {
+    "images": "Imagens repetidas"
+  },
+  "Requested": {
+    "at": "Pedido em",
+    "on": {
+      "{{requested}},": {
+        "valid": {
+          "until": {
+            "{{expires}}": "Pedido em {{requested}}, vale até {{expires}}"
+          }
+        }
+      }
+    }
+  },
+  "Resend": {
+    "the": {
+      "confirmation": {
+        "email": "Reenviar o email de confirmação"
+      }
+    }
+  },
+  "Reset": {
+    "password": "Trocar a senha"
+  },
+  "Resetting...": "Trocando...",
+  "Resident": {
+    "memory": "Memória residente"
+  },
+  "Results": "Resultados",
+  "Role": {
+    "changed": "Papel alterado"
+  },
+  "Running": "Executando",
+  "Runtime": "Duração",
+  "Save": "Gravar",
+  "Saved": {
+    "images": "Imagens guardadas",
+    "in": {
+      "this": {
+        "panel": {
+          "on": {
+            "{{date}}": {
+              "by": {
+                "{{who}}.": "Gravado neste painel em {{date}} por {{who}}."
+              }
+            }
+          }
+        }
+      }
+    },
+    "now:": {
+      "{{total}}.": {
+        "A": {
+          "new": {
+            "file": {
+              "adds": {
+                "to": {
+                  "them.": "Guardadas agora: {{total}}. Um novo arquivo se soma a elas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "on": "Gravado em"
+  },
+  "Screenplay": "Roteiro",
   "Search": {
-    "results": "Resultados da busca",
+    "a": {
+      "setting": "Buscar uma configuração"
+    },
+    "in": {
+      "the": {
+        "message": "Buscar na mensagem"
+      }
+    },
     "movies": "Buscar filmes",
+    "movies...": "Buscar filmes...",
     "now": "Buscar",
+    "results": "Resultados da busca",
     "TMDB": {
       "movies": {
         "by": {
           "title.": "Busque filmes do TMDB pelo título."
         }
       }
-    },
-    "movies...": "Buscar filmes...",
-    "in": {
-      "the": {
-        "message": "Buscar na mensagem"
-      }
-    },
-    "a": {
-      "setting": "Buscar uma configuração"
     }
   },
+  "Secret": "Segredo",
+  "Secret:": {
+    "the": {
+      "value": {
+        "is": {
+          "not": {
+            "recorded": "Segredo: o valor não é registrado"
+          }
+        }
+      }
+    }
+  },
+  "Secrets": {
+    "come": {
+      "as": {
+        "***,": {
+          "also": {
+            "in": {
+              "the": {
+                "search.": "Segredos aparecem como ***, inclusive na busca."
+              }
+            }
+          }
+        }
+      }
+    },
+    "kept": "Segredos guardados"
+  },
+  "Security": {
+    "and": {
+      "sessions": "Segurança e sessões"
+    },
+    "fixes": {
+      "until": "Correções de segurança até"
+    }
+  },
+  "See": {
+    "all": "Ver todos",
+    "it": {
+      "all": {
+        "in": {
+          "the": {
+            "audit": {
+              "log": "Ver tudo no log de auditoria"
+            }
+          }
+        }
+      }
+    },
+    "next": {
+      "movies": "Ver próximos filmes"
+    },
+    "previous": {
+      "movies": "Ver filmes anteriores"
+    }
+  },
+  "Send": {
+    "again": {
+      "in": {
+        "{{seconds}}s": "Enviar de novo em {{seconds}}s"
+      }
+    },
+    "and": {
+      "use": "Enviar e usar"
+    },
+    "me": {
+      "the": {
+        "link": "Me envie o link"
+      }
+    },
+    "password": {
+      "reset": {
+        "email": "Enviar o email de troca de senha"
+      }
+    },
+    "the": {
+      "confirmation": {
+        "email": {
+          "again": "Enviar o email de confirmação de novo"
+        }
+      },
+      "decrypt.private.php": {
+        "and": {
+          "encrypt.public.php": {
+            "files": {
+              "of": {
+                "the": {
+                  "vault.": {
+                    "The": {
+                      "current": {
+                        "ones": {
+                          "are": {
+                            "kept": {
+                              "in": {
+                                "a": {
+                                  "backup.": "Envie os arquivos decrypt.private.php e encrypt.public.php do cofre. Os atuais ficam guardados numa cópia."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "two": {
+        "files": {
+          "of": {
+            "the": {
+              "pair": {
+                "(PEM,": {
+                  "RSA": {
+                    "of": {
+                      "2048": {
+                        "bits": {
+                          "or": {
+                            "more).": {
+                              "The": {
+                                "current": {
+                                  "one": {
+                                    "is": {
+                                      "kept": {
+                                        "in": {
+                                          "a": {
+                                            "backup.": "Envie os dois arquivos do par (PEM, RSA de 2048 bits ou mais). O atual fica guardado em um backup."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Sending": {
+    "and": {
+      "unpacking…": {
+        "a": {
+          "large": {
+            "file": {
+              "takes": {
+                "a": {
+                  "while.": "Enviando e descompactando… um arquivo grande demora um pouco."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": "Envio de email"
+  },
+  "Sending...": "Enviando...",
+  "Sent": {
+    "characters": {
+      "for": {
+        "the": {
+          "screens": "Enviou personagens para as telas"
+        }
+      }
+    }
+  },
+  "Server": "Servidor",
+  "Session": "Sessão",
+  "Sessions": {
+    "ended": "Sessões encerradas",
+    "ended:": {
+      "{{count}}._one": "Sessões encerradas: {{count}}.",
+      "{{count}}._many": "Sessões encerradas: {{count}}.",
+      "{{count}}._other": "Sessões encerradas: {{count}}."
+    }
+  },
+  "Setting": {
+    "changed": {
+      "in": {
+        "the": {
+          "panel": "Configuração alterada no painel"
+        }
+      }
+    },
+    "name": "Variável",
+    "override": {
+      "removed": "Valor do painel removido"
+    }
+  },
+  "Settings": "Configurações",
+  "Show": {
+    "everything": "Mostrar tudo",
+    "less": "Mostrar menos",
+    "more": {
+      "images": "Mostrar mais imagens"
+    },
+    "password": "Mostrar a senha"
+  },
+  "Sign": {
+    "up": "Cadastre-se"
+  },
+  "Similar": {
+    "movies": "Filmes parecidos"
+  },
+  "Sites": {
+    "that": {
+      "can": {
+        "call": {
+          "the": {
+            "API": "Sites que podem chamar a API"
+          }
+        }
+      }
+    }
+  },
+  "Size": "Tamanho",
+  "Sleeping": "Dormindo",
+  "Something": {
+    "went": {
+      "wrong": {
+        "on": {
+          "this": {
+            "page.": "Algo deu errado nesta página."
+          }
+        }
+      }
+    }
+  },
+  "Sort": {
+    "by": "Ordenar por"
+  },
+  "Source": "Fonte",
+  "Sources": {
+    "of": {
+      "the": {
+        "environment": "Fontes do ambiente"
+      }
+    }
+  },
+  "Spoken": {
+    "languages": "Idiomas falados"
+  },
+  "Started": "Início",
+  "State": "Estado",
+  "Status": "Situação",
+  "Stopped": "Parado",
+  "Story": {
+    "by": "Argumento"
+  },
+  "StreamVibe": {
+    "Logo": "Logo do StreamVibe"
+  },
+  "Strength": "Força",
+  "Strong": "Forte",
+  "Summary": {
+    "of": {
+      "the": {
+        "accounts": "Resumo das contas"
+      }
+    }
+  },
+  "Swap": "Swap",
+  "System": "Sistema",
+  "Take": {
+    "{{item}}": {
+      "off": {
+        "the": {
+          "list": "Tirar {{item}} da lista"
+        }
+      }
+    }
+  },
+  "Teasers": "Teasers",
+  "Tell": {
+    "me": {
+      "your": {
+        "password": "Sua senha"
+      }
+    }
+  },
+  "Testing": {
+    "the": {
+      "value…": "Testando o valor…"
+    }
+  },
+  "Text": {
+    "in": {
+      "one": {
+        "line.": "Texto em uma linha."
+      }
+    }
+  },
+  "the": {
+    "console": {
+      "(server)": "o console (servidor)"
+    }
+  },
+  "The": {
+    "access": {
+      "token": {
+        "lasts": {
+          "15": {
+            "minutes": {
+              "and": {
+                "is": {
+                  "renewed": {
+                    "automatically": {
+                      "while": {
+                        "your": {
+                          "session": {
+                            "is": {
+                              "open": {
+                                "(up": {
+                                  "to": {
+                                    "30": {
+                                      "days": {
+                                        "without": {
+                                          "use).": "O token de acesso dura 15 minutos e é renovado sozinho enquanto a sessão estiver aberta (até 30 dias sem uso)."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "account": {
+      "{{email}}": {
+        "was": {
+          "deleted.": "A conta {{email}} foi excluída."
+        }
+      },
+      "can": {
+        "log": {
+          "in": {
+            "again;": {
+              "the": {
+                "block": {
+                  "reason": {
+                    "stays": {
+                      "in": {
+                        "the": {
+                          "audit": {
+                            "log.": "A conta volta a poder entrar; o motivo do bloqueio fica no log de auditoria."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cannot": {
+        "log": {
+          "in": {
+            "until": {
+              "the": {
+                "email": {
+                  "is": {
+                    "confirmed.": "A conta não consegue entrar enquanto o email não for confirmado."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "is": {
+        "blocked;": {
+          "sessions": {
+            "ended:": {
+              "{{count}}._one": "A conta foi bloqueada; sessões encerradas: {{count}}.",
+              "{{count}}._many": "A conta foi bloqueada; sessões encerradas: {{count}}.",
+              "{{count}}._other": "A conta foi bloqueada; sessões encerradas: {{count}}."
+            }
+          }
+        },
+        "unblocked.": "A conta foi desbloqueada."
+      }
+    },
+    "account,": {
+      "its": {
+        "password": {
+          "reset": {
+            "requests": {
+              "and": {
+                "its": {
+                  "sessions": {
+                    "are": {
+                      "deleted.": {
+                        "The": {
+                          "audit": {
+                            "log": {
+                              "keeps": {
+                                "its": {
+                                  "entries.": "A conta, os pedidos de troca de senha e as sessões dela são excluídos. O log de auditoria mantém as entradas."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "address": {
+      "of": {
+        "the": {
+          "API": {
+            "for": {
+              "the": {
+                "front": {
+                  "(empty": {
+                    "=": {
+                      "the": {
+                        "one": {
+                          "of": {
+                            "its": {
+                              "build).": "O endereço da API para o front (vazio = o do build dele)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "database.": "O endereço do banco de dados.",
+          "front": {
+            "in": {
+              "the": {
+                "links": {
+                  "of": {
+                    "the": {
+                      "emails.": "O endereço do front nos links dos emails."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "email": {
+        "was": {
+          "sent": {
+            "again.": "O email de confirmação foi enviado de novo."
+          }
+        }
+      }
+    },
+    "download": {
+      "failed.": {
+        "Please": {
+          "try": {
+            "again.": "O download falhou. Tente de novo."
+          }
+        }
+      }
+    },
+    "DSN": {
+      "of": {
+        "a": {
+          "Sentry": {
+            "project,": {
+              "like": {
+                "https://key@host/123.": {
+                  "It": {
+                    "is": {
+                      "public:": {
+                        "the": {
+                          "browser": {
+                            "of": {
+                              "the": {
+                                "visitors": {
+                                  "receives": {
+                                    "it.": "O DSN de um projeto do Sentry, como https://chave@host/123. É público: o navegador de quem visita o site o recebe."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": {
+      "of": {
+        "the": {
+          "account": {
+            "is": {
+              "confirmed.": "O email da conta foi confirmado."
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "the": {
+        "API": {
+          "runs": {
+            "in.": "O ambiente em que a API roda."
+          }
+        }
+      }
+    },
+    "front": {
+      "reads": {
+        "these": {
+          "when": {
+            "it": {
+              "opens:": {
+                "a": {
+                  "change": {
+                    "shows": {
+                      "after": {
+                        "the": {
+                          "page": {
+                            "is": {
+                              "reloaded.": {
+                                "The": {
+                                  "allowed": {
+                                    "hosts": {
+                                      "are": {
+                                        "for": {
+                                          "the": {
+                                            "dev": {
+                                              "server": {
+                                                "of": {
+                                                  "the": {
+                                                    "front,": {
+                                                      "which": {
+                                                        "restarts": {
+                                                          "by": {
+                                                            "itself.": "O front lê estas quando abre: uma mudança aparece depois de recarregar a página. Os hosts aceitos são do servidor de dev do front, que reinicia sozinho."
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "the": {
+        "dev": {
+          "server": {
+            "of": {
+              "the": {
+                "front": {
+                  "accepts.": "Os hosts que o servidor de dev do front aceita."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "key": {
+      "of": {
+        "the": {
+          "API:": {
+            "signatures,": {
+              "and": {
+                "the": {
+                  "encryption": {
+                    "of": {
+                      "the": {
+                        "secrets": {
+                          "saved": {
+                            "here.": "A chave da API: assinaturas, e a criptografia dos segredos gravados aqui."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "movie": {
+            "database": {
+              "(TMDB).": "A chave da base de filmes (TMDB)."
+            }
+          }
+        }
+      }
+    },
+    "lowest": {
+      "level": {
+        "written": {
+          "to": {
+            "the": {
+              "log": {
+                "file.": "O nível mais baixo gravado no arquivo de log."
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "keys": {
+        "are": {
+          "in": {
+            "use.": "As chaves novas já estão em uso."
+          }
+        }
+      }
+    },
+    "OPcache": {
+      "extension": {
+        "is": {
+          "not": {
+            "in": {
+              "the": {
+                "PHP": {
+                  "of": {
+                    "this": {
+                      "container": {
+                        "(the": {
+                          "development": {
+                            "image,": {
+                              "docker/Dockerfile.minimal,": {
+                                "does": {
+                                  "not": {
+                                    "install": {
+                                      "it).": "A extensão do OPcache não está no PHP deste contêiner (a imagem de desenvolvimento, docker/Dockerfile.minimal, não a instala)."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "origins": {
+      "of": {
+        "the": {
+          "frames": {
+            "of": {
+              "the": {
+                "front": {
+                  "(the": {
+                    "trailers).": "As origens dos frames do front (os trailers)."
+                  }
+                }
+              }
+            }
+          },
+          "images": {
+            "of": {
+              "the": {
+                "front,": {
+                  "besides": {
+                    "the": {
+                      "API.": "As origens das imagens do front, além da API."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "that": {
+        "can": {
+          "call": {
+            "the": {
+              "API": {
+                "from": {
+                  "a": {
+                    "browser.": "As origens que podem chamar a API de um navegador."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pair": {
+      "that": {
+        "protects": {
+          "the": {
+            "secrets": {
+              "of": {
+                "this": {
+                  "environment": {
+                    "(config/secrets).": {
+                      "Changing": {
+                        "it": {
+                          "keeps": {
+                            "their": {
+                              "values.": "O par que protege os segredos deste ambiente (config/secrets). Trocar não muda o valor deles."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "signs": {
+          "the": {
+            "login": {
+              "of": {
+                "every": {
+                  "account.": {
+                    "Changing": {
+                      "it": {
+                        "does": {
+                          "not": {
+                            "end": {
+                              "the": {
+                                "sessions.": "O par que assina o login de todas as contas. Trocar não encerra as sessões."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "passphrase": {
+      "of": {
+        "the": {
+          "private": {
+            "key.": "A senha da chave privada."
+          }
+        }
+      }
+    },
+    "private": {
+      "file": {
+        "does": {
+          "not": {
+            "open": {
+              "with": {
+                "the": {
+                  "passphrase": {
+                    "of": {
+                      "the": {
+                        "environment:": {
+                          "nobody": {
+                            "can": {
+                              "log": {
+                                "in.": "O arquivo privado não abre com a senha do ambiente: ninguém consegue entrar."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "key": {
+        "that": {
+          "signs": {
+            "the": {
+              "login": {
+                "tokens.": "A chave privada que assina os tokens de login."
+              }
+            }
+          }
+        }
+      }
+    },
+    "public": {
+      "file": {
+        "is": {
+          "not": {
+            "a": {
+              "valid": {
+                "key:": {
+                  "every": {
+                    "login": {
+                      "is": {
+                        "refused.": "O arquivo público não é uma chave válida: todo login é recusado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "key": {
+        "that": {
+          "checks": {
+            "the": {
+              "login": {
+                "tokens.": "A chave pública que confere os tokens de login."
+              }
+            }
+          }
+        }
+      }
+    },
+    "role": {
+      "is": {
+        "now": {
+          "{{role}}.": "O papel agora é {{role}}."
+        }
+      }
+    },
+    "search": {
+      "can": {
+        "have": {
+          "up": {
+            "to": {
+              "255": {
+                "characters.": "A busca pode ter até 255 caracteres."
+              }
+            }
+          }
+        }
+      }
+    },
+    "server": {
+      "creates": {
+        "a": {
+          "new": {
+            "pair": {
+              "and": {
+                "starts": {
+                  "using": {
+                    "it.": {
+                      "The": {
+                        "current": {
+                          "one": {
+                            "is": {
+                              "kept": {
+                                "in": {
+                                  "a": {
+                                    "backup.": "O servidor cria um par novo e já passa a usá-lo. O atual fica guardado em um backup."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "is": {
+        "not": {
+          "answering": {
+            "yet.": {
+              "Trying": {
+                "again…": "O servidor ainda não respondeu. Tentando de novo…"
+              }
+            }
+          }
+        },
+        "unavailable": {
+          "right": {
+            "now.": {
+              "Please": {
+                "try": {
+                  "again": {
+                    "later.": "O servidor está indisponível agora. Tente de novo mais tarde."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "server,": {
+      "PHP,": {
+        "the": {
+          "dependencies,": {
+            "the": {
+              "processes": {
+                "and": {
+                  "the": {
+                    "logs": {
+                      "of": {
+                        "the": {
+                          "API,": {
+                            "read": {
+                              "on": {
+                                "the": {
+                                  "spot.": "O servidor, o PHP, as dependências, os processos e os logs da API, lidos na hora."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "cookie": {
+        "only": {
+          "over": {
+            "HTTPS.": "O cookie da sessão só por HTTPS."
+          }
+        }
+      },
+      "is": {
+        "over.": "A sessão foi encerrada."
+      }
+    },
+    "two": {
+      "files": {
+        "are": {
+          "not": {
+            "a": {
+              "pair:": {
+                "every": {
+                  "login": {
+                    "is": {
+                      "refused.": "Os dois arquivos não formam um par: todo login é recusado."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "keys": {
+        "of": {
+          "the": {
+            "vault": {
+              "are": {
+                "not": {
+                  "a": {
+                    "pair:": {
+                      "a": {
+                        "new": {
+                          "secret": {
+                            "could": {
+                              "not": {
+                                "be": {
+                                  "read.": "As duas chaves do cofre não são um par: um segredo novo não poderia ser lido."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "value": {
+      "saved": {
+        "in": {
+          "this": {
+            "panel": {
+              "no": {
+                "longer": {
+                  "opens": {
+                    "(the": {
+                      "APP_SECRET": {
+                        "changed),": {
+                          "so": {
+                            "the": {
+                              "environment": {
+                                "counts.": {
+                                  "Save": {
+                                    "it": {
+                                      "again": {
+                                        "or": {
+                                          "remove": {
+                                            "it.": "O valor gravado neste painel não abre mais (o APP_SECRET mudou), então vale o do ambiente. Grave de novo ou remova."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "There": {
+    "are": {
+      "older": {
+        "lines": {
+          "that": {
+            "were": {
+              "not": {
+                "read:": {
+                  "show": {
+                    "more": {
+                      "lines": {
+                        "or": {
+                          "narrow": {
+                            "the": {
+                              "filter.": "Há linhas mais antigas que não foram lidas: mostre mais linhas ou refine o filtro."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "These": {
+    "are": {
+      "all": {
+        "the": {
+          "processes": {
+            "of": {
+              "the": {
+                "machine": {
+                  "where": {
+                    "Docker": {
+                      "runs.": {
+                        "On": {
+                          "Windows": {
+                            "it": {
+                              "is": {
+                                "the": {
+                                  "Linux": {
+                                    "of": {
+                                      "WSL:": {
+                                        "the": {
+                                          "Windows": {
+                                            "programs": {
+                                              "do": {
+                                                "not": {
+                                                  "show": {
+                                                    "up.": "Estes são todos os processos da máquina em que o Docker roda. No Windows, ela é o Linux do WSL: os programas do Windows não aparecem."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "This": {
+    "cannot": {
+      "be": {
+        "undone.": "Isso não pode ser desfeito."
+      }
+    },
+    "confirmation": {
+      "link": {
+        "is": {
+          "incomplete.": {
+            "Ask": {
+              "for": {
+                "a": {
+                  "new": {
+                    "one": {
+                      "below.": "Este link de confirmação está incompleto. Peça outro abaixo."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "email": {
+      "was": {
+        "already": {
+          "confirmed.": "Este email já tinha sido confirmado."
+        }
+      }
+    },
+    "kind": {
+      "of": {
+        "MAILER_DSN": {
+          "can": {
+            "only": {
+              "be": {
+                "checked": {
+                  "by": {
+                    "sending": {
+                      "an": {
+                        "email.": "Este tipo de MAILER_DSN só dá para conferir enviando um email."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "has": {
+        "expired.": "Este link venceu."
+      },
+      "is": {
+        "invalid": {
+          "or": {
+            "expired.": {
+              "Ask": {
+                "for": {
+                  "a": {
+                    "new": {
+                      "one": {
+                        "below.": "Este link é inválido ou venceu. Peça outro abaixo."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "was": {
+              "already": {
+                "used.": "Este link é inválido ou já foi usado."
+              }
+            }
+          }
+        }
+      },
+      "works": {
+        "until": {
+          "{{date}}.": "Este link vale até {{date}}."
+        }
+      }
+    },
+    "page": {
+      "does": {
+        "not": {
+          "exist.": "Esta página não existe."
+        }
+      }
+    },
+    "server": {
+      "does": {
+        "not": {
+          "allow": {
+            "changing": {
+              "these": {
+                "keys": {
+                  "here:": {
+                    "change": {
+                      "them": {
+                        "on": {
+                          "the": {
+                            "server": {
+                              "and": {
+                                "deploy": {
+                                  "again.": "Este servidor não deixa trocar estas chaves por aqui: troque no servidor e faça o deploy de novo."
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "week": "Na semana"
+  },
+  "Time": {
+    "zone": "Fuso horário"
+  },
+  "TMDB": {
+    "key": "Chave do TMDB"
+  },
+  "Today": "Hoje",
+  "Too": {
+    "many": {
+      "login": {
+        "attempts.": {
+          "Try": {
+            "again": {
+              "in": {
+                "{{count}}": {
+                  "minutes._one": "Tentativas de login demais. Tente de novo em {{count}} minuto.",
+                  "minutes._many": "Tentativas de login demais. Tente de novo em {{count}} minutos.",
+                  "minutes._other": "Tentativas de login demais. Tente de novo em {{count}} minutos."
+                }
+              }
+            }
+          }
+        }
+      },
+      "requests.": {
+        "Please": {
+          "wait": {
+            "a": {
+              "moment": {
+                "and": {
+                  "try": {
+                    "again.": "Muitas tentativas. Espere um pouco e tente de novo."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Top": {
+    "10": {
+      "this": {
+        "week": "Top 10 da semana"
+      }
+    },
+    "Rated": "Mais bem avaliados"
+  },
+  "Total": {
+    "of": {
+      "accounts": "Contas"
+    }
+  },
+  "Trailers": "Trailers",
+  "Trending": {
+    "movies": "Em alta",
+    "Now": "Em alta agora",
+    "period": "Período das tendências"
+  },
+  "Try": {
+    "again": "Tentar de novo"
+  },
+  "Turn": {
+    "sound": {
+      "off": "Desligar o som",
+      "on": "Ligar o som"
+    }
+  },
+  "TV": {
+    "(acting)": "Séries (atuação)",
+    "(crew)": "Séries (equipe)"
+  },
+  "Type": {
+    "a": {
+      "valid": {
+        "account": {
+          "id": {
+            "(a": {
+              "positive": {
+                "whole": {
+                  "number).": "Digite um id de conta válido (um número inteiro positivo)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "something": {
+      "to": {
+        "search.": "Digite algo para buscar."
+      }
+    },
+    "the": {
+      "email": {
+        "of": {
+          "your": {
+            "account": {
+              "and": {
+                "we": {
+                  "will": {
+                    "send": {
+                      "you": {
+                        "a": {
+                          "link": {
+                            "to": {
+                              "set": {
+                                "a": {
+                                  "new": {
+                                    "password.": "Digite o email da sua conta e enviaremos um link para você definir uma senha nova."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "new": {
+        "value": "Digite o valor novo"
+      },
+      "password": {
+        "you": {
+          "created": {
+            "to": {
+              "confirm": {
+                "your": {
+                  "email": {
+                    "and": {
+                      "log": {
+                        "in.": "Digite a senha que você criou para confirmar o seu email e entrar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Unblock": {
+    "the": {
+      "account": "Desbloquear a conta"
+    }
+  },
+  "Unexpected": {
+    "error.": {
+      "Please": {
+        "try": {
+          "again": {
+            "later.": "Erro inesperado. Tente de novo mais tarde."
+          }
+        }
+      }
+    }
+  },
+  "Unknown": "Desconhecido",
+  "Unpacked": {
+    "and": {
+      "checked:": {
+        "{{added}}": {
+          "new,": {
+            "{{repeated}}": {
+              "repeated,": {
+                "{{damaged}}": {
+                  "damaged,": {
+                    "{{ignored}}": {
+                      "ignored.": "Descompactado e conferido: {{added}} novas, {{repeated}} repetidas, {{damaged}} danificadas, {{ignored}} ignoradas."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Unreadable": "Ilegível",
+  "Upload": {
+    "my": {
+      "pair": "Enviar o meu par"
+    }
+  },
+  "Uptime": "Ligada há",
   "Use": {
     "a": {
       "year": {
@@ -2493,108 +3869,71 @@
       }
     }
   },
-  "Movie": {
-    "title...": "Título do filme..."
-  },
-  "Hide": {
-    "filters": "Esconder filtros",
-    "password": "Esconder a senha"
-  },
-  "Year": {
-    "(any": {
-      "release)": "Ano (qualquer lançamento)"
-    },
-    "of": {
-      "the": {
-        "main": {
-          "release": "Ano do lançamento principal"
+  "User": "Usuário",
+  "Using": {
+    "the": {
+      "CPU": {
+        "the": {
+          "most": {
+            "now": "Mais CPU agora"
+          }
         }
       }
     }
   },
-  "Include": {
-    "adult": {
-      "titles": "Incluir títulos adultos"
-    }
+  "Valid": {
+    "until": "Vale até"
   },
-  "episodes": "episódios",
-  "Movies": {
-    "(acting)": "Filmes (atuação)",
-    "(crew)": "Filmes (equipe)"
+  "Validating": {
+    "token…": "Conferindo o link…"
   },
-  "TV": {
-    "(acting)": "Séries (atuação)",
-    "(crew)": "Séries (equipe)"
-  },
-  "{{age}}": {
-    "years": {
-      "old": "{{age}} anos"
-    }
-  },
-  "aged": {
-    "{{age}}": "aos {{age}} anos"
-  },
-  "Known": {
-    "for": "Conhecido por"
-  },
-  "Born": "Nascimento",
-  "Place": {
+  "Value": "Valor",
+  "Variable": {
     "of": {
-      "birth": "Local de nascimento"
-    }
-  },
-  "Died": "Falecimento",
-  "Also": {
-    "known": {
-      "as": "Também conhecido como"
-    },
-    "mounted": {
-      "on": {
-        "{{folders}}": "Montado também em {{folders}}"
+      "the": {
+        "server": "Variável do servidor"
       }
     }
   },
-  "Read": {
-    "the": {
-      "full": {
-        "biography": "Ler a biografia completa"
+  "Vault": {
+    "keys": "Chaves do cofre",
+    "of": {
+      "secrets": "Cofre de segredos"
+    }
+  },
+  "Version": "Versão",
+  "Very": {
+    "strong": "Muito forte",
+    "weak": "Muito fraca"
+  },
+  "Videos": "Vídeos",
+  "View": {
+    "Details": "Ver detalhes"
+  },
+  "Votes": "Votos",
+  "Waiting": {
+    "for": {
+      "the": {
+        "disk": "Esperando o disco"
       }
-    },
-    "at": {
-      "{{time}}": "Lido às {{time}}"
     }
   },
-  "Credits": "Créditos",
-  "Photos": "Fotos",
-  "API": {
-    "online": "API no ar",
-    "offline": "API fora do ar",
-    "documentation": "Documentação da API"
+  "Wasted": {
+    "memory": "Memória desperdiçada"
   },
-  "Backend": {
-    "on": {
-      "GitHub": "Backend no GitHub"
-    }
+  "Watch": {
+    "trailer": "Ver o trailer"
   },
-  "Frontend": {
-    "on": {
-      "GitHub": "Frontend no GitHub"
-    }
-  },
-  "StreamVibe": {
-    "Logo": "Logo do StreamVibe"
-  },
-  "Menu": "Menu",
-  "Too": {
-    "many": {
-      "requests.": {
-        "Please": {
-          "wait": {
-            "a": {
-              "moment": {
-                "and": {
-                  "try": {
-                    "again.": "Muitas tentativas. Espere um pouco e tente de novo."
+  "We": {
+    "sent": {
+      "an": {
+        "email": {
+          "to": {
+            "{{email}}.": {
+              "Open": {
+                "it": {
+                  "to": {
+                    "continue.": "Enviamos um email para {{email}}. Abra-o para continuar."
                   }
                 }
               }
@@ -2602,45 +3941,44 @@
           }
         }
       },
-      "login": {
-        "attempts.": {
-          "Try": {
-            "again": {
-              "in": {
-                "{{count}}": {
-                  "minutes._one": "Tentativas de login demais. Tente de novo em {{count}} minuto.",
-                  "minutes._many": "Tentativas de login demais. Tente de novo em {{count}} minutos.",
-                  "minutes._other": "Tentativas de login demais. Tente de novo em {{count}} minutos."
-                }
-              }
-            }
+      "the": {
+        "link": {
+          "to": {
+            "{{email}}.": "Enviamos o link para {{email}}."
           }
         }
       }
-    }
-  },
-  "Unexpected": {
-    "error.": {
-      "Please": {
-        "try": {
-          "again": {
-            "later.": "Erro inesperado. Tente de novo mais tarde."
-          }
-        }
-      }
-    }
-  },
-  "Could": {
-    "not": {
-      "reach": {
-        "the": {
-          "server.": {
-            "Check": {
-              "your": {
-                "connection": {
-                  "and": {
-                    "try": {
-                      "again.": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo."
+    },
+    "will": {
+      "email": {
+        "you": {
+          "a": {
+            "link": {
+              "to": {
+                "set": {
+                  "a": {
+                    "new": {
+                      "password.": {
+                        "After": {
+                          "the": {
+                            "change,": {
+                              "every": {
+                                "session": {
+                                  "of": {
+                                    "your": {
+                                      "account": {
+                                        "is": {
+                                          "closed.": "Vamos enviar por email um link para você definir uma senha nova. Depois da troca, todas as sessões da sua conta são encerradas."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -2648,50 +3986,10 @@
             }
           }
         }
-      },
-      "refresh:": {
-        "these": {
-          "are": {
-            "the": {
-              "last": {
-                "numbers": {
-                  "read": "Não deu para atualizar: estes são os últimos números lidos"
-                }
-              }
-            }
-          }
-        }
       }
     }
   },
-  "Very": {
-    "weak": "Muito fraca",
-    "strong": "Muito forte"
-  },
   "Weak": "Fraca",
-  "Medium": "Média",
-  "Strong": "Forte",
-  "Strength": "Força",
-  "Try": {
-    "again": "Tentar de novo"
-  },
-  "Close": "Fechar",
-  "Pagination": "Paginação",
-  "Blocked": "Bloqueada",
-  "Administration": "Administração",
-  "Accounts": "Contas",
-  "Audit": {
-    "log": "Log de auditoria"
-  },
-  "Action": "Ação",
-  "Apply": "Aplicar",
-  "When": "Quando",
-  "Done": {
-    "by": "Feito por"
-  },
-  "Affected": {
-    "account": "Conta afetada"
-  },
   "What": {
     "changed": "O que mudou",
     "was": {
@@ -2770,775 +4068,7 @@
       }
     }
   },
-  "Console": {
-    "(server)": "Console (servidor)"
-  },
-  "Actions": "Ações",
-  "Block": {
-    "the": {
-      "account": "Bloquear a conta"
-    },
-    "reason": "Motivo do bloqueio",
-    "date": "Data do bloqueio",
-    "status": "Bloqueio"
-  },
-  "Other": {
-    "admins": {
-      "read": {
-        "it;": {
-          "it": {
-            "stays": {
-              "in": {
-                "the": {
-                  "audit": {
-                    "log.": "Outros admins vão ler; fica no log de auditoria."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "origins": {
-      "the": {
-        "front": {
-          "can": {
-            "call,": {
-              "besides": {
-                "the": {
-                  "API.": "Outras origens que o front pode chamar, além da API."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "variables": {
-      "of": {
-        "the": {
-          "environment": "Outras variáveis do ambiente"
-        }
-      }
-    }
-  },
-  "Unblock": {
-    "the": {
-      "account": "Desbloquear a conta"
-    }
-  },
-  "End": {
-    "all": {
-      "sessions": "Encerrar todas as sessões"
-    },
-    "it": "Encerrar"
-  },
-  "Every": {
-    "5": {
-      "s": {
-        "for": {
-          "the": {
-            "server": {
-              "and": {
-                "the": {
-                  "processes,": {
-                    "every": {
-                      "30": {
-                        "s": {
-                          "for": {
-                            "the": {
-                              "dependencies.": "A cada 5 s o servidor e os processos; a cada 30 s as dependências."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "character": {
-      "was": {
-        "removed.": "Todas as personagens foram apagadas."
-      }
-    }
-  },
-  "Sessions": {
-    "ended:": {
-      "{{count}}._one": "Sessões encerradas: {{count}}.",
-      "{{count}}._many": "Sessões encerradas: {{count}}.",
-      "{{count}}._other": "Sessões encerradas: {{count}}."
-    },
-    "ended": "Sessões encerradas"
-  },
-  "Delete": {
-    "the": {
-      "account": "Excluir a conta"
-    },
-    "{{email}}?": "Excluir {{email}}?"
-  },
-  "Cancel": "Cancelar",
-  "Created": {
-    "on": "Criada em",
-    "in": {
-      "7": {
-        "days": "Novas em 7 dias"
-      }
-    }
-  },
-  "Last": {
-    "login": "Último login",
-    "migration": "Última migration",
-    "use": "Último uso"
-  },
-  "Never": "Nunca",
-  "None.": "Nenhum.",
-  "Any": {
-    "email": {
-      "status": "Confirmadas ou não"
-    },
-    "block": {
-      "status": "Bloqueadas ou não"
-    }
-  },
-  "History": "Histórico",
-  "Manual": {
-    "email": {
-      "confirmation": "Email confirmado por um admin"
-    }
-  },
-  "Confirmation": {
-    "email": {
-      "sent": {
-        "again": "Email de confirmação reenviado"
-      }
-    }
-  },
-  "Role": {
-    "changed": "Papel alterado"
-  },
-  "Former": {
-    "role": "Papel anterior",
-    "reason": "Motivo anterior",
-    "value": "Valor anterior",
-    "fingerprint": "Impressão digital anterior"
-  },
-  "User": "Usuário",
-  "Developer": "Desenvolvedor",
-  "Administrator": "Administrador",
-  "Owner": "Dono",
-  "System": "Sistema",
-  "Checked": {
-    "on": {
-      "the": {
-        "spot:": {
-          "SELECT": {
-            "1": {
-              "on": {
-                "the": {
-                  "database,": {
-                    "GET": {
-                      "/3/authentication": {
-                        "on": {
-                          "TMDB": {
-                            "(up": {
-                              "to": {
-                                "5": {
-                                  "s)": {
-                                    "and": {
-                                      "the": {
-                                        "greeting": {
-                                          "and": {
-                                            "login": {
-                                              "of": {
-                                                "the": {
-                                                  "email": {
-                                                    "server,": {
-                                                      "without": {
-                                                        "sending": {
-                                                          "anything.": "Conferidos na hora: SELECT 1 no banco, GET /3/authentication no TMDB (até 5 s) e a saudação e o login do servidor de email, sem enviar nada."
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Database": "Banco de dados",
-  "Answering": "Respondendo",
-  "Down": "Fora do ar",
-  "Latency": "Latência",
-  "Version": "Versão",
-  "Migrations": "Migrations",
-  "Executed:": {
-    "{{executed}}": "Executadas: {{executed}}"
-  },
-  "Pending:": {
-    "{{pending}}": "Pendentes: {{pending}}"
-  },
-  "None": {
-    "ran": {
-      "yet": "Nenhuma rodou ainda"
-    },
-    "(default": {
-      "values)": "Nenhum (valores padrão)"
-    }
-  },
-  "Answered": {
-    "HTTP": {
-      "{{status}}": "Respondeu HTTP {{status}}"
-    }
-  },
-  "HTTP": {
-    "status": "Status HTTP"
-  },
-  "Minimum": {
-    "level": "Nível mínimo"
-  },
-  "How": {
-    "many": {
-      "lines": "Quantas linhas"
-    },
-    "the": {
-      "API": {
-        "sends": {
-          "email.": "Como a API envia email."
-        }
-      }
-    }
-  },
-  "Secrets": {
-    "come": {
-      "as": {
-        "***,": {
-          "also": {
-            "in": {
-              "the": {
-                "search.": "Segredos aparecem como ***, inclusive na busca."
-              }
-            }
-          }
-        }
-      }
-    },
-    "kept": "Segredos guardados"
-  },
-  "Lines": {
-    "shown:": {
-      "{{shown}}.": {
-        "Lines": {
-          "read:": {
-            "{{scanned}}.": "Linhas mostradas: {{shown}}. Linhas lidas: {{scanned}}."
-          }
-        }
-      }
-    }
-  },
-  "There": {
-    "are": {
-      "older": {
-        "lines": {
-          "that": {
-            "were": {
-              "not": {
-                "read:": {
-                  "show": {
-                    "more": {
-                      "lines": {
-                        "or": {
-                          "narrow": {
-                            "the": {
-                              "filter.": "Há linhas mais antigas que não foram lidas: mostre mais linhas ou refine o filtro."
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "{{used}}": {
-    "of": {
-      "{{total}}": "{{used}} de {{total}}"
-    },
-    "in": {
-      "use,": {
-        "no": {
-          "limit": "{{used}} em uso, sem limite"
-        }
-      }
-    }
-  },
-  "Sort": {
-    "by": "Ordenar por"
-  },
-  "PID": {
-    "order": "Ordem de PID"
-  },
-  "Most": {
-    "memory": "Mais memória",
-    "CPU": {
-      "time": "Mais tempo de CPU"
-    }
-  },
-  "In": {
-    "use": "Em uso",
-    "effect": "Em vigor"
-  },
-  "State": "Estado",
-  "CPU": {
-    "time": "Tempo de CPU",
-    "limit": "Limite de CPU",
-    "and": {
-      "memory": {
-        "are": {
-          "the": {
-            "share": {
-              "of": {
-                "the": {
-                  "whole": {
-                    "machine.": "CPU e memória são a parte da máquina inteira."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "now": "CPU agora"
-  },
-  "Resident": {
-    "memory": "Memória residente"
-  },
-  "Started": "Início",
-  "Command": "Comando",
-  "Time": {
-    "zone": "Fuso horário"
-  },
-  "Extensions": {
-    "({{total}})": "Extensões ({{total}})"
-  },
-  "Enabled": "Ligado",
-  "Disabled": "Desligado",
-  "OPcache": {
-    "is": {
-      "installed": {
-        "but": {
-          "off": {
-            "(opcache.enable,": {
-              "or": {
-                "opcache.enable_cli": {
-                  "in": {
-                    "a": {
-                      "server": {
-                        "that": {
-                          "runs": {
-                            "on": {
-                              "the": {
-                                "CLI).": "O OPcache está instalado, mas desligado (opcache.enable, ou opcache.enable_cli num servidor que roda pela CLI)."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Memory": {
-    "of": {
-      "the": {
-        "cache": "Memória do cache",
-        "machine": "Memória da máquina",
-        "container": "Memória do contêiner"
-      }
-    }
-  },
-  "Hit": {
-    "rate": "Taxa de acerto"
-  },
-  "Cached": {
-    "scripts": "Scripts em cache"
-  },
-  "Wasted": {
-    "memory": "Memória desperdiçada"
-  },
-  "Environment": "Ambiente",
-  "Bug": {
-    "fixes": {
-      "until": "Correções de bugs até"
-    }
-  },
-  "Security": {
-    "fixes": {
-      "until": "Correções de segurança até"
-    },
-    "and": {
-      "sessions": "Segurança e sessões"
-    }
-  },
-  "Bundles": {
-    "({{total}})": "Bundles ({{total}})"
-  },
-  "Disks": "Discos",
-  "Machine": "Máquina",
-  "Hostname": "Hostname",
-  "Operating": {
-    "system": "Sistema operacional"
-  },
-  "Kernel": "Kernel",
-  "Architecture": "Arquitetura",
-  "CPUs": "CPUs",
-  "Uptime": "Ligada há",
-  "Swap": "Swap",
-  "Container": "Contêiner",
-  "Process": {
-    "count": "Quantidade de processos"
-  },
-  "{{value}}": {
-    "CPUs": "{{value}} CPUs"
-  },
-  "Automatic": {
-    "refresh": "Atualização automática"
-  },
-  "Refresh": {
-    "now": "Atualizar agora"
-  },
-  "Server": "Servidor",
-  "PHP": {
-    "and": {
-      "Symfony": "PHP e Symfony"
-    }
-  },
-  "Dependencies": "Dependências",
-  "Processes": "Processos",
-  "Logs": "Logs",
-  "Running": "Executando",
-  "Sleeping": "Dormindo",
-  "Stopped": "Parado",
-  "Zombie": "Zumbi",
-  "Idle": "Ocioso",
-  "Dead": "Encerrado",
-  "Unknown": "Desconhecido",
-  "Settings": "Configurações",
-  "fingerprint": {
-    "{{fingerprint}}": "impressão digital {{fingerprint}}"
-  },
-  "(empty)": "(vazio)",
-  "Hidden": "Oculto",
-  "Unreadable": "Ilegível",
-  "{{name}}": {
-    "was": {
-      "saved:": {
-        "it": {
-          "counts": {
-            "from": {
-              "the": {
-                "next": {
-                  "request.": "{{name}} foi gravada: vale a partir da próxima requisição."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "no": {
-      "longer": {
-        "has": {
-          "an": {
-            "override:": {
-              "the": {
-                "environment": {
-                  "counts": {
-                    "again.": "{{name}} não tem mais valor no painel: vale de novo o do ambiente."
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "On": {
-    "(true)": "Ligado (true)",
-    "or": {
-      "off.": "Ligado ou desligado."
-    }
-  },
-  "Off": {
-    "(false)": "Desligado (false)"
-  },
-  "Override": {
-    "no": {
-      "longer": {
-        "opens": "Valor do painel ilegível"
-      }
-    }
-  },
-  "Save": "Gravar",
-  "Remove": {
-    "every": {
-      "image": "Apagar todas as imagens"
-    }
-  },
-  "Saved": {
-    "in": {
-      "this": {
-        "panel": {
-          "on": {
-            "{{date}}": {
-              "by": {
-                "{{who}}.": "Gravado neste painel em {{date}} por {{who}}."
-              }
-            }
-          }
-        }
-      }
-    },
-    "on": "Gravado em",
-    "now:": {
-      "{{total}}.": {
-        "A": {
-          "new": {
-            "file": {
-              "adds": {
-                "to": {
-                  "them.": "Guardadas agora: {{total}}. Um novo arquivo se soma a elas."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "images": "Imagens guardadas"
-  },
-  "the": {
-    "console": {
-      "(server)": "o console (servidor)"
-    }
-  },
-  "From:": {
-    "{{origin}}": "Vem de: {{origin}}"
-  },
-  "Secret": "Segredo",
-  "Sources": {
-    "of": {
-      "the": {
-        "environment": "Fontes do ambiente"
-      }
-    }
-  },
-  "Changed": {
-    "only": {
-      "on": {
-        "the": {
-          "server:": {
-            "the": {
-              ".env": {
-                "files,": {
-                  "the": {
-                    "vault": {
-                      "or": {
-                        "the": {
-                          "variables": {
-                            "of": {
-                              "the": {
-                                "server.": "Muda só no servidor: nos arquivos .env, no cofre ou nas variáveis do servidor."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "here": "Mudado aqui"
-  },
-  "Source": "Fonte",
-  "Value": "Valor",
-  "Application": "Aplicação",
-  "Sending": {
-    "email": "Envio de email",
-    "and": {
-      "unpacking…": {
-        "a": {
-          "large": {
-            "file": {
-              "takes": {
-                "a": {
-                  "while.": "Enviando e descompactando… um arquivo grande demora um pouco."
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Integrations": "Integrações",
-  "Front": {
-    "configuration": "Configuração do front"
-  },
-  "Applies": {
-    "to": {
-      "the": {
-        "requests": {
-          "of": {
-            "the": {
-              "API;": {
-                "the": {
-                  "console": {
-                    "commands": {
-                      "use": {
-                        "the": {
-                          "level": {
-                            "of": {
-                              "the": {
-                                "environment.": "Vale para as requisições da API; os comandos do console usam o nível do ambiente."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Text": {
-    "in": {
-      "one": {
-        "line.": "Texto em uma linha."
-      }
-    }
-  },
-  "One": {
-    "of": {
-      "the": {
-        "options.": "Uma das opções."
-      }
-    },
-    "host": {
-      "at": {
-        "a": {
-          "time:": {
-            ".example.com": {
-              "covers": {
-                "the": {
-                  "subdomains,": {
-                    "and": {
-                      "*": {
-                        "is": {
-                          "any": {
-                            "host.": "Um host por vez: .example.com vale para os subdomínios, e * é qualquer host."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "address": {
-      "at": {
-        "a": {
-          "time,": {
-            "like": {
-              "https://example.com.": "Um endereço por vez, como https://example.com."
-            }
-          }
-        }
-      }
-    }
-  },
-  "An": {
-    "address": {
-      "with": {
-        "http://": {
-          "or": {
-            "https://": {
-              "—": {
-                "{hostname}": {
-                  "is": {
-                    "the": {
-                      "host": {
-                        "the": {
-                          "page": {
-                            "was": {
-                              "opened": {
-                                "on.": "Um endereço com http:// ou https:// — {hostname} é o host em que a página foi aberta."
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
+  "When": "Quando",
   "Where": {
     "the": {
       "errors": {
@@ -3568,497 +4098,6 @@
             }
           }
         }
-      }
-    }
-  },
-  "Variable": {
-    "of": {
-      "the": {
-        "server": "Variável do servidor"
-      }
-    }
-  },
-  "Vault": {
-    "of": {
-      "secrets": "Cofre de segredos"
-    },
-    "keys": "Chaves do cofre"
-  },
-  "Default": {
-    "of": {
-      "the": {
-        "configuration": "Padrão da configuração"
-      }
-    }
-  },
-  "Loaded": {
-    "by": {
-      "Dotenv": "Carregada pelo Dotenv"
-    }
-  },
-  "Setting": {
-    "changed": {
-      "in": {
-        "the": {
-          "panel": "Configuração alterada no painel"
-        }
-      }
-    },
-    "override": {
-      "removed": "Valor do painel removido"
-    },
-    "name": "Variável"
-  },
-  "Secret:": {
-    "the": {
-      "value": {
-        "is": {
-          "not": {
-            "recorded": "Segredo: o valor não é registrado"
-          }
-        }
-      }
-    }
-  },
-  "Defined": {
-    "in": {
-      "the": {
-        ".env": {
-          "files": {
-            "or": {
-              "in": {
-                "the": {
-                  "vault,": {
-                    "but": {
-                      "unknown": {
-                        "to": {
-                          "the": {
-                            "panel:": {
-                              "shown": {
-                                "for": {
-                                  "checking,": {
-                                    "read-only": {
-                                      "and": {
-                                        "with": {
-                                          "the": {
-                                            "value": {
-                                              "hidden,": {
-                                                "as": {
-                                                  "they": {
-                                                    "may": {
-                                                      "be": {
-                                                        "secrets.": "Definidas nos arquivos .env ou no cofre, mas que o painel não conhece: aparecem para conferência, só leitura e com o valor escondido, porque podem ser segredos."
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Groups": {
-    "of": {
-      "settings": "Assuntos das configurações"
-    }
-  },
-  "Take": {
-    "{{item}}": {
-      "off": {
-        "the": {
-          "list": "Tirar {{item}} da lista"
-        }
-      }
-    }
-  },
-  "Add": "Adicionar",
-  "(not": {
-    "defined)": "(não definida)"
-  },
-  "{{amount}}": {
-    "in": {
-      "the": {
-        "list": "{{amount}} na lista"
-      }
-    }
-  },
-  "Results": "Resultados",
-  "Address": {
-    "of": {
-      "the": {
-        "site": "Endereço do site",
-        "database": "Endereço do banco de dados",
-        "API": "Endereço da API"
-      }
-    }
-  },
-  "Main": {
-    "key": {
-      "of": {
-        "the": {
-          "API": "Chave principal da API"
-        }
-      }
-    }
-  },
-  "Sites": {
-    "that": {
-      "can": {
-        "call": {
-          "the": {
-            "API": "Sites que podem chamar a API"
-          }
-        }
-      }
-    }
-  },
-  "Private": {
-    "login": {
-      "key": "Chave privada do login"
-    }
-  },
-  "Public": {
-    "login": {
-      "key": "Chave pública do login"
-    }
-  },
-  "Passphrase": {
-    "of": {
-      "the": {
-        "login": {
-          "key": "Senha da chave do login"
-        },
-        "private": {
-          "key": "Senha da chave privada"
-        }
-      }
-    }
-  },
-  "TMDB": {
-    "key": "Chave do TMDB"
-  },
-  "Error": {
-    "reports": {
-      "(Sentry)": "Relatos de erro (Sentry)",
-      "of": {
-        "the": {
-          "front": {
-            "(Sentry)": "Relatórios de erro do front (Sentry)"
-          }
-        }
-      }
-    }
-  },
-  "Detail": {
-    "of": {
-      "the": {
-        "logs": "Detalhe dos logs"
-      }
-    }
-  },
-  "Hosts": {
-    "of": {
-      "the": {
-        "dev": {
-          "server": "Hosts do servidor de dev"
-        }
-      }
-    }
-  },
-  "Allowed": {
-    "connections": "Conexões permitidas",
-    "images": "Imagens permitidas",
-    "players": {
-      "and": {
-        "frames": "Players e frames permitidos"
-      }
-    }
-  },
-  "Leave": {
-    "it": {
-      "empty": {
-        "if": {
-          "it": {
-            "is": {
-              "the": {
-                "same": {
-                  "as": {
-                    "in": {
-                      "the": {
-                        "environment.": "Deixe vazio se for a mesma do ambiente."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Generate": {
-    "and": {
-      "use": "Gerar e usar"
-    },
-    "a": {
-      "new": {
-        "pair": "Gerar um par novo"
-      }
-    }
-  },
-  "Key": {
-    "size": "Tamanho da chave"
-  },
-  "Fingerprint": {
-    "of": {
-      "the": {
-        "public": {
-          "key": {
-            "(SHA-256)": "Impressão digital da chave pública (SHA-256)"
-          }
-        }
-      }
-    }
-  },
-  "Upload": {
-    "my": {
-      "pair": "Enviar o meu par"
-    }
-  },
-  "Anime": {
-    "characters": "Personagens de anime"
-  },
-  "Characters": {
-    "of": {
-      "the": {
-        "screens": "Personagens das telas"
-      }
-    }
-  },
-  "Choose": {
-    "a": {
-      ".zip": {
-        "with": {
-          "images:": {
-            "it": {
-              "is": {
-                "unpacked": {
-                  "on": {
-                    "the": {
-                      "machine": {
-                        "that": {
-                          "runs": {
-                            "the": {
-                              "API,": {
-                                "and": {
-                                  "they": {
-                                    "show": {
-                                      "up": {
-                                        "at": {
-                                          "random": {
-                                            "on": {
-                                              "the": {
-                                                "pages": {
-                                                  "without": {
-                                                    "movies": {
-                                                      "(account,": {
-                                                        "administration,": {
-                                                          "settings,": {
-                                                            "login).": "Escolha um .zip com imagens: ele é descompactado na máquina que roda a API, e elas aparecem sorteadas nas páginas sem filmes (conta, administração, configurações, login)."
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Yes,": {
-    "remove": {
-      "every": {
-        "image": "Sim, apagar todas as imagens"
-      }
-    }
-  },
-  "Sent": {
-    "characters": {
-      "for": {
-        "the": {
-          "screens": "Enviou personagens para as telas"
-        }
-      }
-    }
-  },
-  "Removed": {
-    "the": {
-      "characters": {
-        "of": {
-          "the": {
-            "screens": "Apagou as personagens das telas"
-          }
-        }
-      }
-    },
-    "images": "Imagens apagadas"
-  },
-  "Added": {
-    "images": "Imagens novas"
-  },
-  "Repeated": {
-    "images": "Imagens repetidas"
-  },
-  "Ignored": {
-    "files": "Arquivos ignorados"
-  },
-  "Unpacked": {
-    "and": {
-      "checked:": {
-        "{{added}}": {
-          "new,": {
-            "{{repeated}}": {
-              "repeated,": {
-                "{{damaged}}": {
-                  "damaged,": {
-                    "{{ignored}}": {
-                      "ignored.": "Descompactado e conferido: {{added}} novas, {{repeated}} repetidas, {{damaged}} danificadas, {{ignored}} ignoradas."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Damaged": {
-    "files": "Arquivos danificados"
-  },
-  "Click": {
-    "anywhere": {
-      "to": {
-        "hear": {
-          "it": "Clique em qualquer lugar para ouvir"
-        }
-      }
-    }
-  },
-  "Of": {
-    "the": {
-      "affected": {
-        "account,": {
-          "or": {
-            "of": {
-              "who": {
-                "did": {
-                  "it": "Da conta afetada ou de quem fez"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Each": {
-    "browser": {
-      "where": {
-        "the": {
-          "account": {
-            "is": {
-              "logged": {
-                "in.": {
-                  "Ending": {
-                    "a": {
-                      "session": {
-                        "logs": {
-                          "that": {
-                            "browser": {
-                              "out": {
-                                "at": {
-                                  "once.": "Cada navegador em que a conta está logada. Encerrar uma sessão tira aquele navegador na hora."
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Browser": "Navegador",
-  "IP": {
-    "address": "Endereço IP"
-  },
-  "Logged": {
-    "in": {
-      "on": "Entrou em",
-      "within": {
-        "7": {
-          "days": "Entraram em 7 dias"
-        }
-      }
-    }
-  },
-  "Valid": {
-    "until": "Vale até"
-  },
-  "Total": {
-    "of": {
-      "accounts": "Contas"
-    }
-  },
-  "Summary": {
-    "of": {
-      "the": {
-        "accounts": "Resumo das contas"
       }
     }
   },
@@ -4101,77 +4140,76 @@
       }
     }
   },
-  "Locked": {
-    "out": {
-      "by": {
-        "an": {
-          "admin": "Bloqueadas"
+  "Written": {
+    "by": "Escrito por"
+  },
+  "Year": {
+    "(any": {
+      "release)": "Ano (qualquer lançamento)"
+    },
+    "of": {
+      "the": {
+        "main": {
+          "release": "Ano do lançamento principal"
         }
       }
     }
   },
-  "Emails": {
-    "go": {
-      "through": "Os emails saem por"
-    }
-  },
-  "Find": {
-    "a": {
-      "process": "Procurar um processo"
-    }
-  },
-  "Name,": {
-    "PID,": {
-      "user": {
-        "or": {
-          "command": "Nome, PID, usuário ou comando"
-        }
+  "Yes,": {
+    "remove": {
+      "every": {
+        "image": "Sim, apagar todas as imagens"
       }
     }
   },
-  "Using": {
-    "the": {
-      "CPU": {
-        "the": {
-          "most": {
-            "now": "Mais CPU agora"
+  "You": {
+    "can": {
+      "look": {
+        "up": {
+          "the": {
+            "requests": {
+              "of": {
+                "your": {
+                  "own": {
+                    "account.": "Você pode consultar os pedidos da sua própria conta."
+                  }
+                }
+              }
+            }
           }
         }
-      }
-    }
-  },
-  "These": {
-    "are": {
-      "all": {
-        "the": {
-          "processes": {
-            "of": {
-              "the": {
-                "machine": {
-                  "where": {
-                    "Docker": {
-                      "runs.": {
-                        "On": {
-                          "Windows": {
-                            "it": {
-                              "is": {
-                                "the": {
-                                  "Linux": {
-                                    "of": {
-                                      "WSL:": {
-                                        "the": {
-                                          "Windows": {
-                                            "programs": {
-                                              "do": {
-                                                "not": {
-                                                  "show": {
-                                                    "up.": "Estes são todos os processos da máquina em que o Docker roda. No Windows, ela é o Linux do WSL: os programas do Windows não aparecem."
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
+      },
+      "now": {
+        "log": {
+          "in": {
+            "with": {
+              "your": {
+                "new": {
+                  "password.": "Agora você já pode entrar com a senha nova."
+                }
+              }
+            }
+          }
+        }
+      },
+      "see": {
+        "this": {
+          "account,": {
+            "but": {
+              "not": {
+                "change": {
+                  "it:": {
+                    "it": {
+                      "is": {
+                        "your": {
+                          "own,": {
+                            "or": {
+                              "its": {
+                                "role": {
+                                  "is": {
+                                    "not": {
+                                      "below": {
+                                        "yours.": "Você pode ver esta conta, mas não alterá-la: ela é a sua, ou o papel dela não está abaixo do seu."
                                       }
                                     }
                                   }
@@ -4189,83 +4227,71 @@
           }
         }
       }
-    }
-  },
-  "9p": {
-    "is": {
-      "a": {
-        "Windows": {
-          "folder": {
-            "mounted": {
-              "by": {
-                "WSL:": {
-                  "it": {
-                    "is": {
-                      "much": {
-                        "slower.": "9p é uma pasta do Windows montada pelo WSL: é bem mais lenta."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "Network": "Rede",
-  "Measuring…": "Medindo…",
-  "Processor": "Processador",
-  "{{speed}}/s": {
-    "({{total}}": {
-      "in": {
-        "all)": "{{speed}}/s ({{total}} no total)"
-      }
-    }
-  },
-  "Data": {
-    "received": "Dados recebidos",
-    "sent": "Dados enviados"
-  },
-  "Name": {
-    "and": {
-      "command": "Nome e comando"
-    }
-  },
-  "{{time}}": {
-    "in": {
-      "all": "{{time}} no total"
-    }
-  },
-  "of": {
-    "{{pid}}": "de {{pid}}"
-  },
-  "Testing": {
-    "the": {
-      "value…": "Testando o valor…"
-    }
-  },
-  "{{address}}": {
-    "did": {
+    },
+    "have": {
       "not": {
-        "answer": {
-          "when": {
-            "this": {
-              "page": {
-                "opened,": {
-                  "so": {
-                    "the": {
-                      "front": {
-                        "stays": {
-                          "on": {
-                            "{{current}}.": "{{address}} não respondeu quando esta página abriu, então o front continua em {{current}}."
-                          }
-                        }
-                      }
-                    }
-                  }
+        "changed": {
+          "anything": {
+            "yet.": "Você ainda não mudou nada."
+          }
+        }
+      }
+    },
+    "must": {
+      "agree": {
+        "to": {
+          "the": {
+            "terms": {
+              "of": {
+                "use.": "Você precisa aceitar os termos de uso."
+              }
+            }
+          }
+        }
+      }
+    },
+    "will": {
+      "be": {
+        "redirected": {
+          "shortly...": "Você será redirecionado em instantes..."
+        }
+      }
+    }
+  },
+  "Your": {
+    "account": {
+      "does": {
+        "not": {
+          "have": {
+            "access": {
+              "to": {
+                "this": {
+                  "page.": "Sua conta não tem acesso a esta página."
                 }
+              }
+            }
+          }
+        }
+      },
+      "password": "A senha da sua conta"
+    },
+    "email": "Seu email",
+    "password": {
+      "has": {
+        "been": {
+          "successfully": {
+            "changed!": "Sua senha foi trocada!"
+          }
+        }
+      }
+    },
+    "session": {
+      "has": {
+        "expired.": {
+          "Please": {
+            "log": {
+              "in": {
+                "again.": "Sua sessão venceu. Entre de novo."
               }
             }
           }
@@ -4273,31 +4299,5 @@
       }
     }
   },
-  "Something": {
-    "went": {
-      "wrong": {
-        "on": {
-          "this": {
-            "page.": "Algo deu errado nesta página."
-          }
-        }
-      }
-    }
-  },
-  "Reloading": {
-    "it": {
-      "usually": {
-        "solves": {
-          "the": {
-            "problem.": "Recarregar costuma resolver."
-          }
-        }
-      }
-    }
-  },
-  "Reload": {
-    "the": {
-      "page": "Recarregar a página"
-    }
-  }
+  "Zombie": "Zumbi"
 }
