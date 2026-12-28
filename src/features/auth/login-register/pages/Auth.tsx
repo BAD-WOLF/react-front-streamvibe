@@ -1,3 +1,4 @@
+import {downloadPageOf} from "@app/downloadPageOf.ts";
 import AnimatedLogo from "@auth/login-register/components/AnimatedLogo.tsx";
 import AuthForm from "@auth/login-register/components/AuthForm.tsx";
 import AuthSuccess from "@auth/login-register/components/AuthSuccess.tsx";
@@ -18,7 +19,8 @@ import {type Location, Navigate, type NavigateFunction, type SetURLSearchParams,
 import type {Translation} from '@i18n/translation.ts';
 import {SessionStatus, type SessionValue} from '@shared/auth/sessionContext.ts';
 
-const REDIRECT_DELAY_MS: number = 1200;
+/** O tempo de ver que deu certo. */
+const REDIRECT_DELAY_MS: number = 500;
 
 /**
  * Só caminhos do próprio front: começa com "/", sem "//" e sem barra
@@ -48,6 +50,9 @@ export default function AuthPage(): ReactElement {
     const [registered, setRegistered]: [RegistrationResult | null, Dispatch<SetStateAction<RegistrationResult | null>>] = useState<RegistrationResult | null>(null);
     const next: string = safeNext(received.next, locale);
     useDocumentTitle(mode === AuthMode.Login ? t("Log in") : t("Register"));
+
+    // a página para onde o login leva já vai sendo baixada enquanto a pessoa digita
+    useEffect((): void => void downloadPageOf(next), [next]);
 
     // NOTA (nov/2026): o redirecionamento usa o router (antes, window.location
     // recarregava a página inteira) e volta para onde a pessoa estava (o
