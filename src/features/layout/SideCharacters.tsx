@@ -1,17 +1,8 @@
 import {CharacterImage} from '@layout/CharacterImage.tsx';
-import {drawCharacters, randomBelow} from '@layout/characters.ts';
+import {randomBelow} from '@layout/characters.ts';
+import {type DrawnCharacters, useDrawnCharacters} from '@layout/useDrawnCharacters.ts';
 import {characterClasses} from '@shared/styles/ts/layout/CharacterStyles.ts';
 import {type ReactElement, useState} from 'react';
-
-type Place = {
-    image: string;
-    /** Distância do topo, em % da altura da janela. */
-    top: number;
-};
-
-function drawPlaces(images: readonly string[]): Place[] {
-    return drawCharacters(images, 2).map((image: string): Place => ({image, top: 15 + randomBelow(56)}));
-}
 
 /**
  * Uma personagem de cada lado da página, numa altura sorteada. Quem usa dá
@@ -21,16 +12,19 @@ function drawPlaces(images: readonly string[]): Place[] {
  * leitor de tela pula.
  */
 export function SideCharacters({images, from}: { images: readonly string[]; from: keyof typeof characterClasses.sideFrom }): ReactElement {
-    const [places]: readonly [Place[], unknown] = useState<Place[]>((): Place[] => drawPlaces(images));
+    const {drawn, replace}: DrawnCharacters = useDrawnCharacters(images, 2);
+    /** A distância de cada uma até o topo, em % da altura da janela. */
+    const [tops]: readonly [number[], unknown] = useState<number[]>((): number[] => [15 + randomBelow(56), 15 + randomBelow(56)]);
 
     return (
         <>
-            {places.map((place: Place, index: number): ReactElement => (
+            {drawn.map((image: string, place: number): ReactElement => (
                 <CharacterImage
-                    key={place.image}
-                    src={place.image}
-                    className={`${characterClasses.image} ${characterClasses.side} ${characterClasses.sideFrom[from]} ${index === 0 ? characterClasses.left : characterClasses.right}`}
-                    style={{top: `${String(place.top)}%`}}
+                    key={place}
+                    src={image}
+                    className={`${characterClasses.image} ${characterClasses.side} ${characterClasses.sideFrom[from]} ${place === 0 ? characterClasses.left : characterClasses.right}`}
+                    style={{top: `${String(tops[place])}%`}}
+                    onLost={(): void => replace(place)}
                 />
             ))}
         </>

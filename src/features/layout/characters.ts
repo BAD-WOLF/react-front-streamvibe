@@ -6,9 +6,12 @@ import {listCharacters} from '@shared/api/characters.service.ts';
 // num zip pelo painel, e a API as guarda na máquina dela.
 
 const STORAGE_KEY: string = 'streamvibe.characters';
+/** Quanto esperar para pedir de novo a lista que não veio (a API ainda subindo). */
+const LIST_RETRY_MS: number = 10_000;
 
 let names: readonly string[] = [];
 let asked: boolean = false;
+let listRetry: number | undefined = undefined;
 const listeners: Set<() => void> = new Set<() => void>();
 
 /** Os nomes das imagens que a API tem; vazio até a resposta chegar. */
@@ -24,12 +27,14 @@ export function subscribeCharacters(listener: () => void): () => void {
     };
 }
 
-/** Pede a lista à API, uma vez por abertura do site; se ela não veio, de novo na próxima página. */
+/** Pede a lista à API, uma vez por abertura do site; se ela não veio, de novo na próxima página ou daqui a pouco. */
 export function ensureCharacters(locale: Locale): void {
     if (asked) return;
     asked = true;
     void reloadCharacters(locale).then((arrived: boolean): void => {
         asked = arrived;
+        window.clearTimeout(listRetry);
+        if (!arrived) listRetry = window.setTimeout((): void => ensureCharacters(locale), LIST_RETRY_MS);
     });
 }
 

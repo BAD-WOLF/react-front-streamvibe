@@ -19,6 +19,18 @@ export function characterUrl(locale: Locale, name: string): string {
     return absoluteUrl(localizedPath(locale, `/characters/${name}`));
 }
 
+/**
+ * Downloads an image again and puts it over the copy of the browser, which may
+ * be the broken one. It does not tell whether the image came: the <img> does.
+ */
+export async function refreshCharacter(url: string, signal: AbortSignal): Promise<void> {
+    try {
+        await fetch(url, {mode: 'no-cors', cache: 'reload', signal});
+    } catch {
+        // sem rede, ou a API fora do ar
+    }
+}
+
 /** Unpacks a zip on the machine that runs the API (400 when it is not a zip, is too large or has no images; 409 on a read-only server). */
 export async function uploadCharacters(locale: Locale, zip: File): Promise<ApiResult<UploadCharactersResponse>> {
     const body: FormData = new FormData();
