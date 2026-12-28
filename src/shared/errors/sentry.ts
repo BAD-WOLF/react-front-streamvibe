@@ -38,6 +38,7 @@ function withoutTheLeftOut<T extends { name: string }>(integrations: T[]): T[] {
     return integrations.filter(({name}: T): boolean => !LEFT_OUT.includes(name));
 }
 
+/** Uma cópia com cada texto de dentro passado pelo hideSecrets. */
 function withoutSecrets<T>(sent: T): T {
-    return JSON.parse(hideSecrets(JSON.stringify(sent))) as T;
+    return JSON.parse(JSON.stringify(sent, (_key: string, value: unknown): unknown => (typeof value === 'string' ? hideSecrets(value) : value))) as T;
 }

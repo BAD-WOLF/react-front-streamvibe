@@ -1,9 +1,9 @@
 /** O que sai de um texto antes de ele ir para o Sentry, e o que entra no lugar. */
 const SECRETS: readonly (readonly [RegExp, string])[] = [
     // o token do link de troca de senha, no endereço da página e no da API
-    [/((?:repassword|reset-password)(?:\/status)?)\/[^\s"'?#/\\]+/g, '$1/***'],
+    [/((?:repassword|reset-password)(?:\/status)?)\/[^\s"'?#/]+/g, '$1/***'],
     // tudo depois do "?" de um endereço: a assinatura da confirmação do email, o que a pessoa procurou
-    [/((?:https?:\/\/|\/)[^\s"'?#\\]+)\?[^\s"'#\\]*/g, '$1'],
+    [/((?:https?:\/\/|\/)[^\s"'?#]+)\?[^\s"'#]*/g, '$1'],
     // um JWT
     [/eyJ[\w-]+\.[\w-]+(?:\.[\w-]*)?/g, '***'],
     // um endereço de email
