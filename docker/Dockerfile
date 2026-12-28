@@ -58,4 +58,7 @@ COPY --from=build /app/dist /app/dist
 COPY docker/serve.json /app/serve.json
 
 # Lightweight static server; -s: unknown routes get index.html (React Router)
-CMD ["serve", "-s", "dist", "-l", "5173", "-c", "/app/serve.json"]
+#
+# NOTA (dez/2026): -L: sem escrever cada endereço no log. O do link de troca de
+# senha leva o código dele, e com o código se troca a senha da conta.
+CMD ["serve", "-s", "dist", "-l", "5173", "-L", "-c", "/app/serve.json"]
