@@ -311,6 +311,7 @@
   },
   "Address": {
     "of": {
+      "Redis": "Dirección de Redis",
       "the": {
         "API": "Dirección de la API",
         "database": "Dirección de la base de datos",
@@ -395,9 +396,17 @@
   "Answered": {
     "HTTP": {
       "{{status}}": "Respondió HTTP {{status}}"
+    },
+    "without": {
+      "TMDB": "Respondidas sin ir a TMDB"
     }
   },
   "Answering": "Respondiendo",
+  "Answers": {
+    "kept": {
+      "now": "Respuestas guardadas ahora"
+    }
+  },
   "Any": {
     "block": {
       "status": "Bloqueadas o no"
@@ -608,19 +617,27 @@
                             "(up": {
                               "to": {
                                 "5": {
-                                  "s)": {
-                                    "and": {
-                                      "the": {
-                                        "greeting": {
-                                          "and": {
-                                            "login": {
-                                              "of": {
-                                                "the": {
-                                                  "email": {
-                                                    "server,": {
-                                                      "without": {
-                                                        "sending": {
-                                                          "anything.": "Comprobados al momento: SELECT 1 en la base de datos, GET /3/authentication en TMDB (hasta 5 s) y el saludo y el inicio de sesión del servidor de correo, sin enviar nada."
+                                  "s),": {
+                                    "the": {
+                                      "greeting": {
+                                        "and": {
+                                          "login": {
+                                            "of": {
+                                              "the": {
+                                                "email": {
+                                                  "server,": {
+                                                    "without": {
+                                                      "sending": {
+                                                        "anything,": {
+                                                          "and": {
+                                                            "the": {
+                                                              "numbers": {
+                                                                "of": {
+                                                                  "Redis.": "Comprobados al momento: SELECT 1 en la base de datos, GET /3/authentication en TMDB (hasta 5 s), el saludo y el inicio de sesión del servidor de correo, sin enviar nada, y los números de Redis."
+                                                                }
+                                                              }
+                                                            }
+                                                          }
                                                         }
                                                       }
                                                     }
@@ -1088,6 +1105,43 @@
       "was": {
         "removed.": "Se borraron todos los personajes."
       }
+    },
+    "request": {
+      "for": {
+        "movies": {
+          "goes": {
+            "to": {
+              "TMDB.": {
+                "To": {
+                  "turn": {
+                    "it": {
+                      "on,": {
+                        "choose": {
+                          "a": {
+                            "time": {
+                              "in": {
+                                "the": {
+                                  "settings": {
+                                    "of": {
+                                      "the": {
+                                        "owner.": "Cada petición de películas va a TMDB. Para activarlo, elige un tiempo en la configuración del propietario."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "Executed:": {
@@ -1239,6 +1293,17 @@
     }
   },
   "How": {
+    "long": {
+      "the": {
+        "movies": {
+          "are": {
+            "kept": {
+              "(Redis)": "Tiempo que se guardan las películas (Redis)"
+            }
+          }
+        }
+      }
+    },
     "many": {
       "lines": "Cuántas líneas"
     },
@@ -1389,6 +1454,43 @@
     "works": {
       "until": {
         "{{date}}.": "Es válido hasta {{date}}."
+      }
+    }
+  },
+  "Keeps": {
+    "each": {
+      "answer": {
+        "of": {
+          "TMDB": {
+            "for": {
+              "{{time}},": {
+                "for": {
+                  "everybody:": {
+                    "a": {
+                      "list": {
+                        "that": {
+                          "somebody": {
+                            "has": {
+                              "just": {
+                                "opened": {
+                                  "opens": {
+                                    "at": {
+                                      "once.": "Guarda cada respuesta de TMDB durante {{time}}, para todos: una lista que alguien acaba de abrir se abre al instante."
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -2211,6 +2313,71 @@
       "you": "Recomendadas para ti"
     }
   },
+  "Redis": {
+    "keeps": {
+      "each": {
+        "answer": {
+          "of": {
+            "TMDB": {
+              "for": {
+                "this": {
+                  "long,": {
+                    "for": {
+                      "everybody:": {
+                        "the": {
+                          "lists": {
+                            "open": {
+                              "faster,": {
+                                "and": {
+                                  "a": {
+                                    "change": {
+                                      "in": {
+                                        "TMDB": {
+                                          "takes": {
+                                            "at": {
+                                              "most": {
+                                                "this": {
+                                                  "long": {
+                                                    "to": {
+                                                      "show.": {
+                                                        "Disabled,": {
+                                                          "every": {
+                                                            "request": {
+                                                              "goes": {
+                                                                "to": {
+                                                                  "TMDB.": "Redis guarda cada respuesta de TMDB durante este tiempo, para todos: las listas se abren más rápido y un cambio en TMDB tarda como máximo este tiempo en aparecer. Desactivado, cada petición va a TMDB."
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "Refresh": {
     "now": "Actualizar ahora"
   },
@@ -2786,6 +2953,27 @@
     },
     "address": {
       "of": {
+        "Redis,": {
+          "which": {
+            "keeps": {
+              "the": {
+                "answers": {
+                  "of": {
+                    "TMDB": {
+                      "for": {
+                        "a": {
+                          "few": {
+                            "minutes.": "La dirección de Redis, que guarda las respuestas de TMDB durante unos minutos."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "the": {
           "API": {
             "for": {
@@ -3351,6 +3539,35 @@
       },
       "is": {
         "over.": "La sesión se cerró."
+      }
+    },
+    "site": {
+      "goes": {
+        "on": {
+          "without": {
+            "it:": {
+              "every": {
+                "request": {
+                  "for": {
+                    "movies": {
+                      "goes": {
+                        "to": {
+                          "TMDB,": {
+                            "a": {
+                              "little": {
+                                "slower.": "El sitio sigue sin él: cada petición de películas va a TMDB, un poco más despacio."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "two": {

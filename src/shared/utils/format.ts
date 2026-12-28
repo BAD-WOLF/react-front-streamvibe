@@ -42,6 +42,17 @@ export function formatBytes(bytes: number | null | undefined, locale: Locale): s
     return `${new Intl.NumberFormat(toLanguageTag(locale), {maximumFractionDigits: 1}).format(value)} ${units[unit] ?? ''}`;
 }
 
+/**
+ * Um prazo por extenso, na maior unidade que dá um número inteiro:
+ * 300 → "5 minutos", 3600 → "1 hora", 90 → "90 segundos".
+ *
+ * NOTA (dez/2026): o tempo que o Redis guarda uma resposta.
+ */
+export function formatDuration(seconds: number, locale: Locale): string {
+    const [unit, size]: [string, number] = seconds % 3600 === 0 ? ['hour', 3600] : seconds % 60 === 0 ? ['minute', 60] : ['second', 1];
+    return new Intl.NumberFormat(toLanguageTag(locale), {style: 'unit', unit, unitDisplay: 'long'}).format(seconds / size);
+}
+
 /** Iniciais para o avatar (o email da conta). */
 export function initialsOf(text: string): string {
     const name: string = text.split('@')[0] ?? '';

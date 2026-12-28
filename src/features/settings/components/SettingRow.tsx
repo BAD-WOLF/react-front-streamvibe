@@ -3,7 +3,7 @@ import type {Translation} from '@i18n/translation.ts';
 import {SettingEditor} from '@settings/components/SettingEditor.tsx';
 import {SettingSources} from '@settings/components/SettingSources.tsx';
 import {SettingValue} from '@settings/components/SettingValue.tsx';
-import {settingDescription, settingTitle, sourceOriginLabel} from '@settings/utils/settingLabels.ts';
+import {settingChoiceLabel, settingDescription, settingTitle, sourceOriginLabel} from '@settings/utils/settingLabels.ts';
 import {isListType, splitList} from '@settings/utils/settingLists.ts';
 import {isOn} from '@settings/utils/settingSwitch.ts';
 import {currentApiBaseUrl, resolveApiUrl} from '@shared/api/apiConfig.ts';
@@ -51,6 +51,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
         if (current.value === null) return t('Hidden');
         if (current.value === '') return t('(empty)');
         if (setting.type === SettingType.Boolean) return isOn(current.value) ? t('On (true)') : t('Off (false)');
+        if (setting.type === SettingType.Choice) return settingChoiceLabel(t, locale, setting.name, current.value);
         if (!isListType(setting.type)) return current.value;
         const items: string[] = splitList(current.value);
 
@@ -64,7 +65,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
 
             return (
                 <>
-                    <SettingValue type={setting.type} value={override.value} fingerprint={override.fingerprint}/>
+                    <SettingValue name={setting.name} type={setting.type} value={override.value} fingerprint={override.fingerprint}/>
                     <p className={settingsClasses.hint}>{t('Saved in this panel on {{date}} by {{who}}.', {date, who})}</p>
                 </>
             );
@@ -72,7 +73,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
         if (active !== undefined) {
             return (
                 <>
-                    <SettingValue type={setting.type} value={active.value} fingerprint={active.fingerprint}/>
+                    <SettingValue name={setting.name} type={setting.type} value={active.value} fingerprint={active.fingerprint}/>
                     <p className={settingsClasses.hint}>{t('From: {{origin}}', {origin: sourceOriginLabel(t, active.origin)})}</p>
                 </>
             );
@@ -136,7 +137,7 @@ export function SettingRow({setting, open, onToggle, onChanged}: {
                         <summary className={settingsClasses.summary}>
                             <ChevronRight className={settingsClasses.summaryIcon} aria-hidden="true"/> {t('Sources of the environment')}
                         </summary>
-                        <SettingSources type={setting.type} sources={setting.sources}/>
+                        <SettingSources name={setting.name} type={setting.type} sources={setting.sources}/>
                     </details>
                 </div>
             )}
