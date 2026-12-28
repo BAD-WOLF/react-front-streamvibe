@@ -3825,11 +3825,17 @@
                                         "at": {
                                           "random": {
                                             "on": {
-                                              "every": {
-                                                "page": {
-                                                  "but": {
-                                                    "the": {
-                                                      "home.": "Escolha um .zip com imagens: ele é descompactado na máquina que roda a API, e elas aparecem sorteadas em todas as páginas, menos na home."
+                                              "the": {
+                                                "pages": {
+                                                  "without": {
+                                                    "movies": {
+                                                      "(account,": {
+                                                        "administration,": {
+                                                          "settings,": {
+                                                            "login).": "Escolha um .zip com imagens: ele é descompactado na máquina que roda a API, e elas aparecem sorteadas nas páginas sem filmes (conta, administração, configurações, login)."
+                                                          }
+                                                        }
+                                                      }
                                                     }
                                                   }
                                                 }

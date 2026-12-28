@@ -31,6 +31,8 @@ import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
 // NOTA (nov/2026, painel do sistema): o painel fica sob o RoleRoute de
 // ROLE_DEV (o admin e o owner herdam).
 // NOTA (dez/2026): as configurações ficam sob o RoleRoute de ROLE_OWNER.
+// NOTA (dez/2026, personagens): as páginas com filmes num grupo e as outras em
+// outro, com as personagens: no meio dos filmes elas não têm nada a ver.
 export default function AppRoutes(): ReactElement {
     return (
         <BrowserRouter>
@@ -54,6 +56,8 @@ export default function AppRoutes(): ReactElement {
                             <Route path="movies/search" element={<MovieSearch/>}/>
                             <Route path="movies/:movieId" element={<MovieDetails/>}/>
                             <Route path="person/:personId" element={<PersonDetails/>}/>
+                        </Route>
+                        <Route element={<ContentLayout withCharacters/>}>
                             <Route path="account" element={<Account/>}/>
                             <Route element={<RoleRoute role={Role.Dev}/>}>
                                 <Route path="system" element={<SystemPanel/>}/>

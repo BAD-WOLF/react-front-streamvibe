@@ -59,7 +59,7 @@ export function CharactersCard({onChanged}: {
         <section className={settingsClasses.card}>
             <div>
                 <h3 className={settingsClasses.cardTitle}>{t('Characters of the screens')}</h3>
-                <p className={settingsClasses.groupHint}>{t('Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on every page but the home.')}</p>
+                <p className={settingsClasses.groupHint}>{t('Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on the pages without movies (account, administration, settings, login).')}</p>
             </div>
             {error !== null && <ErrorMessage error={error}/>}
             <div>

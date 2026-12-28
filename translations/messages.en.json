@@ -3815,11 +3815,17 @@
                                         "at": {
                                           "random": {
                                             "on": {
-                                              "every": {
-                                                "page": {
-                                                  "but": {
-                                                    "the": {
-                                                      "home.": "Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on every page but the home."
+                                              "the": {
+                                                "pages": {
+                                                  "without": {
+                                                    "movies": {
+                                                      "(account,": {
+                                                        "administration,": {
+                                                          "settings,": {
+                                                            "login).": "Choose a .zip with images: it is unpacked on the machine that runs the API, and they show up at random on the pages without movies (account, administration, settings, login)."
+                                                          }
+                                                        }
+                                                      }
                                                     }
                                                   }
                                                 }

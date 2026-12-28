@@ -3825,11 +3825,17 @@
                                         "at": {
                                           "random": {
                                             "on": {
-                                              "every": {
-                                                "page": {
-                                                  "but": {
-                                                    "the": {
-                                                      "home.": "Elige un .zip con imágenes: se descomprime en la máquina que ejecuta la API, y aparecen al azar en todas las páginas, menos en la de inicio."
+                                              "the": {
+                                                "pages": {
+                                                  "without": {
+                                                    "movies": {
+                                                      "(account,": {
+                                                        "administration,": {
+                                                          "settings,": {
+                                                            "login).": "Elige un .zip con imágenes: se descomprime en la máquina que ejecuta la API, y aparecen al azar en las páginas sin películas (cuenta, administración, configuración, inicio de sesión)."
+                                                          }
+                                                        }
+                                                      }
                                                     }
                                                   }
                                                 }
